@@ -11,7 +11,7 @@ Here is a full list of pages:
  * [Data Representation](Sample-|-Data-Representation)
  * [Container Replacement](Sample-|-Container-Replacement)
  * [Deforestation](Sample-|-Deforestation)
- * [Off-heap Memory]((Sample-|-Off-heap-Memory)
+ * [Off-heap Memory](Sample-|-Off-heap-Memory)
 * Details
  * [Scopes](Details-|-Scopes)
  * [Generics](Details-|-Generics)
