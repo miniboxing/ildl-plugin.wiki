@@ -16,8 +16,8 @@ Here is a full list of pages:
  * [Scopes](Details-|-Scopes)
  * [Generics](Details-|-Generics)
  * [Bridges](Details-|-Bridges)
- * [Implicit Conversions]((Details-|-Implicit-Conversions)
- * [Transformation Description]((Details-|-Transformation-Description)
+ * [Implicit Conversions](Details-|-Implicit-Conversions)
+ * [Transformation Description](Details-|-Transformation-Description)
 
 Enjoy!
 
