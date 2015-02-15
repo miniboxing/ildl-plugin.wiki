@@ -8,16 +8,16 @@ Here is a full list of pages:
  * [Running the Test Suite](Tutorial-|-Running-the-Test-Suite)
  * [Source code](Tutorial-|-Source-Code)
 * Samples and benchmarks
- * [[Sample - Data Representation]]
- * [[Sample - Collection Replacement]]
- * [[Sample - Deforestation]]
- * [[Sample - Off-heap Memory]]
+ * [Data Representation](Sample-|-Data-Representation)
+ * [Container Replacement](Sample-|-Container-Replacement)
+ * [Deforestation](Sample-|-Deforestation)
+ * [Off-heap Memory]((Sample-|-Off-heap-Memory)
 * Details
- * [[Details - Scopes]]
- * [[Details - Generics]]
- * [[Details - Bridges]]
- * [[Details - Implicit Conversions]]
- * [[Details - Transformation Description]]
+ * [Scopes](Details-|-Scopes)
+ * [Generics](Details-|-Generics)
+ * [Bridges](Details-|-Bridges)
+ * [Implicit Conversions]((Details-|-Implicit-Conversions)
+ * [Transformation Description]((Details-|-Transformation-Description)
 
 Enjoy!
 
