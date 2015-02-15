@@ -18,5 +18,7 @@ Here is a full list of pages:
  * [[Details - Generics]]
  * [[Details - Bridges]]
  * [[Details - Implicit Conversions]]
- * [[Details - Transformation Description]
+ * [[Details - Transformation Description]]
+
+Enjoy!
 
