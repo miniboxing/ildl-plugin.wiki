@@ -2,7 +2,7 @@ Welcome to the ildl-plugin wiki!
 
 Here is a full list of pages:
 * Tutorial
- * [[Introduction|Tutorial | Introduction]]
+ * [[Introduction|Tutorial-|-Introduction]]
  * [[Tutorial - Getting started]]
  * [[Tutorial - Sample Benchmarks]]
  * [[Tutorial - Other Transformations]]
