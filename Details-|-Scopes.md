@@ -1,4 +1,4 @@
-*If you haven't read the [Introduction](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Introduction) and [Getting Started](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Getting-Started) pages already, it's a good time to do so, as this page assumes familiarity with the `ildl-plugin` functionality and internals.*
+*If you haven't read the [Introduction](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Introduction) and [Getting Started](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Getting-Started) pages already, it's a good time to do so, as this in-depth tutorial assumes familiarity with the `ildl-plugin` functionality and internals.*
 
 This page presents the interactions between different `adrt` transformation scopes. Most of these interactions are exactly what programmers expect, but there are a few corner cases might be surprising. The invariant among these interactions is that they preserve correctness, which would otherwise be difficult to guarantee using manual transformations or [implicit conversions](https://github.com/miniboxing/ildl-plugin/wiki/Details-|-Implicit-Conversions).
 
