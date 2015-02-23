@@ -206,7 +206,7 @@ To see the result of the transformation, we omit the `ildl-inject`, `ildl-bridge
 
 Notice that the innermost scope, `IntPairAsFloat`, won, imposing its representation type for `n1`. The outermost scope, `IntPairAsLong`, was able to transform the second statement, since there was no conflict.
 
-This example is checked automatically in the test suite: [test file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-conflicting-same-high.scala), [flags file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-conflicting-same-high.flags) and [check file]https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-conflicting-same-high.check).
+This example is checked automatically in the test suite: [test file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-conflicting-same-high.scala), [flags file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-conflicting-same-high.flags) and [check file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-conflicting-same-high.check).
 
 ### Nested Scopes - Targeting the Same `Repr` Type
 
