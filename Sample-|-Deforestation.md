@@ -261,11 +261,11 @@ Given a `List[(Double, Double)]`, we can compute the `slope` and the `offset` of
   }
 ```
 
-The same can be done using an `adrt` scope and an `optimize` scope from [scala-blitz](https://scala-blitz.github.io/):
+The same can be done using an `adrt` scope:
 
 ```scala
   adrt(ListAsLazyList){
-    def leastSquaresADRT(data: List[(Double, Double)]): (Double, Double) = {
+    def leastSquaresADRTGeneric(data: List[(Double, Double)]): (Double, Double) = {
       // same code as before:
       val size = data.length
       val sumx = data.map(_._1).sum
@@ -279,7 +279,11 @@ The same can be done using an `adrt` scope and an `optimize` scope from [scala-b
       (slope, offset)
     }
   }
+```
 
+And with the `optimize` scope from [scala-blitz](https://scala-blitz.github.io/):
+
+```scala
   def leastSquaresBlitz(data: List[(Double, Double)]): (Double, Double) = optimize {
     // same code as before:
     val size = data.length
@@ -295,7 +299,31 @@ The same can be done using an `adrt` scope and an `optimize` scope from [scala-b
   }
 ```
 
+## Adding Specialization
+
+> During a discussion with [**@DarkDimius**](https://github.com/DarkDimius), one of the authors of `scala-blitz`, he pointed out that, for the least squares example, `scala-blitz` only performs specialization, not deforestation. Therefore, although the `adrt` and `blitz` running times are on-par, they are obtained through very different optimizations. And he also asked why is `LazyList` not specialized?
+
+That was a good question. We tried doing just that: 
+ * created a [specialized version of `LazyList`, called `LazySpecializedList`](https://github.com/miniboxing/ildl-plugin/blob/master/tests/benchmarks/src/ildl/benchmark/deforest/specialized/LazySpecializedList.scala)  
+ * created a [transformation description object](https://github.com/miniboxing/ildl-plugin/blob/master/tests/benchmarks/src/ildl/benchmark/deforest/specialized/DescrObject.scala) that uses the `LazySpecializedList`.
+
+Adding another version of the least squares method was very easy:
+
+```scala
+  adrt(ListAsLazySpecializedList){
+    def leastSquaresADRTSpecialized(data: List[(Double, Double)]): (Double, Double) = {
+      ... // same code as before
+    }
+  }
+```
+
+> Why not use [`@miniboxed`](http://scala-miniboxing.org) instead of `@specialized`?
+
+Specialization could be done with [miniboxing](http://scala-miniboxing.org) as well, but that would require adding the `miniboxing-plugin` to the build and the phases being injected by `ildl-plugin` and `miniboxing-plugin` would overlap, leading to errors. For our simple `LazySpecializedList` implementation the performance difference between `@specialized` and `@miniboxed` is minimal, thus there is no reason for the extra effort.
+
 ## Running the Benchmark
+
+> Okay, what are the results?
 
 To run the benchmark, we invoke `sbt`:
 
@@ -330,58 +358,6 @@ os-arch: amd64
 os-name: Linux
 Parameters(size -> 1000000, bench -> direct): 545.601214
 Parameters(size -> 1000000, bench -> adrt1_): 319.978792
-Parameters(size -> 1000000, bench -> blitz_): 359.30155
-Parameters(size -> 2000000, bench -> direct): 2284.408105
-Parameters(size -> 2000000, bench -> adrt1_): 1452.584216
-Parameters(size -> 2000000, bench -> blitz_): 1642.705187
-Parameters(size -> 3000000, bench -> direct): 4133.304171
-Parameters(size -> 3000000, bench -> adrt1_): 1951.562975
-Parameters(size -> 3000000, bench -> blitz_): 2147.267612
-Parameters(size -> 4000000, bench -> direct): 7162.877014
-Parameters(size -> 4000000, bench -> adrt1_): 3023.092837
-Parameters(size -> 4000000, bench -> blitz_): 5172.119516
-Parameters(size -> 5000000, bench -> direct): 8025.972967
-Parameters(size -> 5000000, bench -> adrt1_): 2393.293038
-Parameters(size -> 5000000, bench -> blitz_): 4763.141488
-```
-
-Placed into a table, the numbers are:
-
-| Size      | Direct (ms) |  ADRT (ms)  | Blitz (ms)  |
-|-----------|------------:|------------:|------------:|
-| `1M elts` |     `545.6` | **`320.0`** |     `359.3` |
-| `2M elts` |    `2284.4` |**`1452.6`** |    `1642.7` |
-| `3M elts` |    `4133.3` |**`1951.5`** |    `2147.2` |
-| `4M elts` |    `7162.9` |**`3023.1`** |    `5172.1` |
-| `5M elts` |    `8026.0` |**`2393.3`** |    `4763.1` |
-
-The numbers show speedups ranging between **`1.7x`** and **`3.5x`** over the normal collection operations. Still, there is room for improvement.
-
-## Adding Specialization
-
-> During a discussion with @DarkDimius, one of the authors of `scala-blitz`, he pointed out that, for out example, `scala-blitz` only performs specialization, not deforestation. Therefore, although the `adrt` and `blitz` running times are on-par, they are obtained through very different optimizations. And he asked why is `LazyList` not specialized?
-
-That's what we did: we prepared a [specialized version of `LazyList`, called `LazySpecializedList`](https://github.com/miniboxing/ildl-plugin/blob/master/tests/benchmarks/src/ildl/benchmark/deforest/specialized/LazySpecializedList.scala) and another [transformation description object](https://github.com/miniboxing/ildl-plugin/blob/master/tests/benchmarks/src/ildl/benchmark/deforest/specialized/DescrObject.scala).
-
-> I see `@specialized`, but couldn't this be done with [`@miniboxed`](http://scala-miniboxing.org)? 
-
-Yes, it could be done with [miniboxing](http://scala-miniboxing.org), but that would require adding another compiler plugin to the build and the phases being injected might overlap. But yes, this is indeed the case: it could be done equally well with the miniboxing plugin.
-
-> Okay, what are the results?
-
-We benchmarked all four transformations side by side, and this is what we got:
-
-```
-::Benchmark leastSquares::
-cores: 8
-hostname: sun-cpu
-jvm-name: Java HotSpot(TM) 64-Bit Server VM
-jvm-vendor: Oracle Corporation
-jvm-version: 24.76-b04
-os-arch: amd64
-os-name: Linux
-Parameters(size -> 1000000, bench -> direct): 545.601214
-Parameters(size -> 1000000, bench -> adrt1_): 319.978792
 Parameters(size -> 1000000, bench -> adrt2_): 90.266205
 Parameters(size -> 1000000, bench -> blitz_): 359.30155
 Parameters(size -> 2000000, bench -> direct): 2284.408105
@@ -402,7 +378,7 @@ Parameters(size -> 5000000, bench -> adrt2_): 1643.641197
 Parameters(size -> 5000000, bench -> blitz_): 4763.141488
 ```
 
-In the table:
+In a table:
 
 |  Size      |  Direct (ms) |   ADRT1 (ms) |  ADRT2 (ms)  |  Blitz (ms)  |
 |------------|-------------:|-------------:|-------------:|-------------:|
