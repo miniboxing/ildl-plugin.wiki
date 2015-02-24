@@ -2,7 +2,7 @@
 
 This page will present another one of the `adrt` use cases: *collection deforestation*. In the process, we will show how the `adrt` scope enables programmers to write transformations that match and surpass dedicated optimization tools, such as the [`scala-blitz`](https://scala-blitz.github.io/) optimizer.
 
-The benchmark results, shown in the last section, speed up our `leastSquares` benchmark by factors ranging between **1.7x** and **3.5x** over the normal collections and up to **2x** over the dedicated `scala-blitz` collection optimizer.
+The benchmark results, shown in the last section, speed up our `leastSquares` benchmark by factors ranging between **`3.4x`** and **`6x`** over the normal collections and between **`2.9x`** and **`4x`** over the dedicated `scala-blitz` collection optimizer.
 
 ## The Problem
 
@@ -329,19 +329,19 @@ jvm-version: 24.76-b04
 os-arch: amd64
 os-name: Linux
 Parameters(size -> 1000000, bench -> direct): 545.601214
-Parameters(size -> 1000000, bench -> adrt__): 319.978792
+Parameters(size -> 1000000, bench -> adrt1_): 319.978792
 Parameters(size -> 1000000, bench -> blitz_): 359.30155
 Parameters(size -> 2000000, bench -> direct): 2284.408105
-Parameters(size -> 2000000, bench -> adrt__): 1452.584216
+Parameters(size -> 2000000, bench -> adrt1_): 1452.584216
 Parameters(size -> 2000000, bench -> blitz_): 1642.705187
 Parameters(size -> 3000000, bench -> direct): 4133.304171
-Parameters(size -> 3000000, bench -> adrt__): 1951.562975
+Parameters(size -> 3000000, bench -> adrt1_): 1951.562975
 Parameters(size -> 3000000, bench -> blitz_): 2147.267612
 Parameters(size -> 4000000, bench -> direct): 7162.877014
-Parameters(size -> 4000000, bench -> adrt__): 3023.092837
+Parameters(size -> 4000000, bench -> adrt1_): 3023.092837
 Parameters(size -> 4000000, bench -> blitz_): 5172.119516
 Parameters(size -> 5000000, bench -> direct): 8025.972967
-Parameters(size -> 5000000, bench -> adrt__): 2393.293038
+Parameters(size -> 5000000, bench -> adrt1_): 2393.293038
 Parameters(size -> 5000000, bench -> blitz_): 4763.141488
 ```
 
@@ -355,17 +355,75 @@ Placed into a table, the numbers are:
 | `4M elts` |    `7162.9` |**`3023.1`** |    `5172.1` |
 | `5M elts` |    `8026.0` |**`2393.3`** |    `4763.1` |
 
-Conclusions:
+The numbers show speedups ranging between **`1.7x`** and **`3.5x`** over the normal collection operations. Still, there is room for improvement.
 
-* the `adrt` transformation brings speedups ranging between **1.7x** and **3.5x** over the normal collection operations
-* compared to `scala-blitz` optimizations, the `adrt` scope is between **10%** slower and **2x** faster
+## Adding Specialization
+
+> During a discussion with @DarkDimius, one of the authors of `scala-blitz`, he pointed out that, for out example, `scala-blitz` only performs specialization, not deforestation. Therefore, although the `adrt` and `blitz` running times are on-par, they are obtained through very different optimizations. And he asked why is `LazyList` not specialized?
+
+That's what we did: we prepared a [specialized version of `LazyList`, called `LazySpecializedList`](https://github.com/miniboxing/ildl-plugin/blob/master/tests/benchmarks/src/ildl/benchmark/deforest/specialized/LazySpecializedList.scala) and another [transformation description object](https://github.com/miniboxing/ildl-plugin/blob/master/tests/benchmarks/src/ildl/benchmark/deforest/specialized/DescrObject.scala).
+
+> I see `@specialized`, but couldn't this be done with [`@miniboxed`](http://scala-miniboxing.org)? 
+
+Yes, it could be done with [miniboxing](http://scala-miniboxing.org), but that would require adding another compiler plugin to the build and the phases being injected might overlap. But yes, this is indeed the case: it could be done equally well with the miniboxing plugin.
+
+> Okay, what are the results?
+
+We benchmarked all four transformations side by side, and this is what we got:
+
+```
+::Benchmark leastSquares::
+cores: 8
+hostname: sun-cpu
+jvm-name: Java HotSpot(TM) 64-Bit Server VM
+jvm-vendor: Oracle Corporation
+jvm-version: 24.76-b04
+os-arch: amd64
+os-name: Linux
+Parameters(size -> 1000000, bench -> direct): 545.601214
+Parameters(size -> 1000000, bench -> adrt1_): 319.978792
+Parameters(size -> 1000000, bench -> adrt2_): 90.266205
+Parameters(size -> 1000000, bench -> blitz_): 359.30155
+Parameters(size -> 2000000, bench -> direct): 2284.408105
+Parameters(size -> 2000000, bench -> adrt1_): 1452.584216
+Parameters(size -> 2000000, bench -> adrt2_): 658.810374
+Parameters(size -> 2000000, bench -> blitz_): 1642.705187
+Parameters(size -> 3000000, bench -> direct): 4133.304171
+Parameters(size -> 3000000, bench -> adrt1_): 1951.562975
+Parameters(size -> 3000000, bench -> adrt2_): 962.96202
+Parameters(size -> 3000000, bench -> blitz_): 2147.267612
+Parameters(size -> 4000000, bench -> direct): 7162.877014
+Parameters(size -> 4000000, bench -> adrt1_): 3023.092837
+Parameters(size -> 4000000, bench -> adrt2_): 2100.185309
+Parameters(size -> 4000000, bench -> blitz_): 5172.119516
+Parameters(size -> 5000000, bench -> direct): 8025.972967
+Parameters(size -> 5000000, bench -> adrt1_): 2393.293038
+Parameters(size -> 5000000, bench -> adrt2_): 1643.641197
+Parameters(size -> 5000000, bench -> blitz_): 4763.141488
+```
+
+In the table:
+
+|  Size      |  Direct (ms) |   ADRT1 (ms) |  ADRT2 (ms)  |  Blitz (ms)  |
+|------------|-------------:|-------------:|-------------:|-------------:|
+|            |              |   `generic`  |`@specialized`|              |
+|  `1M elts` |      `545.6` |      `320.0` |  **`90.3`**  |      `359.3` |
+|  `2M elts` |     `2284.4` |     `1452.6` | **`658.8`**  |     `1642.7` |
+|  `3M elts` |     `4133.3` |     `1951.5` | **`963.0`**  |     `2147.2` |
+|  `4M elts` |     `7162.9` |     `3023.1` |**`2100.2`**  |     `5172.1` |
+|  `5M elts` |     `8026.0` |     `2393.3` |**`1643.6`**  |     `4763.1` |
+
+Conclusions:
+ * the `adrt` deforestation based on `LazySpecializedList` speeds up the user's code by factors between **`3.4x`** and **`6x`** compared to the direct implementation;
+ * compared to the `scala-blitz` optimizer, the speedups are between **`2.9x`** and **`4x`**.
+
 
 There are some observations/fine print disclaimers:
 
 * Our simple `LazyList[T]` only handles `map`, but it could handle operations such as `filter`, `groupBy` and `foldRight` as well, since following the examples set in literature; 
-* The deforestation example here should not be mistaken for fusion. In a fusion example, the five values in the least squares method (`size`, `sumx`, `sumy`, `sumxx` and `sumxy`) would all be computed in a single list traversal, making the execution much more efficient. However, since the `sum` method needs to return a value, this is currently not possible to do with the `adrt` infrastructure. The `scala-blitz` optimizer may add the fusion feature in the future;
+* The deforestation example here should not be mistaken for fusion. In a fusion example, the five values in the least squares method (`size`, `sumx`, `sumy`, `sumxx` and `sumxy`) would all be computed in a single list traversal, making the execution much more efficient. However, since the `sum` method needs to return a value, this is currently not possible to do with the `adrt` infrastructure. The `scala-blitz` optimizer will add the fusion feature in the future;
 * Numbers are jittery due to patterns in the otherwise non-deterministic Garbage Collection cycles -- some sizes cause.
 
 ### From here:
- * **continue reading the in-depth tutorial series, beginning with [`adrt` scopes](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7C-Scopes)**
+ * **to continue reading the samples and benchmarks series, jump to the [off-heap memory example](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Off-heap-Memory)**
  * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
