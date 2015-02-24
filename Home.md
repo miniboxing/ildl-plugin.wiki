@@ -7,6 +7,8 @@ Here is a full list of pages:
  * [Samples and Benchmarks](Tutorial-|-Sample-Benchmarks)
  * [Running the Test Suite](Tutorial-|-Running-the-Test-Suite)
  * [Source code](Tutorial-|-Source-Code)
+* Setting up
+ * [Compiling from Source and Running](Setup-|-Compiling-and-running)
 * Samples and benchmarks
  * [Data Representation](Sample-|-Data-Representation)
  * [Container Replacement](Sample-|-Container-Replacement)
