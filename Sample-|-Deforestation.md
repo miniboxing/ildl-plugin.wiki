@@ -240,7 +240,7 @@ If we look at the `extension_foldLeft` method, we can see that it has 2 type par
 
 Although the arguments must match exactly, the type parameters will be re-inferred when redirecting methods. This allows programmers to add or remove type parameters when defining the transformation description object.
 
-## Benchmark Results
+## Benchmark
 
 With this long introduction, we can now look at the benchmark. We tested the deforestation mechanism on the [least squares method](http://en.wikipedia.org/wiki/Least_squares) for fitting a straight line that best approximates a set of `(x, y)` points given. The benchmarked methods are located in the [`LeastSquares.scala` file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/benchmarks/src/ildl/benchmark/deforest/LeastSquares.scala) and are called using the [scalameter benchmarking framework](https://scalameter.github.io/) from [`Benchmark.scala`](https://github.com/miniboxing/ildl-plugin/blob/master/tests/benchmarks/src/ildl/benchmark/deforest/Benchmark.scala).
 
