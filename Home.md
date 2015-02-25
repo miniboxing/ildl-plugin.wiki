@@ -3,12 +3,11 @@ Welcome to the ildl-plugin wiki!
 Here is a full list of pages:
 * Tutorial
  * [Introduction](Tutorial-|-Introduction)
+ * [Setting up `ildl`](Tutorial-|-Setting-up)
  * [Getting Started](Tutorial-|-Getting-Started)
  * [Samples and Benchmarks](Tutorial-|-Sample-Benchmarks)
  * [Running the Test Suite](Tutorial-|-Running-the-Test-Suite)
  * [Source code](Tutorial-|-Source-Code)
-* Setting up
- * [Compiling from Source and Running](Setup-|-Compiling-and-running)
 * Samples and benchmarks
  * [Data Representation](Sample-|-Data-Representation)
  * [Container Replacement](Sample-|-Container-Replacement)
