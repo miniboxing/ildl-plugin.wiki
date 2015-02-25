@@ -16,9 +16,10 @@ Here is a full list of pages:
 * Details
  * [Transformation Description](Details-|-Transformation-Description)
  * [Generics](Details-|-Generics)
- * [Scopes](Details-|-Scopes)
+ * [Scope Nesting](Details-|-Scopes)
  * [Bridges](Details-|-Bridges)
  * [Implicit Conversions](Details-|-Implicit-Conversions)
+ * [Scope Implementation](Details-|-Scope-Implementation)
 
 Enjoy!
 
