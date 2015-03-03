@@ -3,7 +3,6 @@ Welcome to the ildl-plugin wiki!
 Here is a full list of pages:
 * Tutorial
  * [Introduction](Tutorial-|-Introduction)
- * [Setting up `ildl`](Tutorial-|-Setting-up)
  * [Getting Started](Tutorial-|-Getting-Started)
  * [Samples and Benchmarks](Tutorial-|-Sample-Benchmarks)
  * [Running the Test Suite](Tutorial-|-Running-the-Test-Suite)
@@ -14,6 +13,7 @@ Here is a full list of pages:
  * [Deforestation](Sample-|-Deforestation)
  * [Off-heap Memory](Sample-|-Off-heap-Memory)
 * Details
+ * [Setting up `ildl`](Details-|-Setting-up)
  * [Transformation Description](Details-|-Transformation-Description)
  * [Generics](Details-|-Generics)
  * [Scope Nesting](Details-|-Scopes)
