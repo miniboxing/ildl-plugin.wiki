@@ -1,4 +1,4 @@
-The `ildl-plugin` is a compiler plugin that allows programmers to define custom transformations and apply them to local scopes without affecting the program correctness. The following pages are structured as a step-by-step guide on how to use the `ildl-plugin`:
+The `ildl-plugin` is a Scala compiler plugin that allows programmers to define custom transformations and apply them to local scopes without affecting the program correctness. The following pages are structured as a step-by-step guide on how to use the `ildl-plugin`:
 
 * Tutorial
  * [Introduction](Tutorial-|-Introduction)
