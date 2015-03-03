@@ -1,6 +1,6 @@
 The `ildl-plugin` is a compiler plugin that allows programmers to define custom transformations and apply them to local scopes without affecting the program correctness. There are many use cases, including [specializing the data structures](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Data-Representation), [replacing collections by more efficient ones](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Container-Replacement) in a safe way and performing [deforestation automatically](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Deforestation).
 
-## Why use the `ildl-plugin`?
+## Motivation
 
 Performing transformations by hand is tedious and error-prone. For example, let's take a procedure that blurs an image by averaging the pixels around it. At its core lies a method that blurs a single pixel, which we called `getBlurredPixel`. Given the original image, the `(x,y)` coordiantes and the size of the box used for blurring, it outputs the value of the blurred pixel.
 
