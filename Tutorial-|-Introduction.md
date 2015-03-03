@@ -89,5 +89,5 @@ We missed the debugging print, which did not force us to corece `r`, `g` and `b`
 Therefore, we need an automated transformation that will automatically make sure our code is correct. The next section, [Getting Started](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-|-Getting-Started) will explain how the `ildl-plugin` can improve the situation.
 
 ### From here:
- * **to continue reading on how this transformation could be automated, see the [Getting Started page](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Getting-Started)**
+ * **continue reading the [Getting Started page](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Getting-Started)**, where we discuss how to automate this transformation using the `ildl-plugin`
  * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
