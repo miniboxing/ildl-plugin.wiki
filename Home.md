@@ -1,6 +1,5 @@
-Welcome to the ildl-plugin wiki!
+The `ildl-plugin` is a compiler plugin that allows programmers to define custom transformations and apply them to local scopes without affecting the program correctness. The following pages are structured as a step-by-step guide on how to use the `ildl-plugin`:
 
-Here is a full list of pages:
 * Tutorial
  * [Introduction](Tutorial-|-Introduction)
  * [Getting Started](Tutorial-|-Getting-Started)
