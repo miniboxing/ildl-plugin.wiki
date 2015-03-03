@@ -39,7 +39,7 @@ The method is given below:
   }
 ```
 
-You might have heard (and it's true for many architectures) that performing operations on floating-point numbers is faster than performing them on long integers, thanks to the dedicated hardware support, such as the SSE processor extensions. Let's assume the programmer who maintains this piece of code decided to try this out by hand, replacing the type of values `r`, `g` and `b` by `Double`. 
+You might have heard ([and it's true for many architectures](https://software.intel.com/en-us/forums/topic/306267)) that performing operations on floating-point numbers is faster than performing them on long integers, thanks to the dedicated hardware support, such as the SSE processor extensions. Let's assume the programmer who maintains this piece of code decided to try this out by hand, replacing the type of values `r`, `g` and `b` by `Double`. 
 
 ```scala
     var r: Double = 0
