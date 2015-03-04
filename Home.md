@@ -3,9 +3,7 @@ The `ildl-plugin` is a Scala compiler plugin that allows programmers to define c
 * Tutorial
  * [Introduction](Tutorial-|-Introduction)
  * [Getting Started](Tutorial-|-Getting-Started)
- * [Samples and Benchmarks](Tutorial-|-Sample-Benchmarks)
- * [Running the Test Suite](Tutorial-|-Running-the-Test-Suite)
- * [Source code](Tutorial-|-Source-Code)
+ * [Source code, Samples and the Test Suite](Tutorial-|-Source-Code)
 * Samples and benchmarks
  * [Data Representation](Sample-|-Data-Representation)
  * [Container Replacement](Sample-|-Container-Replacement)
@@ -14,7 +12,6 @@ The `ildl-plugin` is a Scala compiler plugin that allows programmers to define c
 * Details
  * [Setting up `ildl`](Details-|-Setting-up)
  * [Transformation Description](Details-|-Transformation-Description)
- * [Generics](Details-|-Generics)
  * [Scope Nesting](Details-|-Scopes)
  * [Bridges](Details-|-Bridges)
  * [Implicit Conversions](Details-|-Implicit-Conversions)
