@@ -396,8 +396,8 @@ Conclusions:
 
 There are some observations/fine print disclaimers:
 
-* Our simple `LazyList[T]` only handles `map`, but it could handle operations such as `filter`, `groupBy` and `foldRight` as well, since following the examples set in literature; 
-* The deforestation example here should not be mistaken for fusion. In a fusion example, the five values in the least squares method (`size`, `sumx`, `sumy`, `sumxx` and `sumxy`) would all be computed in a single list traversal, making the execution much more efficient. However, since the `sum` method needs to return a value, this is currently not possible to do with the `adrt` infrastructure. The `scala-blitz` optimizer will add the fusion feature in the future;
+* Our simple `LazyList[T]` only handles `map`, but it could handle operations such as `filter`, `groupBy` and `foldRight` as well by following the examples in the literature; 
+* The deforestation example here should not be mistaken for fusion. In a fusion transformation, the five values in the least squares method (`size`, `sumx`, `sumy`, `sumxx` and `sumxy`) would all be computed in a single list traversal, making the execution much more efficient. However, since the `sum` method needs to return a value, this is currently not possible to do with the `adrt` infrastructure. The `scala-blitz` optimizer will add the fusion feature in the future;
 * Numbers are jittery due to patterns in the otherwise non-deterministic Garbage Collection cycles -- some sizes cause.
 
 ### From here:
