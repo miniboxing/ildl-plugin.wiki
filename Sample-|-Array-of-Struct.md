@@ -29,4 +29,4 @@ In a table:
 |  `4M elts` |       `40.7` |       `23.2` |
 |  `5M elts` |       `50.8` |       `23.1` |
 
-Conclusion: the speedups for the array of struct to struct of array range between **`1.9x`** and **`5x`**;
+Conclusion: the speedups for the array of struct to struct of array range between **`1.9x`** and **`5x`**.
