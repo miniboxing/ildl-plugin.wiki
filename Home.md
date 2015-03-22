@@ -8,6 +8,7 @@ The `ildl-plugin` is a Scala compiler plugin that allows programmers to define c
  * [Data Representation](Sample-|-Data-Representation)
  * [Container Replacement](Sample-|-Container-Replacement)
  * [Deforestation](Sample-|-Deforestation)
+ * [Array of Struct](Sample-|-Array-of-Struct)
  * [Off-heap Memory](Sample-|-Off-heap-Memory)
 * Details
  * [Setting up `ildl`](Details-|-Setting-up)
