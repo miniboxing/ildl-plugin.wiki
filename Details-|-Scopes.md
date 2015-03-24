@@ -239,7 +239,7 @@ Since the program is type-checked at the high level, before the `ildl` transform
 
 This example is checked automatically in the test suite: [test file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-conflicting-repr.scala), [flags file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-conflicting-repr.flags) and [check file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-conflicting-repr.check).
 
-### Nested Scopes - Pickling Values between High-level types
+### Nested Scopes - Passing between High-level types
 
 **TODO**
 
