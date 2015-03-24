@@ -241,7 +241,12 @@ This example is checked automatically in the test suite: [test file](https://git
 
 ### Nested Scopes - Passing between High-level types
 
-**TODO**
+Sometimes programmers may need to communicate between different high-level types, such as, for example, between `(Int, Int)` and `(Float, Float)`. This is possible in two ways:
+
+* Communicating through the high-level types, converting both tuple components to floating-point numbers or
+* Communicating through the representation types, in a commonly accepted format
+
+The `scopes-pickling.scala` test shows the second point:
 
 ```scala
 adrt(IntPairAsLong) {
@@ -254,9 +259,32 @@ adrt(IntPairAsLong) {
 }
 ```
 
-The output is:
+Instead of creating a pair of integers and converting its components to floating-point values, the `pickle` and `unpickle` methods expect a long integer, which they treat as the representation type. However, since the encodings for `(Int, Int)` and `(Float, Float)` are different, the methods do require some work.
+
+Still, what is interesting to notice is that no tuple object is created when pickling and unpickling:
 
 ```
+$ ildl-scalac scopes-pickling.scala -Xprint:ildl-commit
+[[syntax trees at end of               ildl-commit]] // scopes-pickling.scala
+package test {
+  object ScopePicklingTest extends Object {
+    ...
+    def main(args: Array[String]): Unit = {
+      val n1: Long = IntPairAsLong.toRepr(new (Int, Int)(1, 0));
+      val n2: Long = FloatPairAsLong.toRepr(new (Float, Float)(3.0, 4.0));
+      val n3: Long = FloatPairAsLong.implicit_FloatPairPickle_unpickle(n2, IntPairAsLong.implicit_IntPairPickle_pickle(n1));
+      val n4: Long = IntPairAsLong.implicit_IntPairPickle_unpickle(n1, FloatPairAsLong.implicit_FloatPairPickle_pickle(n2));
+      println("".+(IntPairAsLong.fromRepr(n1)).+(" and ").+(FloatPairAsLong.fromRepr(n3)));
+      println("".+(FloatPairAsLong.fromRepr(n2)).+(" and ").+(IntPairAsLong.fromRepr(n4)))
+    }
+  }
+}
+```
+
+When running the example, the output is:
+
+```
+$ ildl-scala test.ScopePicklingTest
 (1,0) and (1.0,0.0)
 (3.0,4.0) and (3,4)
 ```
