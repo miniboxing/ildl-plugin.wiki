@@ -239,6 +239,31 @@ Since the program is type-checked at the high level, before the `ildl` transform
 
 This example is checked automatically in the test suite: [test file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-conflicting-repr.scala), [flags file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-conflicting-repr.flags) and [check file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-conflicting-repr.check).
 
+### Nested Scopes - Pickling Values between High-level types
+
+**TODO**
+
+```scala
+adrt(IntPairAsLong) {
+  adrt(FloatPairAsLong) {
+    val n1 = (1, 0)
+    val n2 = (3f, 4f)
+    val n3 = n2.unpickle(n1.pickle)
+    val n4 = n1.unpickle(n2.pickle)
+  }
+}
+```
+
+The output is:
+
+```
+(1,0) and (1.0,0.0)
+(3.0,4.0) and (3,4)
+```
+
+This example is checked automatically in the test suite: [test file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-pickling.scala), [flags file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-pickling.flags) and [check file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-pickling.check).
+
+
 ### Nested Scopes - Cascading Scopes
 
 The last example is probably the most complex. It shows two nested transformations, from pairs of integers to long integers and then from long integers to floating-point numbers:
