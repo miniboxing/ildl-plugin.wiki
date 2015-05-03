@@ -137,6 +137,72 @@ Again, the focus on correctness is apparent: even a diligent programmer who woul
 
 This example is checked automatically in the test suite: [test file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/coerce-complex-2.scala), [flags file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/coerce-complex-2.flags) and [check file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/coerce-complex-2.check).
 
+### Disjoint Scopes - Collaborating
+
+Let us now assume we have defined the `BigIntAsLong` scope:
+
+```
+  object BigIntAsLong extends TransformationDescription {
+    def toRepr(high: BigInt): Long @high = {
+      assert(high.isValidLong)
+      high.longValue()
+    }
+    def toHigh(repr: Long @high): BigInt = BigInt(repr)
+    ...
+  }
+```
+
+So far, so good. But the program you are using also uses a `Queue[BigInt]` to store values, like the [Hamming numbers example](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Container-Replacement). Unfortunately, the `ildl` transformation is not capable of transforming the `BigIng` high-level type inside generics, since it's not in control of what the `Queue` collection does to the values.
+
+To optimize the `Queue[BigInt]` objects, another transformation description object is necessary:
+
+```
+  object BigIntQueueAsLongQueue extends TransformationDescription {
+    def toRepr(high: Queue[BigInt]): Queue[Long] @high =
+      high.map(x => { assert(x.isValidLong); x.longValue() })
+    def toHigh(repr: Queue[Long] @high): Queue[BigInt] =
+      repr.map(x => BigInt(x))
+    ...
+  }
+```
+
+A question that arises is how are the `enqueue`/`dequeue` operations transformed? Since the `BigIntQueueAsLongQueue` only handles `Queue[BigIng]`, it does not transform the `BigInt` accepted by `enqueue` and returned by the `dequeue` operation to a `Long`. That's a shame -- whenever we pass values to the queue, the program needs to convert them to `BigInt`, losing performance. The following code would be transformed to:
+
+```
+  adrt(BigIntAsLong) {
+    adrt(BigIntQueueAsLongQueue) {
+      val q: Queue[BigInt] = Queue[BigInt](BigInt(1), BigInt(2), BigInt(3))
+      val v: BigInt = q.dequeue
+    } 
+  }
+```
+
+Is transformed to:
+
+```
+  val q: Queue[Long] = ...
+  val v: Long = BigIntAsLong.toRepr(q.dequeue) // too bad!
+```
+
+Fortunately, we can fix this by using the optional argument of the `@high` annotation:
+
+```
+  object BigIntQueueAsLongQueue extends TransformationDescription {
+    ... // toHigh, toRepr
+    def extension_dequeue(queue: Queue[Long] @high): Long @high(BigIntAsLong) =
+      queue(idx)
+  }
+```
+
+What the `@high(BigIntAsLong)` says: the `Long` is encoded with the `BigIntAsLong` transformation and corresponds to the `BigInt` result. Oh goodie! The result is:
+
+```
+  val q: Queue[Long] = ...
+  val v: Long = q.dequeue
+```
+
+This example is checked automatically in the test suite: [test file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/coerce-collaborating-2.scala), [flags file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/coerce-collaborating-2.flags) and [check file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/coerce-collaborating-2.check).
+
 The next section will show nested scopes.
 
 ## Nested Scopes
