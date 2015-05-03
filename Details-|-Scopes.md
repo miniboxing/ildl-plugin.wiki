@@ -64,14 +64,14 @@ object IntPairAsLong extends RigidTransformationDescription {
   type High = (Int, Int)
   type Repr = Long
   def toRepr(pair: (Int, Int)): Long @high = ...
-  def fromRepr(l: Long @high): (Int, Int) = ...
+  def toHigh(l: Long @high): (Int, Int) = ...
 }
 
 object IntPairAsFloat extends RigidTransformationDescription {
   type High = (Int, Int)
   type Repr = Float
   def toRepr(pair: (Int, Int)): Float @high = ...
-  def fromRepr(l: Float @high): (Int, Int) = ...
+  def toHigh(l: Float @high): (Int, Int) = ...
 }
 ````
 
@@ -88,21 +88,21 @@ val n2: (Int, Int) @repr(IntPairAsFloat) = n1;
 
 So far, the assignment is still correct, as both values have the `(Int, Int)` high-level type. The [`ildl-bridge` phase](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7C-Bridges) leaves the tree intact, as there are no overrides.
 
-In the coercion phase, the ildl-plugin allows the representation types to take over. Thus, while `n1` still has type `(Int, Int) @repr(IntPairAsLong)`, it is no longer compatible with either `(Int, Int)` or `(Int, Int) @repr(IntPairAsFloat)`. In order to resolve this incompatibility, the `toRepr` and `fromRepr` methods of the transformation description objects are invoked:
+In the coercion phase, the ildl-plugin allows the representation types to take over. Thus, while `n1` still has type `(Int, Int) @repr(IntPairAsLong)`, it is no longer compatible with either `(Int, Int)` or `(Int, Int) @repr(IntPairAsFloat)`. In order to resolve this incompatibility, the `toRepr` and `toHigh` methods of the transformation description objects are invoked:
 
 ```scala
 val n1: (Int, Int) @repr(IntPairAsLong) = IntPairAsLong.toRepr(new (Int, Int)(1, 0));
-val n2: (Int, Int) @repr(IntPairAsFloat) = IntPairAsFloat.toRepr(IntPairAsLong.fromRepr(n1()));
+val n2: (Int, Int) @repr(IntPairAsFloat) = IntPairAsFloat.toRepr(IntPairAsLong.toHigh(n1()));
 ```
 
-The reason for introducing so many `toRepr` and `fromRepr` calls in the `ildl-coerce` phase becomes apparent in the `ildl-commit`, where the actual representation types are used:
+The reason for introducing so many `toRepr` and `toHigh` calls in the `ildl-coerce` phase becomes apparent in the `ildl-commit`, where the actual representation types are used:
 
 ```scala
 val n1: Long = IntPairAsLong.toRepr(new (Int, Int)(1, 0));
-val n2: Float = IntPairAsFloat.toRepr(IntPairAsLong.fromRepr(n1()));
+val n2: Float = IntPairAsFloat.toRepr(IntPairAsLong.toHigh(n1()));
 ```
 
-As mentioned above, correctness is a primary concern in the `ildl` transformation. Therefore, the `n1` value, meant to be represented as a long integer, could not be directly assigned to a floating-point number, as that would lose its semantic `(Int, Int)` meaning. Instead, the `ildl-coerce` phase transformed `n1` from `Long` to `(Int, Int)` first and then from `(Int, Int)` to `Float` using the `toRepr` and `fromRepr` methods provided by the transformation description objects.
+As mentioned above, correctness is a primary concern in the `ildl` transformation. Therefore, the `n1` value, meant to be represented as a long integer, could not be directly assigned to a floating-point number, as that would lose its semantic `(Int, Int)` meaning. Instead, the `ildl-coerce` phase transformed `n1` from `Long` to `(Int, Int)` first and then from `(Int, Int)` to `Float` using the `toRepr` and `toHigh` methods provided by the transformation description objects.
 
 This example is checked automatically in the test suite: [test file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-nested.scala), [flags file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-nested.flags) and [check file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-nested.check).
 
@@ -123,14 +123,14 @@ The `adrt` scope, on the other hand, marks the `n1` value with the `@repr` annot
 
 ```scala
   val n1: (Int, Int) @repr(IntPairAsLong) = ...
-  val n2: Any = IntPairAsLong.fromRepr(n1)
+  val n2: Any = IntPairAsLong.toHigh(n1)
 ```
 
 Finally, the `ildl-commit` phase transforms the code to:
 
 ```scala
   val n1: Long = ...
-  val n2: Any = IntPairAsLong.fromRepr(n1)
+  val n2: Any = IntPairAsLong.toHigh(n1)
 ```
 
 Again, the focus on correctness is apparent: even a diligent programmer who would prepare the implicit conversions and import them into the scope would still have trouble with this example, as there would not be any compiler error -- the code would be compiled successfully and a `Long` value would pop up instead of the expected pair of integers `(Int, Int)`.
@@ -340,8 +340,8 @@ package test {
       val n2: Long = FloatPairAsLong.toRepr(new (Float, Float)(3.0, 4.0));
       val n3: Long = FloatPairAsLong.implicit_FloatPairPickle_unpickle(n2, IntPairAsLong.implicit_IntPairPickle_pickle(n1));
       val n4: Long = IntPairAsLong.implicit_IntPairPickle_unpickle(n1, FloatPairAsLong.implicit_FloatPairPickle_pickle(n2));
-      println("".+(IntPairAsLong.fromRepr(n1)).+(" and ").+(FloatPairAsLong.fromRepr(n3)));
-      println("".+(FloatPairAsLong.fromRepr(n2)).+(" and ").+(IntPairAsLong.fromRepr(n4)))
+      println("".+(IntPairAsLong.toHigh(n1)).+(" and ").+(FloatPairAsLong.toHigh(n3)));
+      println("".+(FloatPairAsLong.toHigh(n2)).+(" and ").+(IntPairAsLong.toHigh(n4)))
     }
   }
 }
