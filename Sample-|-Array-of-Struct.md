@@ -1,4 +1,6 @@
 ```
+> ildl-benchmarks/runMain ildl.benchmark.aos2soa.BenchmarkRunner
+...
 ::Benchmark readingsAverage::
 cores: 8
 hostname: sun-cpu
