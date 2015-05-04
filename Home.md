@@ -15,7 +15,6 @@ The `ildl-plugin` is a Scala compiler plugin that allows programmers to define c
  * [Scope Nesting](Details-|-Scopes)
  * [Bridges](Details-|-Bridges)
  * [Implicit Conversions](Details-|-Implicit-Conversions)
- * [Scope Implementation](Details-|-Scope-Implementation)
 
 Enjoy!
 
