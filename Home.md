@@ -3,7 +3,7 @@ The `ildl-plugin` is a Scala compiler plugin that allows programmers to define c
 * Tutorial
  * [Introduction](Tutorial-|-Introduction)
  * [Getting Started](Tutorial-|-Getting-Started)
-* Samples and benchmarks
+* Sample transformations
  * [Data Representation](Sample-|-Data-Representation)
  * [Container Replacement](Sample-|-Container-Replacement)
  * [Deforestation](Sample-|-Deforestation)
