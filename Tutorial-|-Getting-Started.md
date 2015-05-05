@@ -1,3 +1,5 @@
+*If you haven't read the [Introduction](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Introduction) yet, it's a good time to do so, as this tutorial assumes familiarity with the high-level goals of the `ildl-plugin` project.*
+
 We present an automated and composable approach that allows programmers to
 safely change the data representation in delimited scopes containing anything
 from expressions to entire class definitions.
@@ -217,3 +219,7 @@ object IntPairAsLong extends Object with ildl.RigidTransformationDescription {
 };
 val n1: Long = IntPairAsLong.toRepr(new (Int, Int)(1, 0));
 ```
+
+### From here:
+ * **to continue reading about the automated solution, jump to the [data representation transformation](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Data-Representation)**
+ * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
