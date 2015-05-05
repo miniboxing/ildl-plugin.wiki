@@ -1,4 +1,46 @@
-The `ildl-plugin` is a compiler plugin that allows programmers to define custom transformations and apply them to local scopes without affecting the program correctness. There are many use cases, including [specializing the data structures](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Data-Representation), [replacing collections by more efficient ones](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Container-Replacement) in a safe way and performing [deforestation automatically](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Deforestation).
+The `ildl` plugin in Scala allows programmers to define custom transformations and apply them to local scopes without affecting the program correctness. Using `ildl`, we were able to optimize the [data representation](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Data-Representation) in our programs, to [tweak the collection representation](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Container-Replacement), to [perform deforestation](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Deforestation) and to [optimize arrays of structs](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Array-of-Struct), producing speedups between **`1.8x`** and **`13x`**. 
+
+But before we go on to the [Getting Started section](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Getting-Started), let's take a a minute to motivate this work: Why we need custom transformations that apply to local scopes?
+
+## Motivation
+
+**Abstraction** is a programmer's best friend. When we think about an `Actor` we don't think about the exact machine it is running on, the possible failures or how we communicate to that actor. Instead, we see it as an entity which can send and receive messages, wherever it is. Similarly, when we think about a `Matrix`, we don't think whether it's dense or sparse, whether it's stored in a row- or column-major format or how the standard operations are implemented. Instead, we focus on the algorithm we're implementing using actors and matrices, on the higher-level goal. 
+
+**Domain-specific libraries** naturally answer the need for abstraction. Following the brilliant [Growing a Language presentation by Guy Steele at OOPSLA 1997)](https://www.youtube.com/watch?v=_ahvzDzKdB0), modern languages expose a very small set of core concepts, such as values, methods and classes and allow libraries to extend the syntax to expose new domain-specific exposing new concepts, that the programmer can readily use. We have actor libraries, linear algebra libraries, cluster management libraries, image editing libraries and so on. Each of these expose concepts from their own domain and allow us 
+
+However, abstraction and 
+
+**Why Do We Need Custom Transformations?**
+
+We'll be looking into four main points here:
+ * Abstraction
+ * Libraries
+ * Optimization
+ * Transformations
+
+These steps will naturally guide us to understand why custom transformations are necessary.
+
+**Abstraction** is a programmer's best friend. Consider:
+
+![X(t}](http://upload.wikimedia.org/math/2/e/7/2e7d6dce07cd9ad4da7e99620e42837e.png) <br/>
+![Y(t)](http://upload.wikimedia.org/math/f/d/3/fd3b359a461578ccdc670e50712579f6.png)
+
+Some lucky readers may remember these equations correspond to an ellipse. 
+Still, a much easier way to phrase this is:
+
+```
+  new Ellipse(a, b).tr(X_c, Y_c)
+```
+
+What we've done is to abstract over the 
+
+The Scala `ildl-plugin` allows programmers to define high-level, custom and scoped transformations. Let's go through these three qualities:
+ * **high-level** means they are specified in the Scala programming language, without the need for a special transformation domain-specific language
+ * **custom** because they are allowed to change the data representation and operation behavior 
+ * **scoped** because they need not be globally applied -- instead, they can be applied only to those parts of the program 
+
+
+There are many use cases, including [specializing the data structures](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Data-Representation), [replacing collections by more efficient ones](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Container-Replacement) in a safe way and performing [deforestation automatically](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Deforestation).
 
 ## Motivation
 
