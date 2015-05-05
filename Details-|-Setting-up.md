@@ -1,8 +1,4 @@
-*If you haven't read the [Introduction](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Introduction) and [Getting Started](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Getting-Started) pages already, it's a good time to do so, as this benchmark description assumes familiarity with the `ildl-plugin`.*
-
-### From here:
- * **continue reading the tutorial on [exploring the source code, tests and samples](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7C-Source-Code)**
- * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
+*If you haven't read the [Introduction](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Introduction) and [Getting Started](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Getting-Started) pages already, it's a good time to do so, as this section assumes familiarity with the `ildl-plugin`.*
 
 In this section we describe the steps to set-up ildl-plugin by building it from source from the included script.
 
@@ -47,3 +43,7 @@ This command compiles all tests in the directory ```ildl-plugin/tests/correctnes
 
 ## Benchmarks
 For benchmarks we use ScalaMeter. ScalaMeter is a microbenchmarking and performance regression testing framework for the JVM. It provides benchmark automation, reporting and it eliminates the noise of some optimizations that the dynamic compiler may employ and disturb the results.
+
+### From here:
+ * **continue reading the tutorial on [exploring the source code, tests and samples](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7C-Source-Code)**
+ * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
