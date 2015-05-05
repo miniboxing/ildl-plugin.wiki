@@ -1,3 +1,21 @@
+*If you haven't read the [Introduction](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Introduction) and [Getting Started](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Getting-Started) pages already, it's a good time to do so, as this benchmark description assumes familiarity with the `ildl-plugin`.*
+
+## Problem
+
+## Solution
+
+### Description Object
+
+### Transformed Code 
+
+## Benchmark
+
+### From here:
+ * **to continue reading the samples and benchmarks series, jump to the [container replacement example](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Container-Replacement)**
+ * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
+
+
+
 ```
 > ildl-benchmarks/runMain ildl.benchmark.gcd.BenchmarkRunner
 ...
