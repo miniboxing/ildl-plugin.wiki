@@ -1,3 +1,20 @@
+*If you haven't read the [Introduction](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Introduction) and [Getting Started](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Getting-Started) pages already, it's a good time to do so, as this benchmark description assumes familiarity with the `ildl-plugin`.*
+
+## Problem
+
+## Solution
+
+### Description Object
+
+### Transformed Code 
+
+## Benchmark
+
+### From here:
+ * **continue reading the tutorial on [setting up `ildl`](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7C-Setting-up)**
+ * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
+
+
 ```
 > ildl-benchmarks/runMain ildl.benchmark.aos2soa.BenchmarkRunner
 ...
