@@ -10,12 +10,6 @@
 
 ## Benchmark
 
-### From here:
- * **to continue reading the samples and benchmarks series, jump to the [container replacement example](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Container-Replacement)**
- * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
-
-
-
 ```
 > ildl-benchmarks/runMain ildl.benchmark.gcd.BenchmarkRunner
 ...
@@ -35,3 +29,7 @@ In a table:
 |  `10K runs` | compiled    |     `3.0` us |     `0.2` us |
 
 Conclusion: the speedups observed range between **`3.2x`** and **`13.6x`**.
+
+### From here:
+ * **to continue reading the samples and benchmarks series, jump to the [container replacement example](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Container-Replacement)**
+ * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
