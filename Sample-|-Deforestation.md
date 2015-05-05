@@ -401,5 +401,5 @@ There are some observations/fine print disclaimers:
 * Numbers are jittery due to patterns in the otherwise non-deterministic Garbage Collection cycles -- some sizes cause.
 
 ### From here:
- * **to continue reading the samples and benchmarks series, jump to the [off-heap memory example](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Off-heap-Memory)**
+ * **to continue reading the samples and benchmarks series, jump to the [array of struct optimization](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Array-of-Struct)**
  * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
