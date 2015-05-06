@@ -1,20 +1,22 @@
-The `ildl-plugin` is a Scala compiler plugin that allows programmers to define custom transformations and apply them to local scopes without affecting the program correctness. The following pages are structured as a step-by-step guide on how to use the `ildl-plugin`:
+The `ildl` plugin for Scala allows programmers to define custom transformations for their code. In turn, the transformations allow the compiler to optimize the data encoding, storage and operations, resulting in faster executions and a lower memory footprint. On our benchmarks, `ildl` transformations induced speedups between **`1.8x`** and **`13x`**. 
 
-* Tutorial
- * [Introduction](Tutorial-|-Introduction)
- * [Getting Started](Tutorial-|-Getting-Started)
-* Sample transformations
- * [Data Representation](Sample-|-Data-Representation)
- * [Container Replacement](Sample-|-Container-Replacement)
- * [Deforestation](Sample-|-Deforestation)
- * [Array of Struct](Sample-|-Array-of-Struct)
-* Details
- * [Setting up `ildl`](Details-|-Setting-up)
- * [Source code, Samples and the Test Suite](Details-|-Source-Code)
- * [Transformation Description](Details-|-Transformation-Description)
- * [Scope Nesting](Details-|-Scopes)
- * [Bridges](Details-|-Bridges)
- * [Implicit Conversions](Details-|-Implicit-Conversions)
-
+* Tutorial:
+ * [[Introduction|Tutorial-Introduction]]
+ * [[Motivation|Tutorial-Motivation]]
+ * [[Transformation|Tutorial-Transformation]]
+ * [[Exploring the Source Code|Tutorial-Source-Code]]
+* Sample transformations:
+ * [[Memory-efficient data encoding|Sample-Data-Encoding]]
+ * [[Access-efficient collections|Sample-Efficient-Collections]]
+ * [[Optimizing the operations executed through deforestation|Sample-Deforestation]]
+ * [[Optimizing the underlying collection storage|Sample-Array-of-Struct]]
+* Setting up:
+ * [[Setting up `ildl`|Setup-Overview]]
+* Specific details:
+ * [[Transformation Description|Details-Transformation-Description]]
+ * [[Scope Nesting|Details-Scope-Nesting]]
+ * [[Object model and Bridges|Details-Object-Model]]
+ * [[Transforming Generics|Details-Generics]]
+ 
 Enjoy!
 
