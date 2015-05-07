@@ -1,16 +1,10 @@
 *This is a very high-level document explaining why we need the `ildl` transformation and where it fits into the universe of programming languages and execution platforms.*
 
-**Abstraction** drove many of the breakthroughs in programming languages were related to abstraction:
+**Abstraction** drove many of the breakthroughs in programming techniques:
  * Fortran and C used variables to abstract over stack slots and processor registers
  * Smalltalk and later Java became know for the object-oriented approach to code evolution
  * Erlang included message-passing as a first-class language citizen, spurring a new direction in programming
- * "Building a language"
-
-When we think about an `Actor` we don't think about the exact machine it is running on, the network topology or what protocols are used to communicate to that actor. Instead, we see it as an entity that can send and receive messages, wherever it is. Similarly, when we think about a `Matrix`, we don't think whether it's dense or sparse, whether it's stored in a row- or column-major format or how the standard operations are implemented. Instead, we focus on the algorithm we're implementing using actors and matrices, on the higher-level goal. 
-
-Here, we're paying the cost of abstraction. 
-
-**Domain-specific libraries** naturally answer the need for abstraction. Following the brilliant [Growing a Language presentation by Guy Steele at OOPSLA 1997)](https://www.youtube.com/watch?v=_ahvzDzKdB0), modern languages expose a very small set of core concepts, such as values, methods and classes and allow libraries to extend the syntax to provide new domain-specific concepts, which aid the programmer in solving the specific problem. We have actor libraries, linear algebra libraries, cluster management libraries, image editing libraries and so on. 
+ * ["Growing a Language" (Guy Steele, OOPSLA '97 keynote)](https://www.youtube.com/watch?v=_ahvzDzKdB0) spurred the development of small language cores with flexible syntax, allowing libraries to inject entities which feel as first-class. This, in turn, spurred the development of domain-specific libraries, minimizing the difference between what programmers think and what they write (compare `m1 * m2` for the matrix multiplication to 3 nested for loops)
 
 **Overhead** is the most common problem that plagues domain-specific libraries. This occurs because, compared to low-level, hand-tuned code, the libraries have to make pessimistic assumptions about the way they are used by the outside code. While hand-optimized code makes use of both the domain-specific information (e.g. that `coll.map(f).map(g) == coll.map(f andThen g)`) and the low-level optimization opportunities, domain-specific libraries are stuck with very lousy translations: there is no means of expressing high-level optimization opportunities and low-level optimizations such as inlining and escape analysis are prevented by modularity, which dictates that code should be separately compiled and should be able to perform load-time linking.
 
