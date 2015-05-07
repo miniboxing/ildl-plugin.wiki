@@ -1,12 +1,43 @@
 *This is a very high-level document explaining why we need the `ildl` transformation and where it fits into the universe of programming languages and execution platforms.*
 
 **Abstraction** drove many of the breakthroughs in programming techniques:
- * Fortran and C used variables to abstract over stack slots and processor registers
- * Smalltalk pushed the object-oriented approach to code evolution forward
- * Erlang spurring a new programming paradigm by including message-passing as a first-class language feature
- * ["Growing a Language" (Guy Steele, OOPSLA '97 keynote)](https://www.youtube.com/watch?v=_ahvzDzKdB0) spurred the development of small language cores with flexible syntax, allowing libraries to inject entities which feel as first-class. This, in turn, spurred the development of domain-specific libraries, minimizing the difference between what programmers think and what they write (compare `m1 * m2` for the matrix multiplication to 3 nested for loops)
+ * Fortran and C used variables to abstract over stack slots and processor registers;
+ * Smalltalk made the object-oriented approach to code evolution easy to use;
+ * Haskell pioneered Parametric polymorphism and Generics, which allowed abstracting not only over values, but also over types;
+ * Erlang spurred the reactive programming paradigm by including message-passing as a first-class language feature, a feature adopted in many other languages today (see the [ReactiveX platform](http://reactivex.io/));
+ * ["Growing a Language" (Guy Steele, OOPSLA '97 keynote)](https://www.youtube.com/watch?v=_ahvzDzKdB0) spurred the development of small languages with flexible syntax, allowing libraries to inject new concepts which feel like first-class language features. This prompted the development of domain-specific libraries, which minimize the difference between what programmers think and what they write (compare `m1 * m2` for the matrix multiplication to 3 nested for loops).
 
-**Overhead** is the most common problem that plagues domain-specific libraries. This occurs because, compared to low-level, hand-tuned code, the libraries have to make pessimistic assumptions about the way they are used by the outside code. While hand-optimized code makes use of both the domain-specific information (e.g. that `coll.map(f).map(g) == coll.map(f andThen g)`) and the low-level optimization opportunities, domain-specific libraries are stuck with very lousy translations: there is no means of expressing high-level optimization opportunities and low-level optimizations such as inlining and escape analysis are prevented by modularity, which dictates that code should be separately compiled and should be able to perform load-time linking.
+**Overhead** is the biggest problem that plagues abstraction. Each abstraction layer has to make pessimistic assumptions about the layers above and below, sacrificing performance along the way. And, at each level of abstraction, we have come up with specific solutions that optimize the execution:
+
+| Abstraction               | Corresponding Optimizer                        |
+|---------------------------|------------------------------------------------|
+| variables                 | low-level optimizers                           |
+| object-orientation        | profiling interpreters, JIT compilers, tracers |
+| generics                  | compiler specialization, value class support   |
+| domain-specific libraries | ???                                            |
+
+Except for **domain-specific libraries**. To see why, let us take an example of a common library for data manipulation, the collections library in Scala. The following code prints the prime numbers up to `N` with a fixed sum of their digits (for example `13` has sum of digits `4 = 1 + 3`). In Scala, we can write it as:
+
+```scala
+def printPrimesUpToNwithSumOfDigits(N: Int, sod: Int) = {
+  val numbersUpToN = Vector(2 to N)
+  val primesUpToN = numbersUpToN.map(isPrime(_))
+  val primesUpToNwithSoD = primesUpToN.filter(sumOfDigits(_) == sod)
+  primesUpToNwithSoD.foreach(println(_))
+}
+```
+
+There is no reason to create the intermediate `primes*` vectors, as their elements are immediately consumed by the next operation. In practice, this operation is called deforestation or fusion. Performing deforestation is a difficult task, as the functions passed to `map` and `filter` have to be pure, otherwise their side effects can be reordered and even duplicated. 
+
+The fundamental approaches takes so far are:
+ * aggressive inlining and analysis in the compiler backend (and/or) JIT compiler: the effect analyses become overwhelmingly complex even for the simple mapping and filtering operations of the Radix-balanced Vector;
+ * restricting the language to be pure (Haskell, Clojure), allowing the lazyfication of collection operations at the expense of expressive power (some may argue against this, but some patters are no longer allowed)
+ * metaprogramming
+
+Yet, unless the language is pure (Haskell, Clojure), this operation cannot be done automatically, since it could reorder and duplicate the side effects performed by the function. And, at the moment, we do not have a good solution for purity analysis. Therefore, collections take one of the two approaches:
+ * perform deforestation, despite the risks (Java collections)
+ * keep the eager semantics, producing redundant collections at each step (Scala collections)
+```
 
 Now it's getting warm:
 
