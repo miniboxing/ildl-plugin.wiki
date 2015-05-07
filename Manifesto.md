@@ -2,8 +2,8 @@
 
 **Abstraction** drove many of the breakthroughs in programming techniques:
  * Fortran and C used variables to abstract over stack slots and processor registers
- * Smalltalk and later Java became know for the object-oriented approach to code evolution
- * Erlang included message-passing as a first-class language citizen, spurring a new direction in programming
+ * Smalltalk and later Java pushed the object-oriented approach to code evolution forward
+ * Erlang spurring a new programming paradigm by including message-passing as a first-class language feature
  * ["Growing a Language" (Guy Steele, OOPSLA '97 keynote)](https://www.youtube.com/watch?v=_ahvzDzKdB0) spurred the development of small language cores with flexible syntax, allowing libraries to inject entities which feel as first-class. This, in turn, spurred the development of domain-specific libraries, minimizing the difference between what programmers think and what they write (compare `m1 * m2` for the matrix multiplication to 3 nested for loops)
 
 **Overhead** is the most common problem that plagues domain-specific libraries. This occurs because, compared to low-level, hand-tuned code, the libraries have to make pessimistic assumptions about the way they are used by the outside code. While hand-optimized code makes use of both the domain-specific information (e.g. that `coll.map(f).map(g) == coll.map(f andThen g)`) and the low-level optimization opportunities, domain-specific libraries are stuck with very lousy translations: there is no means of expressing high-level optimization opportunities and low-level optimizations such as inlining and escape analysis are prevented by modularity, which dictates that code should be separately compiled and should be able to perform load-time linking.
