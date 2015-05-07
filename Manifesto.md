@@ -1,9 +1,10 @@
-**This is a very high-level document explaining why we need the ildl transformation. No technical details here!**
+*This is a very high-level document explaining why we need the `ildl` transformation and where it fits into the universe of programming languages and execution platforms.*
 
-**Abstraction** is a programmer's best friend. Many of the breakthroughs in programming languages were made through abstractions:
+**Abstraction** drove many of the breakthroughs in programming languages were related to abstraction:
  * Fortran and C used variables to abstract over stack slots and processor registers
- * Smalltalk and Java 
-
+ * Smalltalk and later Java became know for the object-oriented approach to code evolution
+ * Erlang included message-passing as a first-class language citizen, spurring a new direction in programming
+ * "Building a language"
 
 When we think about an `Actor` we don't think about the exact machine it is running on, the network topology or what protocols are used to communicate to that actor. Instead, we see it as an entity that can send and receive messages, wherever it is. Similarly, when we think about a `Matrix`, we don't think whether it's dense or sparse, whether it's stored in a row- or column-major format or how the standard operations are implemented. Instead, we focus on the algorithm we're implementing using actors and matrices, on the higher-level goal. 
 
