@@ -2,7 +2,7 @@
 
 **Abstraction** drove many of the breakthroughs in programming techniques:
  * Fortran and C used variables to abstract over stack slots and processor registers
- * Smalltalk and later Java pushed the object-oriented approach to code evolution forward
+ * Smalltalk pushed the object-oriented approach to code evolution forward
  * Erlang spurring a new programming paradigm by including message-passing as a first-class language feature
  * ["Growing a Language" (Guy Steele, OOPSLA '97 keynote)](https://www.youtube.com/watch?v=_ahvzDzKdB0) spurred the development of small language cores with flexible syntax, allowing libraries to inject entities which feel as first-class. This, in turn, spurred the development of domain-specific libraries, minimizing the difference between what programmers think and what they write (compare `m1 * m2` for the matrix multiplication to 3 nested for loops)
 
