@@ -4,7 +4,7 @@ This page will present another one of the `adrt` use cases: *collection deforest
 
 The benchmark results, shown in the last section, speed up our `leastSquares` benchmark by factors ranging between **`3.4x`** and **`6x`** over the normal collections and between **`2.9x`** and **`4x`** over the dedicated `scala-blitz` collection optimizer.
 
-The benchmark files described in the reminder of this presentation are available in the [`ildl-plugin` repository, in the `tests/benchmarks/src/ildl/benchmark/deforest` directory](https://github.com/miniboxing/ildl-plugin/tree/master/tests/benchmarks/src/ildl/benchmark/deforest).
+The benchmark files described in the reminder of this presentation are available in the [`ildl-plugin` repository](https://github.com/miniboxing/ildl-plugin/), in the [`tests/benchmarks/src/ildl/benchmark/deforest` directory](https://github.com/miniboxing/ildl-plugin/tree/master/tests/benchmarks/src/ildl/benchmark/deforest).
 
 ## The Problem
 
