@@ -44,5 +44,5 @@ The `ildl` transformations have a series of desirable properties:
 
  * if you want to see an example and learn more about the motivation behind `ildl`, see the [**Motivation section**](Tutorial-~-Motivation) of the tutorial
  * if you want to see the transformation in action, see the [**Transformation section**](Tutorial-~-Transformation) of the tutorial
- * or get back to the [[**home page**|Home]].
+ * or get back to the **[[home page|Home]]**.
 
