@@ -2,10 +2,10 @@ The `ildl` plugin for Scala allows programmers to define custom transformations 
 
 The transformation mechanism provided by the `ildl` plugin is very versatile and can accommodate a wide range of use cases:
 
- * [[Memory-efficient data encoding|Sample-Data-Encoding]]
- * [[Access-efficient collections|Sample-Efficient-Collections]]
- * [[Optimizing the operations executed through deforestation|Sample-Deforestation]]
- * [[Optimizing the underlying collection storage|Sample-Array-of-Struct]]
+ * [[Memory-efficient data encoding|Sample-~-Data-Encoding]]
+ * [[Access-efficient collections|Sample-~-Efficient-Collections]]
+ * [[Optimizing the operations executed through deforestation|Sample-~-Deforestation]]
+ * [[Optimizing the underlying collection storage|Sample-~-Array-of-Struct]]
 
 Defining a transformation is as simple as defining a Scala object:
 
@@ -42,7 +42,7 @@ The `ildl` transformations have a series of desirable properties:
 
 ### From here:
 
- * if you want to see an example and learn more about the motivation behind `ildl`, see the [**>> Motivation section**](Tutorial-Motivation) of the tutorial
- * if you want to see the transformation in action, see the [**>> Transformation section**](Tutorial-Transformation) of the tutorial
- * or get back to the [[**>> home page**|Home]].
+ * if you want to see an example and learn more about the motivation behind `ildl`, see the [**Motivation section**](Tutorial-~-Motivation) of the tutorial
+ * if you want to see the transformation in action, see the [**Transformation section**](Tutorial-~-Transformation) of the tutorial
+ * or get back to the [[**home page**|Home]].
 
