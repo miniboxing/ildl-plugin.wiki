@@ -43,6 +43,6 @@ The `ildl` transformations have a series of desirable properties:
 ### From here:
 
  * to see an example and learn more about the motivation behind `ildl`, see the **[[Motivation section|Tutorial-~-Motivation]]**
- * to see the transformation in action, visit the **[[Transformation section|Tutorial-~-Transformation]**
+ * to see the transformation in action, visit the **[[Transformation section|Tutorial-~-Transformation]]**
  * or get back to the **[[home page|Home]]**.
 
