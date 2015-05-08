@@ -1,8 +1,10 @@
-*If you haven't read the [Introduction](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Introduction) and [Getting Started](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Getting-Started) pages already, it's a good time to do so, as this benchmark description assumes familiarity with the `ildl-plugin`.*
+*If you haven't read the [introductory Tutorial](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-~-Introduction) already, it's a good time to do so, as this benchmark description assumes familiarity with the `ildl-plugin`.*
 
 This page will present another one of the `adrt` use cases: *collection deforestation*. In the process, we will show how the `adrt` scope enables programmers to write transformations that match and surpass dedicated optimization tools, such as the [`scala-blitz`](https://scala-blitz.github.io/) optimizer.
 
 The benchmark results, shown in the last section, speed up our `leastSquares` benchmark by factors ranging between **`3.4x`** and **`6x`** over the normal collections and between **`2.9x`** and **`4x`** over the dedicated `scala-blitz` collection optimizer.
+
+The benchmark files described in the reminder of this presentation are available in the [`ildl-plugin` repository, in the `tests/benchmarks/src/ildl/benchmark/deforest` directory](https://github.com/miniboxing/ildl-plugin/tree/master/tests/benchmarks/src/ildl/benchmark/deforest).
 
 ## The Problem
 
