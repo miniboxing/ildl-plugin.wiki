@@ -1,22 +1,22 @@
 The `ildl` plugin for Scala allows programmers to define custom transformations for their code. In turn, the transformations allow the compiler to optimize the data encoding, storage and operations, resulting in faster executions and a lower memory footprint. On our benchmarks, `ildl` transformations induced speedups between **`1.8x`** and **`13x`**. 
 
 * Tutorial:
- * [[Introduction|Tutorial-Introduction]]
- * [[Motivation|Tutorial-Motivation]]
- * [[Transformation|Tutorial-Transformation]]
- * [[Exploring the Source Code|Tutorial-Source-Code]]
+ * [[Introduction|Tutorial-~-Introduction]]
+ * [[Motivation|Tutorial-~-Motivation]]
+ * [[Transformation|Tutorial-~-Transformation]]
+ * [[Exploring the Source Code|Tutorial-~-Source-Code]]
 * Sample transformations:
- * [[Memory-efficient data encoding|Sample-Data-Encoding]]
- * [[Access-efficient collections|Sample-Efficient-Collections]]
- * [[Optimizing the operations executed through deforestation|Sample-Deforestation]]
- * [[Optimizing the underlying collection storage|Sample-Array-of-Struct]]
+ * [[Memory-efficient data encoding|Sample-~-Data-Encoding]]
+ * [[Access-efficient collections|Sample-~-Efficient-Collections]]
+ * [[Optimizing the operations executed through deforestation|Sample-~-Deforestation]]
+ * [[Optimizing the underlying collection storage|Sample-~-Array-of-Struct]]
 * Setting up:
- * [[Setting up `ildl`|Setup-Overview]]
+ * [[Setting up `ildl`|Setup-~-Overview]]
 * Specific details:
- * [[Transformation Description|Details-Transformation-Description]]
- * [[Scope Nesting|Details-Scope-Nesting]]
- * [[Object model and Bridges|Details-Object-Model]]
- * [[Transforming Generics|Details-Generics]]
+ * [[Transformation Description|Details-~-Transformation-Description]]
+ * [[Scope Nesting|Details-~-Scope-Nesting]]
+ * [[Object model and Bridges|Details-~-Object-Model]]
+ * [[Transforming Generics|Details-~-Generics]]
  
 Enjoy!
 
