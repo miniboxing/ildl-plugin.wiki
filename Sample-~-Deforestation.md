@@ -1,4 +1,4 @@
-*If you haven't read the [introductory Tutorial](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-~-Introduction) already, it's a good time to do so, as this benchmark description assumes familiarity with the `ildl-plugin`.*
+*If you haven't read the [introductory tutorial](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-~-Introduction) already, it's a good time to do so, as this benchmark description assumes familiarity with the `ildl-plugin`.*
 
 This page will present another one of the `adrt` use cases: *collection deforestation*. In the process, we will show how the `adrt` scope enables programmers to write transformations that match and surpass dedicated optimization tools, such as the [`scala-blitz`](https://scala-blitz.github.io/) optimizer.
 
