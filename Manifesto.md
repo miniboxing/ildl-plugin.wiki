@@ -1,3 +1,7 @@
+<img src="images/work.png" alt="Frog Work Ahead">
+
+**Come back soon for the final page.**
+
 *This is a very high-level document explaining why we need the `ildl` transformation and where it fits into the universe of programming languages and execution platforms.*
 
 **Abstraction** drove many of the breakthroughs in programming techniques:

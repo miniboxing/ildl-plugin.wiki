@@ -133,8 +133,11 @@ This is the "pay as you go" part of the `ildl` plugin: if the transformation des
 
 We glossed over many aspects in the presentation, but we will develop them as we go. There is one specific point in the [[Transformation Description section|Details-Transformation-Description]] which we should state up-front: targeting objects for which identity matters (for example, for synchronization) or which contain mutable state is more difficult and limits what the `ildl` transformations can do. However, targeting immutable objects with value semantics, which means pretty much any functional collection, can be done at will, following the example we've already seen.
 
-The "pay as you go" can extend both ways: in one direction, if you did not cover some use-cases, it will 
+<img src="images/work.png" alt="Frog Work Ahead">
 
+**The rest of this page is under construction.**
+
+The "pay as you go" can extend both ways: in one direction, if you did not cover some use-cases, it will 
 
 ####What if I know something more about my library?
 

@@ -1,4 +1,6 @@
-*If you haven't read the [Introduction](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Introduction) yet, it's a good time to do so, as this tutorial assumes familiarity with the high-level goals of the `ildl-plugin` project.*
+<img src="images/work.png" alt="Frog Work Ahead">
+
+**Come back soon for the final page.**
 
 We present an automated and composable approach that allows programmers to
 safely change the data representation in delimited scopes containing anything

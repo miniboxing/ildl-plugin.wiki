@@ -1,4 +1,6 @@
-*If you haven't read the [Introduction](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Introduction) and [Getting Started](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Getting-Started) pages already, it's a good time to do so, as this section assumes familiarity with the `ildl-plugin`.*
+<img src="images/work.png" alt="Frog Work Ahead">
+
+**This is a stub while we're preparing the documentation. Come back soon for the final page.**
 
 In this section we describe the steps to set-up ildl-plugin by building it from source from the included script.
 
@@ -11,15 +13,15 @@ installation [guide](http://scala-lang.org/download/install.html).
 ## Build
 First clone the github repository.
 
-```shell
-git clone git@github.com:miniboxing/ildl-plugin.git
+```
+$ git clone git@github.com:miniboxing/ildl-plugin.git
 ```
 
 Build the plugin by using the bundled script: ```ildl-scalac``` for the Scala
 compiler bundled with our ildl-plugin.
 
-```shell
-./ildl-scalac <source_file>
+```
+$ ./ildl-scalac <source_file>
 ```
 
 Let the ```ildl-scalac``` script build. This will embed the compiler with the plugin by
@@ -35,8 +37,8 @@ You can use the compiler as the regular ```scalac``` command line tool.
 ## Tests
 To run the test suite that comes with the ildl-plugin you can use the sbt command:
 
-``` shell
-sbt tests
+```
+$ sbt tests
 ```
 
 This command compiles all tests in the directory ```ildl-plugin/tests/correctness/resources/tests``` and validates the expected AST transformations.
