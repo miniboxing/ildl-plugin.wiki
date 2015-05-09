@@ -1,6 +1,4 @@
-
 <img src="http://scala-miniboxing.org/images/ildl-logo.png" alt="ildl logo" width="100" align="right">
-
 The `ildl` plugin for Scala allows programmers to define custom transformations for their code. In turn, the transformations allow the compiler to optimize the data encoding, storage and operations, resulting in faster executions and a lower memory footprint. On our benchmarks, `ildl` transformations induced speedups between **`1.8x`** and **`13x`**. 
 
 * Tutorial:
