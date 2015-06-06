@@ -18,7 +18,7 @@ cd scala-streams
 sbt
 ```
 
-To enable or disable the miniboxing plugin use the ```build.sbt``` configuration file. To run the benchmarks enter the following command in the sbt command line prompt. This runs JMH five times, with five warmup iterations, for 1 fork (more are recommended to measure run-to-run variance) and selects only the streams benchmarks included in the paper. More are included in the benchmark file (baseline and scala-views that are omitted for our purposes here).
+To enable or disable the miniboxing plugin use the ```build.sbt``` configuration file. To run the benchmarks enter the command below in the sbt command line prompt. This runs JMH five times, with five warmup iterations, for 1 fork (more are recommended to measure run-to-run variance) and selects only the streams benchmarks included in the paper. More are included in the benchmark file (baseline and scala-views that are omitted for our purposes here).
 
 ```
 run -i 5 -wi 5 -f 1 ".*streams.*"
@@ -33,7 +33,7 @@ Generic/Erased
 [info] Pipelines.streams_sumOfSquaresEven  avgt    5   97.568 ±  3.274  ms/op
 ```
 
-Enable Miniboxing:
+Enable Miniboxing by enabling (uncommenting) the following declaration:
 ```
 scalacOptions ++= Seq("-P:minibox:mark-all", "-P:minibox:Ykeep-functionX-values")
 ```
@@ -46,7 +46,7 @@ and enter the ```run``` command:
 [info] Pipelines.streams_sumOfSquaresEven  avgt    5  208.794 ± 113.155  ms/op
 ```
 
-Enable Miniboxing + the function layout transformation:
+Enable Miniboxing + the function layout transformation by removing the ```"-P:minibox:Ykeep-functionX-values"``` flag, thus getting the declaration below:
 ```
 scalacOptions ++= Seq("-P:minibox:mark-all")
 ```
