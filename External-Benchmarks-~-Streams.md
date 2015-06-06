@@ -10,11 +10,20 @@ The project uses heavily function types (e.g., ```T => Stream[R]``` for ```flatM
 
 The project uses [JMH](http://openjdk.java.net/projects/code-tools/jmh/) through a necessary wrapper for the build tool that the project uses. The wrapper(sbt plugin) is called [sbt-jmh](https://github.com/ktoso/sbt-jmh).
 
-To enable the sbt console enter ```sbt``` in the directory of the scala-streams project.
+To explore the scala-streams benchmarks you can either a) clone the project via git clone or b) download the archive, disconnected from git. Afterwards invoke the ```sbt``` console. In summary:
 
+a) git-based exploration:
 ```shell
 git clone git@github.com:biboudis/scala-streams.git
 cd scala-streams
+git checkout oopsla15
+sbt
+```
+
+b) archive-based exploration:
+```shell
+wget https://github.com/biboudis/scala-streams/archive/oopsla15.zip && unzip oopsla15.zip && rm oopsla15.zip
+cd scala-streams-oopsla15
 sbt
 ```
 
