@@ -17,8 +17,8 @@ The `ildl` plugin for Scala allows programmers to define custom transformations 
  * [[Object model and Bridges|Details-~-Object-Model]]
  * [[Transforming Generics|Details-~-Generics]]
 * Running `ildl`:
- * [[Trying `ildl` in a virtual machine|Setup-~-VM]]
- * [[Setting up `ildl` locally|Setup-~-Overview]]
+ * [[Trying the ildl-plugin in a virtual machine|Setup-~-VM]]
+ * [[Setting up the ildl-plugin locally|Setup-~-Overview]]
  * [[External Benchmarks: Streams|External-Benchmarks-~-Streams]]
  * [[External Benchmarks: Vectors|External-Benchmarks-~-Framian-Vectors]]
 
