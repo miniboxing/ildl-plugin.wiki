@@ -11,13 +11,16 @@ The `ildl` plugin for Scala allows programmers to define custom transformations 
  * [[Access-efficient collections|Sample-~-Efficient-Collections]]
  * [[Optimizing the operations executed through deforestation|Sample-~-Deforestation]]
  * [[Optimizing the underlying collection storage|Sample-~-Array-of-Struct]]
-* Setting up:
- * [[Setting up `ildl`|Setup-~-Overview]]
 * Specific details:
  * [[Transformation Description|Details-~-Transformation-Description]]
  * [[Scope Nesting|Details-~-Scope-Nesting]]
  * [[Object model and Bridges|Details-~-Object-Model]]
  * [[Transforming Generics|Details-~-Generics]]
- 
+* Running `ildl`:
+ * [[Virtual machine|Setup-~-VM]]
+ * [[Setting up `ildl`|Setup-~-Overview]]
+ * [[External Benchmarks: Streams|External-Benchmarks-~-Streams]]
+ * [[External Benchmarks: Vectors|External-Benchmarks-~-Framian-Vectors]]
+
 Enjoy!
 
