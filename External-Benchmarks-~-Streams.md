@@ -21,7 +21,7 @@ sbt
 To enable or disable the miniboxing plugin use the ```build.sbt``` configuration file. To run the benchmarks enter the following command in the sbt command line prompt. This runs JMH five times, with five warmup iterations, for 1 fork (more are recommended to measure run-to-run variance) and selects only the streams benchmarks included in the paper. More are included in the benchmark file (baseline and scala-views that are omitted for our purposes here).
 
 ``
-run -i 5 -wi 5 -f 1 ".*streams.*"
+run -i 5 -wi 5 -f 1 \".*streams.*\"
 ```
 
 Generic/Erased
