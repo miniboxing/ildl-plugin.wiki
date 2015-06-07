@@ -36,10 +36,10 @@ run -i 5 -wi 5 -f 1 ".*streams.*"
 Generic/Erased
 ```
 [info] Benchmark                           Mode  Cnt    Score    Error  Units
-[info] Pipelines.streams_cart              avgt    5  241.107 ± 55.907  ms/op
-[info] Pipelines.streams_sum               avgt    5  101.199 ± 11.413  ms/op
-[info] Pipelines.streams_sumOfSquares      avgt    5  143.539 ± 11.922  ms/op
-[info] Pipelines.streams_sumOfSquaresEven  avgt    5   97.568 ±  3.274  ms/op
+[info] Pipelines.streams_sum               avgt    5   98.212 ± 4.558  ms/op
+[info] Pipelines.streams_sumOfSquares      avgt    5  131.557 ± 7.803  ms/op
+[info] Pipelines.streams_sumOfSquaresEven  avgt    5   92.299 ± 4.658  ms/op
+[info] Pipelines.streams_cart              avgt    5  217.351 ± 6.302  ms/op
 ```
 
 Enable Miniboxing by enabling (uncommenting) the following declaration:
@@ -49,10 +49,10 @@ scalacOptions ++= Seq("-P:minibox:mark-all", "-P:minibox:Ykeep-functionX-values"
 and enter the ```run``` command:
 ```
 [info] Benchmark                           Mode  Cnt   Score   Error  Units
-[info] Pipelines.streams_cart              avgt    5  217.280 ±  27.455  ms/op
 [info] Pipelines.streams_sum               avgt    5  204.043 ±  19.689  ms/op
 [info] Pipelines.streams_sumOfSquares      avgt    5  247.882 ±  98.471  ms/op
 [info] Pipelines.streams_sumOfSquaresEven  avgt    5  208.794 ± 113.155  ms/op
+[info] Pipelines.streams_cart              avgt    5  217.280 ±  27.455  ms/op
 ```
 
 Enable Miniboxing + the function layout transformation by removing the ```"-P:minibox:Ykeep-functionX-values"``` flag, thus getting the declaration below:
@@ -62,11 +62,10 @@ scalacOptions ++= Seq("-P:minibox:mark-all")
 and enter the ```run``` command:
 ```
 [info] Benchmark                           Mode  Cnt   Score   Error  Units
-[info] Pipelines.streams_cart              avgt    5  89.362 ± 2.686  ms/op
-[info] Pipelines.streams_sum               avgt    5  12.377 ± 0.467  ms/op
-[info] Pipelines.streams_sumOfSquares      avgt    5  12.636 ± 1.003  ms/op
-[info] Pipelines.streams_sumOfSquaresEven  avgt    5  47.977 ± 6.937  ms/op
-
+[info] Pipelines.streams_sum               avgt    5  17.953 ± 3.994  ms/op
+[info] Pipelines.streams_sumOfSquares      avgt    5  12.010 ± 0.414  ms/op
+[info] Pipelines.streams_sumOfSquaresEven  avgt    5  48.699 ± 2.148  ms/op
+[info] Pipelines.streams_cart              avgt    5  57.464 ± 2.215  ms/op
 ```
 
 
