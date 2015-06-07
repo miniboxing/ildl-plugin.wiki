@@ -55,7 +55,7 @@ and enter the ```run``` command:
 [info] Pipelines.streams_cart              avgt    5  214.849 ±  3.725  ms/op
 ```
 
-Enable Miniboxing + the function layout transformation by removing the ```"-P:minibox:Ykeep-functionX-values"``` flag, thus getting the declaration below:
+Enable Miniboxing + [the function layout transformation](http://scala-miniboxing.org/example_functions.html) by removing the ```"-P:minibox:Ykeep-functionX-values"``` flag, thus getting the declaration below:
 ```
 scalacOptions ++= Seq("-P:minibox:mark-all")
 ```
