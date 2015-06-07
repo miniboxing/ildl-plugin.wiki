@@ -48,11 +48,11 @@ scalacOptions ++= Seq("-P:minibox:mark-all", "-P:minibox:Ykeep-functionX-values"
 ```
 and enter the ```run``` command:
 ```
-[info] Benchmark                           Mode  Cnt   Score   Error  Units
-[info] Pipelines.streams_sum               avgt    5  204.043 ±  19.689  ms/op
-[info] Pipelines.streams_sumOfSquares      avgt    5  247.882 ±  98.471  ms/op
-[info] Pipelines.streams_sumOfSquaresEven  avgt    5  208.794 ± 113.155  ms/op
-[info] Pipelines.streams_cart              avgt    5  217.280 ±  27.455  ms/op
+[info] Benchmark                           Mode  Cnt    Score    Error  Units
+[info] Pipelines.streams_sum               avgt    5  158.565 ±  8.642  ms/op
+[info] Pipelines.streams_sumOfSquares      avgt    5  193.141 ± 11.282  ms/op
+[info] Pipelines.streams_sumOfSquaresEven  avgt    5  189.583 ±  7.803  ms/op
+[info] Pipelines.streams_cart              avgt    5  214.849 ±  3.725  ms/op
 ```
 
 Enable Miniboxing + the function layout transformation by removing the ```"-P:minibox:Ykeep-functionX-values"``` flag, thus getting the declaration below:
