@@ -29,7 +29,7 @@ Once VMware Player is installed, you should be able to `Open` and `Play` the vir
 
 In the virtual machine, open the `Tutorial` directory and double-click the [`Step by step guide`](https://github.com/miniboxing/ildl-plugin/wiki/OOPSLA-%7E-Step-by-step). This is a wiki page that will guide you through exploring the artifact source code, the benchmarks and the transformation. You will be able to explore the artifact in the ScalaIDE, allowing you to navigate easily.
 
-In the "Links" directory, you will find three links:
+In the `Links` directory, you will find three links:
 * a link to the workspace, with the following projects:
   * [ildl-plugin](https://github.com/miniboxing/ildl-plugin) (main artifact)
   * [scala-streams](https://github.com/biboudis/scala-streams) (external benchmark)
@@ -37,6 +37,8 @@ In the "Links" directory, you will find three links:
   * [miniboxing plugin](https://github.com/miniboxing/miniboxing-plugin) (used by the external benchmarks)
 * a link to the `ScalaIDE` with all the projects set up
 * a link to a `Terminal`, where you can run the `ildl-scalac` and `ildl-scala` scripts (you will use them throughout the project exploration)
+
+The `README` file on the desktop contains some more information about the files.
 
 Now that you have the VM up and running, check out the [`Step by Step Guide`](https://github.com/miniboxing/ildl-plugin/wiki/OOPSLA-%7E-Step-by-step).
 
