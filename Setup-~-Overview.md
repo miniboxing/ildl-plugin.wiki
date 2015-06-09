@@ -93,7 +93,7 @@ Note the phases beginning with `ildl`. These are phases introduced by the `ildl`
 
 ## Test
 
-Once the plugin is compiled, you can run the test suite:
+Once the plugin is compiled, you can run the test suite (only on *nix systems):
 
 ```
 $ sbt test
