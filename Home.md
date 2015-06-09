@@ -15,7 +15,6 @@ The `ildl-plugin` is a meta-programming technique aimed at allowing safe, custom
  * [[Transformation Description|Details-~-Transformation-Description]]
  * [[Scope Nesting|Details-~-Scope-Nesting]]
  * [[Object model and Bridges|Details-~-Object-Model]]
- * [[Transforming Generics|Details-~-Generics]]
 * Running `ildl`:
  * [[Trying the ildl-plugin in a virtual machine|Setup-~-VM]]
  * [[Setting up the ildl-plugin locally|Setup-~-Overview]]
