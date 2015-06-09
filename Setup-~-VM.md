@@ -1,3 +1,7 @@
+In this section we describe the steps required to run the `ildl-plugin` demo virtual machine.
+
+## Requirements
+
 The following minimum specs are necessary for both the virtual machine and replicating the benchmarks:
 
 * 10 GB hard-drive space (compressed VM has 3GB, decompressed 6GB)
