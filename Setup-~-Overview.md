@@ -1,11 +1,19 @@
-In this section we describe the steps to set-up ildl-plugin by building it from source.
+In this section we describe the steps to setup `ildl-plugin` by building it from source.
 
 ## Prerequisites
-- Install [Java 7](https://java.com/en/download/manual_java7.jsp) (our benchmarks have been executed on Java 7, although they should also run on Java 8)
-- Install sbt 0.13.1 following the directions in the sbt installation
-[guide](http://www.scala-sbt.org/release/tutorial/Setup.html#Installing+sbt).
+Before you can install the `ildl-plugin` locally, you should have:
+
+- [Oracle Java 7](https://java.com/en/download/manual_java7.jsp) or [OpenJDK7](https://jdk7.java.net/download.html) (the benchmarks have been executed on Oracle Java 7 update 80)
+- sbt 0.13, which can be installed by [following this guide](http://www.scala-sbt.org/release/tutorial/Setup.html#Installing+sbt)
+- (Optional) Scala 2.11.6, which can be installed by [following these instructions](http://www.scala-lang.org/download/) and should be available in the `PATH` variable.
+
+If you already other versions of the components above (Java 8, a different version of sbt) you can most likely use what you have to replicate the benchmarks. However, in case of disagreements, we kindly ask you to use the provided versions, which we have thoroughly tested ourselves on different machines and can reliably replicate the benchmarks.
+
+Also keep in mind the benchmarks require an `amd64` (64-bit x86) archtecture.
+
 
 ## Build
+
 First clone the github repository.
 
 ```
@@ -16,8 +24,72 @@ Then switch to the plugin directory and start `sbt`:
 
 ```
 $ cd ildl-plugin
-$ sbt compile
+$ sbt package
 ```
+
+## Scala Compiler
+
+Optionally, if you are running a *nix operating system, you can have the `ildl-scalac` and `ildl-scala` commands to run the Scala compiler/runner with the `ildl-plugin` activated. To do this, need a Scala distribution on your machine:
+
+```
+$ scala
+Welcome to Scala version 2.11.6 (Java HotSpot(TM) 64-Bit Server VM, Java 1.7.0_80).
+Type in expressions to have them evaluated.
+Type :help for more information.
+
+scala> 
+```
+
+and you need to set the following environment variables:
+
+```
+$ export SCALA_PATH=$(dirname `which scala`) # or manually the path to the distribution bin/ directory
+$ export ILDL_PATH=`pwd` # or manually, the path to the ildl-plugin directory, including the directory
+$ export PATH=$PATH:$SCALA_PATH:$ILDL_PATH
+```
+
+With these environment variables, you should be able to run `ildl-scalac`:
+
+```
+$ ildl-scalac -Xshow-phases
+      phase name  id  description
+      ----------  --  -----------
+          parser   1  parse source into ASTs, perform simple desugaring
+ ildl-postparser   2
+           namer   3  resolve names, attach symbols to named trees
+  packageobjects   4  load package objects
+           typer   5  the meat and potatoes: type the trees
+     ildl-inject   6
+          patmat   7  translate match expressions
+  superaccessors   8  add super accessors in traits and nested classes
+      extmethods   9  add extension methods for inline classes
+         pickler  10  serialize symbol tables
+       refchecks  11  reference/override checking, translate nested objects
+         uncurry  12  uncurry, translate function values to anonymous classes
+     ildl-bridge  13
+     ildl-coerce  14
+     ildl-commit  15
+       tailcalls  16  replace tail calls by jumps
+      specialize  17  @specialized-driven class and method specialization
+   explicitouter  18  this refs to outer pointers
+         erasure  19  erase types, add interfaces for traits
+     posterasure  20  clean up erased inline classes
+ildl-tweakera...  21
+        lazyvals  22  allocate bitmaps, translate lazy vals into lazified defs
+      lambdalift  23  move nested functions to top level
+    constructors  24  move field definitions into constructors
+         flatten  25  eliminate inner classes
+           mixin  26  mixin composition
+         cleanup  27  platform-specific cleanups, generate reflective calls
+      delambdafy  28  remove lambdas
+           icode  29  generate portable intermediate code
+             jvm  30  generate JVM bytecode
+        terminal  31  the last phase during a compilation run
+```
+
+Note the phases beginning with `ildl`. These are phases introduced by the `ildl` compiler plugin. You can read more about them in the [Transformation](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7E-Transformation) page.
+
+## Test
 
 Once the plugin is compiled, you can run the test suite:
 
