@@ -12,7 +12,7 @@ There are two artifacts described in the paper:
 There are ways to explore the artifact:
 
  * [using the demo virtual machine](https://github.com/miniboxing/ildl-plugin/wiki/Setup-%7E-VM), you will be able to try out the code transformations done by the `ildl-plugin` and `miniboxing-plugin` and explore the code in an IDE
- * [using a local installation](https://github.com/miniboxing/ildl-plugin/wiki/Setup-%7E-Local), you will be able to do everything **and** run the benchmarks.
+ * [using a local installation](https://github.com/miniboxing/ildl-plugin/wiki/Setup-%7E-Local), you will be able to do everything **and** run the benchmarks (the installation is preferably done on a *nix system)
 
 > **We strongly recommend replicating the benchmarks directly on the host machine. We tried to replicate the benchmarks in the virtual machine and were unable to, most likely due to the 32-bit system architecture and the overhead of virtualization.**
 
