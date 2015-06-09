@@ -21,7 +21,7 @@ After downloading and checking the hash, please expand the .tar.gz archive.
 
 ## Installing VMware Player
 
-To start the virtual machine you need the VMware’s VM Player. It is free and can be downloaded from [VMware’s website](https://my.vmware.com/web/vmware/free#desktop_end_user_computing/vmware_player/7_0). You can find two versions: one for Windows and one for Linux variants.
+To start the virtual machine you need the VMware’s VM Player. It is free and can be downloaded from [VMware’s website](https://my.vmware.com/web/vmware/free#desktop_end_user_computing/vmware_player/7_0). The installation should be self-explanatory.
 
 ## Starting the Virtual Machine
 
