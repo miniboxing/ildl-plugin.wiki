@@ -16,8 +16,8 @@ The `ildl-plugin` is a meta-programming technique aimed at allowing safe, custom
  * [[Scope Nesting|Details-~-Scope-Nesting]]
  * [[Object model and Bridges|Details-~-Object-Model]]
 * Trying `ildl`:
- * [[Trying the ildl-plugin in a virtual machine|Setup-~-VM]]
- * [[Setting up the ildl-plugin locally|Setup-~-Local]]
+ * [[Demo Virtual Machine|Setup-~-VM]]
+ * [[Local Setup|Setup-~-Local]]
 * OOPSLA
  * [[Getting Started|OOPSLA-~-Getting-Started]]
  * [[Step by step guide|OOPSLA-~-Step-by-step]]
