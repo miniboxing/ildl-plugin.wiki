@@ -38,7 +38,7 @@ In the `Links` directory, you will find three links:
 * a link to the `ScalaIDE` with all the projects set up
 * a link to a `Terminal`, where you can run the `ildl-scalac` and `ildl-scala` scripts (you will use them throughout the project exploration)
 
-The `README` file on the desktop contains some more information about the files.
+The `README` file on the desktop contains some more information about the setup.
 
 Now that you have the VM up and running, check out the [`Step by Step Guide`](https://github.com/miniboxing/ildl-plugin/wiki/OOPSLA-%7E-Step-by-step).
 
