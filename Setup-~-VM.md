@@ -31,7 +31,7 @@ To start the virtual machine you need the VMware’s VM Player. It is free and c
 
 ## Starting the Virtual Machine
 
-Once VMware Player is installed, you should be able to `Open` and `Play` the virtual machine.
+Once VMware Player is installed, you should be able to `Open` and `Play` the virtual machine:
 
 <img src="https://github.com/miniboxing/ildl-plugin/wiki/images/vm.png" width="100%" alt="Virtual Machine Screenshot">
 
