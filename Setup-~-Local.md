@@ -140,6 +140,12 @@ For the `ildl-plugin` you should have 4 projects:
  * `ildl-runtime` contains API classes (such as `TransformationDescription`)
  * `ildl-tests` contains the tests
 
+This is what Eclipse should look like:
+
+<img src="https://github.com/miniboxing/ildl-plugin/wiki/images/eclipse.png" width="100%" alt="Eclipse Screenshot">
+
+
+
 ## Tests (Optional)
 
 Once the plugin is compiled, if you are running a *nix operating system, you can run the test suite (only on *nix systems):
