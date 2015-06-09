@@ -2,7 +2,20 @@
 
 This page presents the interactions between different `adrt` transformation scopes. Most of these interactions are exactly what programmers expect, but there are a few corner cases might be surprising. The invariant among these interactions is that they preserve correctness, which would otherwise be difficult to guarantee using manual transformations or [implicit conversions](https://github.com/miniboxing/ildl-plugin/wiki/Details-|-Implicit-Conversions).
 
-The scoping rules presented are part of the [`ildl-plugin` test suite](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Running-the-Test-Suite) and are thus checked with each build of the compiler plugin. For each of the scoping cases, we will point at the corresponding test file, along with the compiler flags that are passed and the expected output.
+The scoping rules presented are part of the [`ildl-plugin` test suite](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Running-the-Test-Suite) and are thus checked with each build of the compiler plugin. For each of the scoping cases, we will point at the corresponding test file, along with the compiler flags that are passed and the expected output. If you have either the [demo vm]() or a [local installation](), you can use the `ildl-scala` and `ildl-scalac` scripts to run the examples on your own. For example, given [this test file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-nested.scala) with its [flags file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-nested.flags), we can run:
+
+```
+$ cd ildl-plugin
+$ ildl-scalac tests/correctness/resources/tests/scopes-nested.scala -Xprint:ildl-commit
+tests/correctness/resources/tests/scopes-nested.scala:23: warning: The new 
+operator can be optimized if you define a public, non-overloaded and matching
+constructor method for it in object IntPairAsLong, with the name ctor_Tuple2:
+      var n1 = (1, 0)
+               ^
+[[syntax trees at end of               ildl-commit]] // scopes-nested.scala
+...
+```
+The output should match what is given in the [check file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-nested.check).
 
 The transformation description objects used to explain the scoping rules are stubs and would not be used as such in real transformations. However, they serve the purpose of demonstrating how the `ildl-plugin` behaves in different cases. With this long list of disclaimers, let's see those scopes!
 
