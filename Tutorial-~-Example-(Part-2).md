@@ -38,7 +38,7 @@ And let us define an `ildl` data transformation:
   }
 ```
 
-The transformation object looks quite similar to the two implicits we defined in [part one](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-~-Example-(Part-1)), but what should be noted is that once defined, it is reusable in other contexts and can compose with other transformations. 
+The transformation object looks quite similar to the two implicits we defined in [part one](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-~-Example-(Part-1)), but once it is defined, it becomes an encapsulated and reusable transformation that can easily compose with other transformations. While we won't talk about transformation composition here, [there is a section on that](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7E-Scope-Nesting).
 
 One thing that needs an explanation is the `@high` annotation present in the code. This marks the types that represent a transformed object: in our case, `Long` has the long integer semantics while `Long @high` has the pair of integer semantics. We won't go into many details here, since [the `@high` annotation is better described later on](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7E-Transformation-Description), but each time we transform a type (called the high-level type, `(Int, Int)` in our case) to another type (called representation type, `Long` in this case), then the representation type carries the `@high` annotation.
 
