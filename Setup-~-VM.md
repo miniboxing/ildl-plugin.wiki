@@ -33,7 +33,7 @@ To start the virtual machine you need the VMware’s VM Player. It is free and c
 
 Once VMware Player is installed, you should be able to `Open` and `Play` the virtual machine.
 
-<img src="image/vm.png" width="100%" alt="vm screenshot"/>
+<img src="https://github.com/miniboxing/ildl-plugin/wiki/images/vm.png" width="100%" alt="Virtual Machine Screenshot">
 
 In the virtual machine, open the `Tutorial` directory and double-click the [`Step by step guide`](https://github.com/miniboxing/ildl-plugin/wiki/OOPSLA-%7E-Step-by-step). This is a wiki page that will guide you through exploring the artifact source code, the benchmarks and the transformation. You will be able to explore the artifact in the ScalaIDE, allowing you to navigate easily.
 
