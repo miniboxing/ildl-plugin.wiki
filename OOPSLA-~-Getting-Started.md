@@ -16,7 +16,10 @@ There are ways to explore the artifact:
 
 > **We strongly recommend replicating the benchmarks directly on the host machine. We tried to replicate the benchmarks in the virtual machine and were unable to, most likely due to the 32-bit system architecture and the overhead of virtualization.**
 
+### From Here:
+
 Please make a choice of installation:
 
  * [using the demo virtual machine](https://github.com/miniboxing/ildl-plugin/wiki/Setup-%7E-VM)
  * [using a local installation](https://github.com/miniboxing/ildl-plugin/wiki/Setup-%7E-Local)
+ * return to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
