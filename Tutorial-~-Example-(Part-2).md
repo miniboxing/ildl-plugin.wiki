@@ -79,16 +79,24 @@ Compiling and running it, produces the following result:
 
 ```
 $ ildl-scalac example.scala
-example.scala:24: warning: The new operator can be optimized if you define a public, non-overloaded and matching constructor method for it in object IntPairAsComplex, with the name ctor_Tuple2.
+example.scala:24: warning: The new operator can be optimized if you define a public,
+non-overloaded and matching constructor method for it in object IntPairAsComplex, 
+with the name ctor_Tuple2:
       val x1: Complex = (3, 5)
                         ^
-example.scala:25: warning: The new operator can be optimized if you define a public, non-overloaded and matching constructor method for it in object IntPairAsComplex, with the name ctor_Tuple2.
+example.scala:25: warning: The new operator can be optimized if you define a public,
+non-overloaded and matching constructor method for it in object IntPairAsComplex,
+with the name ctor_Tuple2:
       val x2: Complex = (2, 8)
                         ^
-example.scala:26: warning: The method + can be optimized if you define a public, non-overloaded and matching exension method for it in object IntPairAsComplex, with the name implicit_IntPairAsComplex_+.
+example.scala:26: warning: The method + can be optimized if you define a public,
+non-overloaded and matching exension method for it in object IntPairAsComplex,
+with the name implicit_IntPairAsComplex_+:
       println(x1 + x2)
                  ^
-example.scala:27: warning: The method * can be optimized if you define a public, non-overloaded and matching exension method for it in object IntPairAsComplex, with the name implicit_IntPairAsComplex_*.
+example.scala:27: warning: The method * can be optimized if you define a public,
+non-overloaded and matching exension method for it in object IntPairAsComplex,
+with the name implicit_IntPairAsComplex_*:
       println(x1 * x2)
                  ^
 four warnings found
