@@ -48,6 +48,46 @@ The `README` file on the desktop contains some more information about the setup.
 
 > **Please note that the virtual machine does require an Internet connection to access maven repositories.**
 
+To make sure everything runs as expected, open a `Terminal` window and type `cd Workspace/ildl-plugin/` and `sbt test`:
+
+```
+$ cd Workspace/ildl-plugin/
+$ sbt test
+...
+Compiling benchmark-lazylist.scala                                     ... [ OK ]
+Compiling bridges-1-repr.scala                                         ... [ OK ]
+Compiling bridges-2-reprs.scala                                        ... [ OK ]
+Compiling coerce-complex-1.scala                                       ... [ OK ]
+Compiling coerce-complex-2.scala                                       ... [ OK ]
+Compiling coerce-simple.scala                                          ... [ OK ]
+Compiling constructors.scala                                           ... [ OK ]
+Compiling error-high-1.scala                                           ... [ OK ]
+Compiling error-high-2.scala                                           ... [ OK ]
+Compiling error-high-3.scala                                           ... [ OK ]
+Compiling extensions-basic-implicit.scala                              ... [ OK ]
+Compiling extensions-basic.scala                                       ... [ OK ]
+Compiling extensions-generic-implicit.scala                            ... [ OK ]
+Compiling extensions-generic.scala                                     ... [ OK ]
+Compiling feature-high.scala                                           ... [ OK ]
+Compiling freestyle-1.scala                                            ... [ OK ]
+Compiling freestyle-2.scala                                            ... [ OK ]
+Compiling freestyle-3.scala                                            ... [ OK ]
+Compiling hamming-issue.scala                                          ... [ OK ]
+Compiling inject-accessors-2.scala                                     ... [ OK ]
+Compiling inject-accessors.scala                                       ... [ OK ]
+Compiling scopes-collaborating-2.scala                                 ... [ OK ]
+Compiling scopes-collaborating.scala                                   ... [ OK ]
+Compiling scopes-conflicting-cascade.scala                             ... [ OK ]
+Compiling scopes-conflicting-repr.scala                                ... [ OK ]
+Compiling scopes-conflicting-same-high.scala                           ... [ OK ]
+Compiling scopes-nested.scala                                          ... [ OK ]
+Compiling scopes-pickling.scala                                        ... [ OK ]
+
+  28 tests ran, all good :)
+```
+
+Congratulations, you just ran the `ildl-plugin` test suite!
+
 ### From Here:
 
 Please make a choice of installation:
