@@ -29,7 +29,9 @@ $ sbt package
 
 ## Scala Compiler
 
-Optionally, if you are running a *nix operating system, you can have the `ildl-scalac` and `ildl-scala` commands to run the Scala compiler/runner with the `ildl-plugin` activated. To do this, need a Scala distribution on your machine:
+Optionally, if you are running a *nix operating system, you can use the `ildl-scalac` and `ildl-scala` scripts to run the Scala compiler/runner with the `ildl-plugin` activated. This is not necessary if you only plan to replicate the benchmarks and the scripts are already set up in the virtual machine.
+
+To set up the Scala runner scripts, you first need the Scala distribution:
 
 ```
 $ scala
@@ -40,7 +42,7 @@ Type :help for more information.
 scala> 
 ```
 
-and you need to set the following environment variables:
+Then, set the following environment variables:
 
 ```
 $ export SCALA_PATH=$(dirname `which scala`) # or manually the path to the distribution bin/ directory
@@ -128,7 +130,7 @@ Compiling scopes-pickling.scala                                        ... [ OK 
   28 tests ran, all good :)
 ```
 
-Now that you have installed the `ildl-plugin` locally, you can [run the benchmarks](https://github.com/miniboxing/ildl-plugin/wiki/Benchmarks-%7E-iLDL) as well.
+Congratulations! You have installed the `ildl-plugin` locally! Now you can [run the benchmarks](https://github.com/miniboxing/ildl-plugin/wiki/Benchmarks-%7E-iLDL) as well.
 
 ### From here:
  * **[run the `ildl-plugin` benchmarks](https://github.com/miniboxing/ildl-plugin/wiki/Benchmarks-%7E-iLDL)**
