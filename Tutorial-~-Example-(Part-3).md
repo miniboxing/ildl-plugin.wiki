@@ -75,11 +75,11 @@ This is what the `main` method looks like after the `ildl` transformation. We ca
     }
 ```
 
-From this code, it is clear two things are happening:
- * for the `new` operator, the new tuple being created is immediately converted to a long integer value
- * for the `+` and `*` operations, the values are converted to tuples, the operations are executed and then the results are converted back to integer pairs
+In the code above, there are two suboptimal parts:
+ * for the `new` operator, the new tuple being created is immediately converted to a long integer value, creating useless heap garbage that needs to be collected later;
+ * for the `+` and `*` operations, the values are converted to tuples, the operations are executed and then the results are converted back to integer pairs, which allocates redundant objects.
 
-Of course, this is suboptimal. And if we look at the warnings, this is exactly what they say:
+Of course, we can correct his. And the warnings are exactly what we need:
 ```
 $ ildl-scalac example.scala
 example.scala:24: warning: The new operator can be optimized if you define a public,
@@ -174,14 +174,14 @@ And the compiler output will be:
     }
 ```
 
-While we eliminated the warnings and were able to notice a change in the code, what does it mean? If you follow the code, you will notice the operations occur only on encoded long integers:
+While we eliminated the warnings and this triggered a slight change in the code, what is the final result? If we follow the code, we notice it keeps the long integer encoding for as long as possible:
  * the `x1` and `x2` values are created directly encoded as long integers by the `ctor_Tuple2` method;
  * the `+` and `*` operations occur directly on the long integer encoding
  * only at the last step, before printing, the long integers are decoded into pairs, and this happens because any other translation would have been incorrect.
 
 While these optimizations might not seem very productive, [we will later](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7E-Data-Encoding) see how exactly these transformations were able to speed up the a complex number example by almost 13x.
 
-Now, we have developed our example into a rather large one:
+Now, we have developed our transformation into a rather large one:
 
 ```
 object Test {
