@@ -15,12 +15,15 @@ The `ildl-plugin` is a meta-programming technique aimed at allowing safe, custom
  * [[Transformation Description|Details-~-Transformation-Description]]
  * [[Scope Nesting|Details-~-Scope-Nesting]]
  * [[Object model and Bridges|Details-~-Object-Model]]
-* Running `ildl`:
+* Trying `ildl`:
  * [[Trying the ildl-plugin in a virtual machine|Setup-~-VM]]
- * [[Setting up the ildl-plugin locally|Setup-~-Overview]]
- * [[iLDL Benchmarks|Benchmarks-~-iLDL]]
- * [[External Benchmarks: Streams|External-Benchmarks-~-Streams]]
- * [[External Benchmarks: Vectors|External-Benchmarks-~-Framian-Vectors]]
+ * [[Setting up the ildl-plugin locally|Setup-~-Local]]
+* OOPSLA
+ * [[Getting Started|OOPSLA-~-Step-by-step]]
+ * [[Step by step guide|OOPSLA-~-Step-by-step]]
+ * [[iLDL Benchmarks|OOPSLA-~-iLDL-Benchmarks]]
+ * [[External Benchmarks: Streams|OOPSLA-~-External-Benchmarks-Streams]]
+ * [[External Benchmarks: Vectors|OOPSLA-~-External-Benchmarks-Framian-Vectors]]
 
 Enjoy!
 
