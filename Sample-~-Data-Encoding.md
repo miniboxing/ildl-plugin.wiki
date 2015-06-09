@@ -62,7 +62,7 @@ The diagram follows the transformation of the main data type in the program: the
 
 
 ## Benchmark
-
+```
 +--------------------------------------------+--------------+---------+
 | Benchmark                                  | Running Time | Speedup |
 +--------------------------------------------+--------------+---------|
@@ -71,5 +71,5 @@ The diagram follows the transformation of the main data type in the program: the
 | 10000 GCD runs, step 2 transformation      |      15.0 ms |    1.9x |
 | 10000 GCD runs, step 3 transformation      |       2.2 ms |   12.7x |
 +--------------------------------------------+--------------+---------+
-
+```
 Conclusion: the speedups observed range between **`3.2x`** and **`13.6x`**.
