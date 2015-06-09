@@ -17,7 +17,7 @@ constructor method for it in object IntPairAsLong, with the name ctor_Tuple2:
 [[syntax trees at end of               ildl-commit]] // scopes-nested.scala
 ...
 ```
-The output should match what is given in the [check file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-nested.check).
+The output should match the one in the [check file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-nested.check).
 
 The transformation description objects used to explain the scoping rules are stubs and would not be used as such in real transformations. However, they serve the purpose of demonstrating how the `ildl-plugin` behaves in different cases. With this long list of disclaimers, let's see those scopes!
 
