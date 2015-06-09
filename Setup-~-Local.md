@@ -4,9 +4,10 @@ In this section we describe the steps required to run the `ildl-plugin` locally.
 
 The following minimum specs are necessary for the local installation:
 
-* `amd64` processor architecture (64-bit processor, 64-bit operating system, preferably a *nix)
+* `amd64` processor architecture (64-bit processor, 64-bit operating system)
 * 2 GB hard-drive space
 * 4 GB of RAM (the benchmarks require 3G heap sizes)
+* a *nix operating system (runners and the test suite require a *nix operating system)
 
 > **We strongly recommend replicating the benchmarks directly on the host machine. We tried to replicate the benchmarks in the virtual machine and were unable to, most likely due to the 32-bit system architecture and the overhead of virtualization.**
 
@@ -139,9 +140,9 @@ For the `ildl-plugin` you should have 4 projects:
  * `ildl-runtime` contains API classes (such as `TransformationDescription`)
  * `ildl-tests` contains the tests
 
-## Test
+## Tests (Optional)
 
-Once the plugin is compiled, you can run the test suite (only on *nix systems):
+Once the plugin is compiled, if you are running a *nix operating system, you can run the test suite (only on *nix systems):
 
 ```
 $ sbt test
