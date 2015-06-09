@@ -1,4 +1,4 @@
-In this section we describe the steps to setup `ildl-plugin` by building it from source.
+In this section we describe the steps required to run the `ildl-plugin` locally.
 
 ## Prerequisites
 Before you can install the `ildl-plugin` locally, you should have:
