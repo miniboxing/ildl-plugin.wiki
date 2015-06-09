@@ -158,9 +158,8 @@ Note that a `Complex` type definition exists to pack the integers, instead of a 
 
 ## Benchmark
 
-
 | Benchmark                                  | Running Time | Speedup |
-+--------------------------------------------+--------------+---------|
+|--------------------------------------------|--------------|---------|
 | 10000 GCD runs, original code              |      28.1 ms |    none |
 | 10000 GCD runs, step 1 transformation      |      12.5 ms |    2.2x |
 | 10000 GCD runs, step 2 transformation      |      15.0 ms |    1.9x |
