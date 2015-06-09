@@ -17,7 +17,7 @@ In Scala, it is fairly easy to extend the interface to add more methods:
 scala> type Complex = (Int, Int)
 defined type alias Complex
 
-scala> implicit class IntPairComplex(p1: Complex) extends AnyVal {
+scala> implicit class IntPairComplex(val p1: Complex) extends AnyVal {
      |   def *(p2: Complex): Complex = (p1._1 * p2._1 - p1._2 * p2._2,
      |                                  p1._1 * p2._2 + p1._2 * p2._1)
      | }
