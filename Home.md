@@ -3,9 +3,7 @@ The `ildl-plugin` is a meta-programming technique aimed at allowing safe, custom
 
 * Tutorial:
  * [[Introduction|Tutorial-~-Introduction]]
- * [[Motivation|Tutorial-~-Motivation]]
- * [[Transformation|Tutorial-~-Transformation]]
- * [[Exploring the Source Code|Tutorial-~-Source-Code]]
+ * [[Example|Tutorial-~-Example]]
 * `ildl` examples:
  * [[Memory-efficient data encoding|Sample-~-Data-Encoding]]
  * [[Access-efficient collections|Sample-~-Efficient-Collections]]
@@ -24,6 +22,8 @@ The `ildl-plugin` is a meta-programming technique aimed at allowing safe, custom
  * [[iLDL Benchmarks|OOPSLA-~-iLDL-Benchmarks]]
  * [[External Benchmarks: Streams|OOPSLA-~-External-Benchmarks-Streams]]
  * [[External Benchmarks: Vectors|OOPSLA-~-External-Benchmarks-Framian-Vectors]]
+ * [[Exploring the Source Code|Tutorial-~-Source-Code]]
+ * [[Transformation|Tutorial-~-Transformation]]
 
 Enjoy!
 
