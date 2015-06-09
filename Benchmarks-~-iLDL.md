@@ -22,10 +22,10 @@ Enter a number in 1-4 to select the corresponding benchmark.
 
 You can find additional information for each benchmarks in the wiki pages:
 
-[1] ildl.benchmark.deforest - Optimizing the operations executed through deforestation [link](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7E-Deforestation)
-[2] ildl.benchmark.gcd      - Memory-efficient data encoding [link](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7E-Data-Encoding)
-[3] ildl.benchmark.aos2soa  - Optimizing the underlying collection storage [link](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7E-Array-of-Struct)
-[4] ildl.benchmark.hamming  - Access-efficient collections [link](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7E-Efficient-Collections)
+1. ildl.benchmark.deforest demonstrates optimization of operations executed through deforestation [link](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7E-Deforestation)
+1. ildl.benchmark.gcd demonstrates memory-efficient data encoding [link](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7E-Data-Encoding)
+1. ildl.benchmark.aos2soa demonstrates optimization of the underlying collection storage [link](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7E-Array-of-Struct)
+1. ildl.benchmark.hamming demonstrates access-efficient collections [link](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7E-Efficient-Collections)
 
 
 
