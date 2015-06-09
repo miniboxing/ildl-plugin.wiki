@@ -1,11 +1,22 @@
-<img src="images/work.png" alt="Frog Work Ahead">
+Thank you for offering to evaluate our artifact! This is hard work, and we really appreciate the effort involved. We have done our best to provide you with a pleasant experience and all the documentation within reach.
 
-Virtual machine:
+## Introduction
 
-* https://www.dropbox.com/s/p3wldw737y01bc6/iLDL-VM-v1.1.tar.gz?dl=0
-* http://chara.epfl.ch/~ureche/iLDL-VM-v1.1.tar.gz
+This guide will explain how to set up the artifacts for the "Automating Ad hoc Data Representation Transformation" paper. 
 
-```
-md5sum  5a80dad200d5efdc0bf2805f221eb6d9
-sha1sum e99936c9e7be7d3c0a3f25d36004f9175f2c800a
-```
+There are two artifacts described in the paper:
+
+ * the [ildl-plugin](https://github.com/miniboxing/ildl-plugin) ([documentation](https://github.com/miniboxing/ildl-plugin/wiki)), which enables ad hoc data representation transformations (data-centric metaprogramming)
+ * the [miniboxing plugin](https://github.com/miniboxing/miniboxing-plugin) ([documentation](https://github.com/miniboxing/miniboxing-plugin/wiki), [website](http://scala-miniboxing.org/)), that embeds an ildl-like transformation for function representation (and is tested by the two external benchmarks)
+
+There are ways to explore the artifact:
+
+ * [using the demo virtual machine](https://github.com/miniboxing/ildl-plugin/wiki/Setup-%7E-VM), you will be able to try out the code transformations done by the `ildl-plugin` and `miniboxing-plugin` and explore the code in an IDE
+ * [using a local installation](https://github.com/miniboxing/ildl-plugin/wiki/Setup-%7E-Local), you will be able to do everything **and** run the benchmarks.
+
+> **We strongly recommend replicating the benchmarks directly on the host machine. We tried to replicate the benchmarks in the virtual machine and were unable to, most likely due to the 32-bit system architecture and the overhead of virtualization.**
+
+Please make a choice of installation:
+
+ * [using the demo virtual machine](https://github.com/miniboxing/ildl-plugin/wiki/Setup-%7E-VM)
+ * [using a local installation](https://github.com/miniboxing/ildl-plugin/wiki/Setup-%7E-Local)
