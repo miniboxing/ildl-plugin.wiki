@@ -183,8 +183,9 @@ While these optimizations might not seem very productive, [we will later](https:
 
 Now, we have developed our transformation into a rather large one:
 
-```scala
-object Test {
+```scala// complex number support
+object Complex {
+
   // "define" type complex based on integer pairs
   type Complex = (Int, Int)
 
@@ -197,7 +198,7 @@ object Test {
   }
 
   import ildl._
-  // make Complex a long integer
+  // transform Complex into long integer
   object IntPairAsComplex extends TransformationDescription {
     // bitwise conversions:
     private def real(l: Long @high): Int = (l >>> 32).toInt
@@ -218,6 +219,11 @@ object Test {
     def extension_toString(c: Long @high) = 
       "(" + real(c) + "," + imag(c) + ")"
   }
+}
+
+object Test {
+  import ildl._
+  import Complex._
 
   adrt(IntPairAsComplex) {
     // test the output
