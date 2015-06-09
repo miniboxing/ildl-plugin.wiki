@@ -64,8 +64,10 @@ An instinct would be to define implicit conversions from what we previously had,
 ```scala
   // implicit conversions:
   import language.implicitConversions
-  implicit def intPairToComplex(p: (Int, Int)): Complex = (p._1.toLong << 32l) | (p._2.toLong & 0xFFFFFFFFl)
-  implicit def complexToIntPair(c: Complex): (Int, Int) = ((c >>> 32).toInt, (c & 0xFFFFFFFF).toInt)
+  implicit def intPairToComplex(p: (Int, Int)): Complex = 
+    (p._1.toLong << 32l) | (p._2.toLong & 0xFFFFFFFFl)
+  implicit def complexToIntPair(c: Complex): (Int, Int) = 
+    ((c >>> 32).toInt, (c & 0xFFFFFFFF).toInt)
 ```
 
 Great, with these implicit conversions, our program compiles again:
@@ -100,8 +102,10 @@ object Test {
 
   // implicit conversions
   import language.implicitConversions
-  implicit def intPairToComplex(p: (Int, Int)): Complex = (p._1.toLong << 32l) | (p._2.toLong & 0xFFFFFFFFl)
-  implicit def complexToIntPair(c: Complex): (Int, Int) = ((c >>> 32).toInt, (c & 0xFFFFFFFF).toInt)
+  implicit def intPairToComplex(p: (Int, Int)): Complex = 
+    (p._1.toLong << 32l) | (p._2.toLong & 0xFFFFFFFFl)
+  implicit def complexToIntPair(c: Complex): (Int, Int) = 
+    ((c >>> 32).toInt, (c & 0xFFFFFFFF).toInt)
 
   // test the output
   def main(args: Array[String]): Unit = {
@@ -122,6 +126,6 @@ $ ildl-scala  Test
 (34,40)
 ```
 
-Wait, what? Still wrong? Yes, because long integers have `+` and `*` operations of their own, so the `IntPairAsComplex` methods are not being invoked anymore. While we started with this toy example, it becomes clear that refactoring by hand is tedious and very error-prone. Furthermore, we have to introduce different artifacts in the code, which makes it lose its high level.
+Wait, what? Still wrong? Yes, because long integers have `+` and `*` operations of their own, so the `IntPairAsComplex` methods are not being invoked anymore. While we started with a toy example, it is clear that refactoring by hand is tedious and very error-prone, even with the advanced features of Scala, such as implicit conversions. Furthermore, we have to introduce different artifacts in the code, which makes it lose its high level.
 
 Now, how would `ildl-plugin` work here? Let's find out in [part two]().
