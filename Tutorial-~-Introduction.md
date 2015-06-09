@@ -1,53 +1,44 @@
 <img src="http://scala-miniboxing.org/images/ildl-logo.png" alt="ildl logo" width="100" align="right">
-The `ildl-plugin` is a meta-programming technique aimed at allowing safe, custom data representation transformations across library boundaries. In practice, it allows programmers to improve the performance of their code by writing transformations which store data more efficiently. Let's take an example:
+The `ildl-plugin` is a meta-programming technique aimed at allowing safe, custom data representation transformations across library boundaries. In practice, it allows programmers to improve the performance of their code by writing transformations which store data more efficiently. 
 
---- 
-
-The `ildl` plugin for Scala allows programmers to define custom transformations for their code. This is especially interesting for library developers, who can distribute optimizing transformations along with the library artifacts, making them readily available to programmers. In turn, the transformations allow the compiler to optimize the data encoding, storage and operations, resulting in faster executions and a lower memory footprint. On our benchmarks, `ildl` transformations induced speedups between **`1.8x`** and **`13x`**. 
-
-The transformation mechanism provided by the `ildl` plugin is very versatile and can accommodate a wide range of use cases:
-
- * [[Memory-efficient data encoding|Sample-~-Data-Encoding]]
- * [[Access-efficient collections|Sample-~-Efficient-Collections]]
- * [[Optimizing the operations executed through deforestation|Sample-~-Deforestation]]
- * [[Optimizing the underlying collection storage|Sample-~-Array-of-Struct]]
-
-Defining a transformation is as simple as defining a Scala object:
+Let's take tuples of two integers as an example:
 
 ```scala
-/** 
- *  Encodes pairs of integers as long integers, saving
- *  as much as 64 - 8 = 56 bytes for each pair on the
- *  standard Oracle Java Virtual Machine version 7.
- */
-object IntPairAsLong extends TransformationDescription {
-  def toRepr(pair: (Int, Int)): Long = ...
-  def toHigh(long: Long): (Int, Int) = ...
-}
+scala> val x1 = (5, 2)
+x1: (Int, Int) = (5,2)
+
+scala> val x2 = (10, 3)
+x2: (Int, Int) = (10,3)
 ```
 
-And applying it is even simpler:
+In Scala, it is fairly easy to extend the interface to add more methods:
 
 ```scala
-adrt(IntPairAsLong) {
-  class MyClass extends ... {
-    // all values of type (Int, Int) in
-    // this class are represented as Long
-  }
-}
+scala> type Complex = (Int, Int)
+defined type alias Complex
+
+scala> implicit class IntPairComplex(p1: Complex) {
+     |   def *(p2: Complex): Complex = (p1._1 * p2._1 - p1._2 * p2._2,
+     |                                  p1._1 * p2._2 + p1._2 * p2._1)
+     | }
+defined class IntPairComplex
+
+scala> val x3 = x1 * x2
+x3: Complex = (44,35)
 ```
 
-The `ildl` transformations have a series of desirable properties:
+In two lines of code we defined `Complex` type and added a multiplication method. It is great to be able to add semantics on top of existing objects and to easily compose a complex type form smaller, reusable bits, even across different libraries. 
 
- * maintaining object inheritance (and overriding), even in the presence of data transformations;
- * automatically encoding and decoding values when passing them from/to code that has not been transformed;
- * **transformed scopes interoperate** with encoded data, even if they lie in different files and are separately compiled;
- * unlike macros, transformations can be defined **in the same compilation run** as the transformed program;
- * transformations **work across separate compilation** and can be distributed as Scala objects.
+However, this opens up an invisible trap: we no longer have a way to control how our data is represented. And this can have surprisingly negative results in terms of performance. In our example, storing complex numbers as heap-based [Scala tuples](https://github.com/scala/scala/blob/v2.11.6/src/library/scala/Tuple2.scala#L20-L31) is very inefficient, and adds an almost 10x overhead to each operation compared to a stack-based encoding.
 
-### From here:
+So what can we do about it? The most common solution is to manually transform the code to a C-like low-level equivalent. However, this loses the high-level nature of the code and makes it hard to maintain. It is also error-prone, as the low-level code avoids the use of type-safe data structures due to their overhead, preferring low-level, unchecked memory accesses and integer indices.
 
- * to learn more about the motivation behind `ildl`, see the **[[Motivation section|Tutorial-~-Motivation]]**
- * to see the transformation in action, visit the **[[Transformation section|Tutorial-~-Transformation]]**
- * or get back to the **[[home page|Home]]**.
+A better alternative would be if compilers analyzed the data in use to find the best representation. This is commonly done for small DSLs, but the approach does not scale to complex structures built from components coming from different libraries, each with its own semantics.
 
+Ultimately, it is the developer who knows exactly how would the data be represented and how it should be operated on. This is where the `ildl-plugin` project comes in: instead of going in and rewriting the code to a lower level, `ildl` allows programmers to define safe and composible transformations that are automatically applied to the code.
+
+### From Here:
+
+* [see an example of an `ildl` transformation]( * [[Exploring the Source Code|Tutorial-~-Source-Code]]
+ * [[Transformation|Tutorial-~-Transformation]])
+* return to the [main page](https://github.com/miniboxing/ildl-plugin/wiki)
