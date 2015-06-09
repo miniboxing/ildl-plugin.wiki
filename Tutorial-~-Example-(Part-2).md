@@ -1,4 +1,6 @@
 <img src="http://scala-miniboxing.org/images/ildl-logo.png" alt="ildl logo" width="100" align="right">
+We have seen that even on a small example, rewriting the code to its low-level equivalent can easily become a nightmare. In this part we will define a transformation using the `ildl` plugin.
+
 Let us now come back to the original example:
 
 ```scala
