@@ -197,6 +197,7 @@ object Test {
   }
 
   import ildl._
+  // make Complex a long integer
   object IntPairAsComplex extends TransformationDescription {
     // bitwise conversions:
     private def real(l: Long @high): Int = (l >>> 32).toInt
