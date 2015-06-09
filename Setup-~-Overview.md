@@ -7,9 +7,9 @@ Before you can install the `ildl-plugin` locally, you should have:
 - sbt 0.13, which can be installed by [following this guide](http://www.scala-sbt.org/release/tutorial/Setup.html#Installing+sbt)
 - (Optional) Scala 2.11.6, which can be installed by [following these instructions](http://www.scala-lang.org/download/) and should be available in the `PATH` variable.
 
-If you already other versions of the components above (Java 8, a different version of sbt) you can most likely use what you have to replicate the benchmarks. However, in case of disagreements, we kindly ask you to use the provided versions, which we have thoroughly tested ourselves on different machines and can reliably replicate the benchmarks.
+If you already have other versions of these prerequisites (e.g. Java 8 or a different version of sbt) you should still be able to replicate the benchmarks. However, in case of disagreements, we kindly ask you to use the provided versions, which have been thoroughly tested on different machines and can reliably replicate the benchmark results.
 
-Also keep in mind the benchmarks require an `amd64` (64-bit x86) archtecture.
+Also keep in mind the benchmarks require an `amd64` (64-bit x86) processor architecture.
 
 
 ## Build
