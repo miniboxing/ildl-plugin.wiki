@@ -46,6 +46,8 @@ In the `Links` directory, you will find three links:
 
 The `README` file on the desktop contains some more information about the setup.
 
+> **Please note that the virtual machine does require an Internet connection to access maven repositories.**
+
 ### From Here:
 
 Please make a choice of installation:
