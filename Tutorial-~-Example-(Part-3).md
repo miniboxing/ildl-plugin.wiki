@@ -183,7 +183,8 @@ While these optimizations might not seem very productive, [we will later](https:
 
 Now, we have developed our transformation into a rather large one:
 
-```scala// complex number support
+```scala
+// complex number support
 object Complex {
 
   // "define" type complex based on integer pairs
