@@ -157,7 +157,7 @@ object IntPairAsGaussianInteger extends TransformationDescription {
 Note that a `Complex` type definition exists to pack the integers, instead of a tuple. This case class contains two `Int`s explicitly. All relevant operations are redefined.
 
 ## Benchmark
-```
+
 +--------------------------------------------+--------------+---------+
 | Benchmark                                  | Running Time | Speedup |
 +--------------------------------------------+--------------+---------|
@@ -166,5 +166,5 @@ Note that a `Complex` type definition exists to pack the integers, instead of a 
 | 10000 GCD runs, step 2 transformation      |      15.0 ms |    1.9x |
 | 10000 GCD runs, step 3 transformation      |       2.2 ms |   12.7x |
 +--------------------------------------------+--------------+---------+
-```
+
 Conclusion: the speedups observed range between **`3.2x`** and **`13.6x`**.
