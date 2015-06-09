@@ -34,7 +34,7 @@ $ ildl-scala  Test
 (5,13)
 (-34,34)
 ```
-*(since we do not use `ildl` in this section, the scripts could be `scalac` and `scala` as well)*
+*(since we do not use `ildl` in this section, `scalac` and `scala` can be used equally well)*
 
 So far, so good. Let's now assume we heard from a fellow programmer that tuples are inefficient and that we could encode our complex numbers as long integers. The first step would be to change the alias:
 
