@@ -6,7 +6,7 @@ The `ildl-plugin` is a meta-programming technique aimed at allowing safe, custom
  * [[Motivation|Tutorial-~-Motivation]]
  * [[Transformation|Tutorial-~-Transformation]]
  * [[Exploring the Source Code|Tutorial-~-Source-Code]]
-* Sample transformations:
+* `ildl` examples:
  * [[Memory-efficient data encoding|Sample-~-Data-Encoding]]
  * [[Access-efficient collections|Sample-~-Efficient-Collections]]
  * [[Optimizing the operations executed through deforestation|Sample-~-Deforestation]]
