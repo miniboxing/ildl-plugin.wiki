@@ -63,6 +63,8 @@ The diagram follows the transformation of the main data type in the program: the
 
 ### Automating the Solution
 
+### Description Object
+### Transformed Code
 
 ## Benchmark
 ```
