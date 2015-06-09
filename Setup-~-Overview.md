@@ -1,12 +1,7 @@
-<img src="images/work.png" alt="Frog Work Ahead">
-
-**This is a stub while we're preparing the documentation. Come back soon for the final page.**
-
-In this section we describe the steps to set-up ildl-plugin by building it from source from the included script.
+In this section we describe the steps to set-up ildl-plugin by building it from source.
 
 ## Prerequisites
-- Install Scala 2.11.5 following the directions in the Scala Programming Language
-installation [guide](http://scala-lang.org/download/install.html).
+- Install [Java 7](https://java.com/en/download/manual_java7.jsp) (our benchmarks have been executed on Java 7, although they should also run on Java 8)
 - Install sbt 0.13.1 following the directions in the sbt installation
 [guide](http://www.scala-sbt.org/release/tutorial/Setup.html#Installing+sbt).
 
@@ -17,35 +12,52 @@ First clone the github repository.
 $ git clone git@github.com:miniboxing/ildl-plugin.git
 ```
 
-Build the plugin by using the bundled script: ```ildl-scalac``` for the Scala
-compiler bundled with our ildl-plugin.
+Then switch to the plugin directory and start `sbt`:
 
 ```
-$ ./ildl-scalac <source_file>
+$ cd ildl-plugin
+$ sbt compile
 ```
 
-Let the ```ildl-scalac``` script build. This will embed the compiler with the plugin by
-creating the appropriate shell variables (is done automatically). We also offer the script ```ildl-scala``` for firing up the Scala Repl interpreter.
-
-The compiler has been enhanced with 4 new compiler phases:
-- ildl-postparser that runs after parsing
-- ildl-inject that takes typed trees and performs the inject phase of the ildl
-- ildl-bridge, ildl-coerce, ildl-commit which run sequentially.
-
-You can use the compiler as the regular ```scalac``` command line tool.
-
-## Tests
-To run the test suite that comes with the ildl-plugin you can use the sbt command:
+Once the plugin is compiled, you can run the test suite:
 
 ```
-$ sbt tests
+$ sbt test
+...
+Compiling benchmark-lazylist.scala                                     ... [ OK ]
+Compiling bridges-1-repr.scala                                         ... [ OK ]
+Compiling bridges-2-reprs.scala                                        ... [ OK ]
+Compiling coerce-complex-1.scala                                       ... [ OK ]
+Compiling coerce-complex-2.scala                                       ... [ OK ]
+Compiling coerce-simple.scala                                          ... [ OK ]
+Compiling constructors.scala                                           ... [ OK ]
+Compiling error-high-1.scala                                           ... [ OK ]
+Compiling error-high-2.scala                                           ... [ OK ]
+Compiling error-high-3.scala                                           ... [ OK ]
+Compiling extensions-basic-implicit.scala                              ... [ OK ]
+Compiling extensions-basic.scala                                       ... [ OK ]
+Compiling extensions-generic-implicit.scala                            ... [ OK ]
+Compiling extensions-generic.scala                                     ... [ OK ]
+Compiling feature-high.scala                                           ... [ OK ]
+Compiling freestyle-1.scala                                            ... [ OK ]
+Compiling freestyle-2.scala                                            ... [ OK ]
+Compiling freestyle-3.scala                                            ... [ OK ]
+Compiling hamming-issue.scala                                          ... [ OK ]
+Compiling inject-accessors-2.scala                                     ... [ OK ]
+Compiling inject-accessors.scala                                       ... [ OK ]
+Compiling scopes-collaborating-2.scala                                 ... [ OK ]
+Compiling scopes-collaborating.scala                                   ... [ OK ]
+Compiling scopes-conflicting-cascade.scala                             ... [ OK ]
+Compiling scopes-conflicting-repr.scala                                ... [ OK ]
+Compiling scopes-conflicting-same-high.scala                           ... [ OK ]
+Compiling scopes-nested.scala                                          ... [ OK ]
+Compiling scopes-pickling.scala                                        ... [ OK ]
+
+  28 tests ran, all good :)
 ```
 
-This command compiles all tests in the directory ```ildl-plugin/tests/correctness/resources/tests``` and validates the expected AST transformations.
-
-## Benchmarks
-For benchmarks we use ScalaMeter. ScalaMeter is a microbenchmarking and performance regression testing framework for the JVM. It provides benchmark automation, reporting and it eliminates the noise of some optimizations that the dynamic compiler may employ and disturb the results.
+Now that you have installed the `ildl-plugin` locally, you can [run the benchmarks](https://github.com/miniboxing/ildl-plugin/wiki/Benchmarks-%7E-iLDL) as well.
 
 ### From here:
- * **continue reading the tutorial on [exploring the source code, tests and samples](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7C-Source-Code)**
+ * **[run the `ildl-plugin` benchmarks](https://github.com/miniboxing/ildl-plugin/wiki/Benchmarks-%7E-iLDL)**
  * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
