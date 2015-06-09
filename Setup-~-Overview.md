@@ -27,8 +27,7 @@ $ cd ildl-plugin
 $ sbt package
 ```
 
-## Scala Compiler
-
+## Runner
 Optionally, if you are running a *nix operating system, you can use the `ildl-scalac` and `ildl-scala` scripts to run the Scala compiler/runner with the `ildl-plugin` activated. This is not necessary if you only plan to replicate the benchmarks and the scripts are already set up in the virtual machine.
 
 To set up the Scala runner scripts, you first need the Scala distribution:
