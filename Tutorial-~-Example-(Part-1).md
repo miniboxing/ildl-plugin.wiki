@@ -127,7 +127,11 @@ $ ildl-scala  Test
 (34,40)
 ```
 
-Wait, what? Still wrong? Yes, because long integers have `+` and `*` operations of their own, so the `IntPairAsComplex` methods are not being invoked anymore. While we started with a toy example, it is clear that refactoring by hand is tedious and very error-prone, even with the advanced features of Scala, such as implicit conversions. Furthermore, we have to introduce different artifacts in the code, which makes it lose its high level.
+Wait, what? The first time we ran the example, the results were `(5,13)` and `(-34,34)`. The addition seems okay, but what about multiplication? Well, long integers have `+` and `*` operations of their own, so the `IntPairAsComplex` methods are not being invoked anymore. And while the long integer addition corresponds to some extent to the encoded complex number addition (there are corner cases), the multiplication does not correspond at all.
+
+We started trying to transform a toy example, but even for this toy example refactoring has become a nightmare: it's both tedious and error-prone, even with the advanced features of Scala, such as implicit conversions. Furthermore, we have to introduce different artifacts in the code, which makes it lose its high level.
+
+Then next part shows how the `ildl-plugin` can automate the transformation.
 
 ### From Here:
 
