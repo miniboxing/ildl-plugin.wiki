@@ -1,48 +1,85 @@
-<img src="images/work.png" alt="Frog Work Ahead">
-
-**Come back soon for the final page.**
-
 ## Problem
+The actual benchmark. The current benchmark is inspired by a presentation given by Lee Mighdoll during ScalaDays 2015 in San Francisco on fast visualization tools for sensor data. Here's the presentation he gave: [https://www.parleys.com/tutorial/visualize-things](https://www.parleys.com/tutorial/visualize-things)
+
+Let's imagine you have a sensor and it records different parameters over the day. It could measure temperature, humidity, light, sound, vibration or other parameters. Each recording is stored on a local server in the form of entries:
+
+```
++-----------+------------------------+----------------+
+| timestamp | event/measurement type | sensor reading |
++-----------+------------------------+----------------+
+```
+
+While some readings occur regularly, like temperature and humidity, others only occur when some external trigger event occurs, such as, for example, a strong noise or vibration. In this case, the readings are not necessarily uniform (we can't say that every 5th reading is a temperature reading). Instead, we have a log of measurements, stored as an array:
+
+```
++-----+-----+-----+-----
+|  o  |  o  |  o  | ...
++- | -+- | -+- | -+-----
+   |     |     |
+   |     |     v    ...
+   |     |   entry3
+   |     |
+   |     v
+   |   entry2
+   |
+   v
+ entry1
+```
+
+Now let's imagine we ask the question: "What was the average temperature last night?" To answer this question, we have to traverse the array of entries and, for each one, check if the measurement is a temperature reading (and not humidity, ...) and, if it is, add the measurement to our computed sum and count.
+
+Now, a much better way to do this is using the struct of array format:
+
+```
++--------+--------+--------+-----
+| time1  | time2  | time3  | ...
++--------+--------+--------+-----
+
++--------+--------+--------+-----
+| event1 | event2 | event3 | ...
++--------+--------+--------+-----
+
++----------+----------+----------+-----
+| reading1 | reading2 | reading3 | ...
++----------+----------+----------+-----
+```
+
+Now, we only need to traverse the types array, one element after another. When we encounter a temperature event, only then we access the reading array and add the sensor value to our sum and count one more entry (so we can output the average temperature, not the sum of temperatures).
+
+Of course, we can change the existing code to transform the arrays and the processing code to improve the 
+performance by hand. But can we do it using the ildl-plugin? Sure we can.
 
 ## Solution
 
-### Description Object
+We automated the translation:
 
-### Transformed Code 
+```
+SensorReadings ===> SensorReadingsSoA
+ \                        ^
+  \______________________/
+    ArrayOfStructToStructOfArray
+```
+
+We use the ```ArrayOfStructToStructOfArray``` transformation both when loading the data (well, in our case randomly producing it) and when traversing the data structure. With this, we can obtain the speed benefits without rewriting any of our code. You will notice that aside from the `adrt` annotation, there are no differences between the `createDataDirect` and `createDataSoA`, and, respectively, the `getAverageDirect` and `getAverageSoA` methods.
+
+We analyzed this transformation in two scenarios: 1) If the temperature readings are randomly spaced, assuming there are many triggered readings 2) If the temperature readings are evenly spaced, assuming a calm residential setting
 
 ## Benchmark
 
-```
 > ildl-benchmarks/runMain ildl.benchmark.aos2soa.BenchmarkRunner
-...
-::Benchmark readingsAverage::
-cores: 8
-hostname: sun-cpu
-jvm-name: Java HotSpot(TM) 64-Bit Server VM
-jvm-vendor: Oracle Corporation
-jvm-version: 24.76-b04
-os-arch: amd64
-os-name: Linux
-Parameters(size -> 1000000, bench -> direct): 24.776378
-Parameters(size -> 1000000, bench -> adrt__): 5.815274
-Parameters(size -> 2000000, bench -> direct): 21.114664
-Parameters(size -> 2000000, bench -> adrt__): 11.654819
-Parameters(size -> 3000000, bench -> direct): 30.608264
-Parameters(size -> 3000000, bench -> adrt__): 17.425057
-Parameters(size -> 4000000, bench -> direct): 40.771368
-Parameters(size -> 4000000, bench -> adrt__): 23.242728
-Parameters(size -> 5000000, bench -> direct): 50.807959
-Parameters(size -> 5000000, bench -> adrt__): 29.060407
+
+These are the results we obtained:
+```
++--------------------------------------+----------+--------------+---------|
+| Benchmark                            | Spacing  | Running Time | Speedup |
++--------------------------------------+----------+--------------+---------|
+| Average temperature, direct          | random   |     55.51 ms |    none |
+| Average temperature, struct of array | random   |     30.41 ms |    1.8x |
+| Average temperature, direct          | even     |     32.50 ms |    none |
+| Average temperature, struct of array | even     |      5.67 ms |    5.7x |
++--------------------------------------+----------+--------------+---------|
 ```
 
-In a table:
+As expected, the transformation paid off better if the temperature readings are regular, but even if they are not, we can still obtain a good speedup of 1.8x.
 
-|  Size      |  Direct (ms) |    ADRT (ms) |
-|------------|-------------:|-------------:|
-|  `1M elts` |       `24.7` |        `5.8` |
-|  `2M elts` |       `21.1` |       `11.7` |
-|  `3M elts` |       `30.6` |       `17.4` |
-|  `4M elts` |       `40.7` |       `23.2` |
-|  `5M elts` |       `50.8` |       `23.1` |
-
-Conclusion: the speedups for the array of struct to struct of array range between **`1.9x`** and **`5x`**.
+Note: In the paper we only included the random distribution, but now we plan to include both the random and even readings.
