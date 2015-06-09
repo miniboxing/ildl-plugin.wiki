@@ -40,6 +40,10 @@ In the `Links` directory, you will find three links:
 
 The `README` file on the desktop contains some more information about the setup.
 
-Now that you have the VM up and running, check out the [`Step by Step Guide`](https://github.com/miniboxing/ildl-plugin/wiki/OOPSLA-%7E-Step-by-step).
+### From Here:
 
-Thank you and have a nice day!
+Please make a choice of installation:
+
+ * now that the VM is up and running, check out the [`Step by Step Guide`](https://github.com/miniboxing/ildl-plugin/wiki/OOPSLA-%7E-Step-by-step).
+ * or jump to [using a local installation](https://github.com/miniboxing/ildl-plugin/wiki/Setup-%7E-Local)
+ * return to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
