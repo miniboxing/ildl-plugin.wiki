@@ -19,7 +19,7 @@ The `ildl` plugin for Scala allows programmers to define custom transformations 
 * Running `ildl`:
  * [[Trying the ildl-plugin in a virtual machine|Setup-~-VM]]
  * [[Setting up the ildl-plugin locally|Setup-~-Overview]]
- * [[iLDL Benchmark|Benchmarks-~-iLDL]]
+ * [[iLDL Benchmarks|Benchmarks-~-iLDL]]
  * [[External Benchmarks: Streams|External-Benchmarks-~-Streams]]
  * [[External Benchmarks: Vectors|External-Benchmarks-~-Framian-Vectors]]
 
