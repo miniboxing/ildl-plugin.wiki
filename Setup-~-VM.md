@@ -1,6 +1,5 @@
 The following minimum specs are necessary for both the virtual machine and replicating the benchmarks:
 
-* amd64 architecture (64-bit x86)
 * 10 GB hard-drive space (compressed VM has 3GB, decompressed 6GB)
 * 8 GB of RAM (the VM requires 4GB of RAM, if you can't afford that much, it will also work with 3GB, but you need to adjust it in the VMware Player: from the menu bar, choose Virtual Machine, then Virtual Machine Settings and Memory)
 
@@ -8,16 +7,14 @@ The following minimum specs are necessary for both the virtual machine and repli
 
 The uploaded virtual machine is available using these two alternative links:
 
-* http://chara.epfl.ch/~ureche/iLDL-VM-v1.0.tar.gz
-* https://www.dropbox.com/s/79j38h2asvd9rlw/iLDL-VM-v1.0.tar.gz?dl=0
+* https://www.dropbox.com/s/p3wldw737y01bc6/iLDL-VM-v1.1.tar.gz?dl=0
+* http://chara.epfl.ch/~ureche/iLDL-VM-v1.1.tar.gz
 
 The hash code for the vm archive is:
 
-```shell
-$ md5sum iLDL-VM-v1.0.tar.gz
-fe1e6ee14125fe749137303c1f881edb  iLDL-VM-v1.0.tar.gz
-$ sha1sum iLDL-VM-v1.0.tar.gz
-7dac9136e94226d99aaa9c0e164820369eb6bd2f  iLDL-VM-v1.0.tar.gz
+```
+md5sum  5a80dad200d5efdc0bf2805f221eb6d9
+sha1sum e99936c9e7be7d3c0a3f25d36004f9175f2c800a
 ```
 
 After downloading and checking the hash, please expand the .tar.gz archive.
@@ -25,3 +22,22 @@ After downloading and checking the hash, please expand the .tar.gz archive.
 ## Installing VMware Player
 
 To start the virtual machine you need the VMware’s VM Player. It is free and can be downloaded from [VMware’s website](https://my.vmware.com/web/vmware/free#desktop_end_user_computing/vmware_player/7_0). You can find two versions: one for Windows and one for Linux variants.
+
+## Starting the Virtual Machine
+
+Once VMware Player is installed, you should be able to `Open` and `Play` the virtual machine.
+
+In the virtual machine, open the `Tutorial` directory and double-click the [`Step by step guide`](https://github.com/miniboxing/ildl-plugin/wiki/OOPSLA-%7E-Step-by-step). This is a wiki page that will guide you through exploring the artifact source code, the benchmarks and the transformation. You will be able to explore the artifact in the ScalaIDE, allowing you to navigate easily.
+
+In the "Links" directory, you will find three links:
+* a link to the workspace, with the following projects:
+  * [ildl-plugin](https://github.com/miniboxing/ildl-plugin) (main artifact)
+  * [scala-streams](https://github.com/biboudis/scala-streams) (external benchmark)
+  * [optimistic-respecialization](https://github.com/biboudis/optimistic-spec-article) (external benchmark)
+  * [miniboxing plugin](https://github.com/miniboxing/miniboxing-plugin) (used by the external benchmarks)
+* a link to the `ScalaIDE` with all the projects set up
+* a link to a `Terminal`, where you can run the `ildl-scalac` and `ildl-scala` scripts (you will use them throughout the project exploration)
+
+Now that you have the VM up and running, check out the [`Step by Step Guide`](https://github.com/miniboxing/ildl-plugin/wiki/OOPSLA-%7E-Step-by-step).
+
+Thank you and have a nice day!
