@@ -158,7 +158,15 @@ Note that a `Complex` type definition exists to pack the integers, instead of a 
 
 ## Benchmark
 
+To run the benchmarks in a local installation, do:
+
+```
+$ cd ildl-plugin
+$ sbt
+...
 > ildl-benchmarks/runMain ildl.benchmark.gcd.BenchmarkRunner
+```
+
 
 | Benchmark                                  | Running Time | Speedup |
 |--------------------------------------------|--------------|---------|
