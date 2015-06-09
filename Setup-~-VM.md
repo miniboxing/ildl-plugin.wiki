@@ -2,10 +2,12 @@ In this section we describe the steps required to run the `ildl-plugin` demo vir
 
 ## Requirements
 
-The following minimum specs are necessary for both the virtual machine and replicating the benchmarks:
+The following minimum specs are necessary for the virtual machine:
 
 * 10 GB hard-drive space (compressed VM has 3GB, decompressed 6GB)
 * 8 GB of RAM (the VM requires 4GB of RAM, if you can't afford that much, it will also work with 3GB, but you need to adjust it in the VMware Player: from the menu bar, choose Virtual Machine, then Virtual Machine Settings and Memory)
+
+> **We strongly recommend replicating the benchmarks directly on the host machine. We tried to replicate the benchmarks in the virtual machine and were unable to, most likely due to the 32-bit system architecture and the overhead of virtualization.**
 
 ## Downloading
 
