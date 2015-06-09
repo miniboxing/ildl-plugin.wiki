@@ -183,7 +183,7 @@ While these optimizations might not seem very productive, [we will later](https:
 
 Now, we have developed our transformation into a rather large one:
 
-```
+```scala
 object Test {
   // "define" type complex based on integer pairs
   type Complex = (Int, Int)
