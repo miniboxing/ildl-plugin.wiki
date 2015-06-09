@@ -1,5 +1,3 @@
-<img src="images/work.png" alt="Frog Work Ahead">
-
 The Framian Vector implementation is an exploration into deeply specializing the immutable ```Vector``` bulk storage without using reified types or specialization. The goal of that project is to create a vector datatype, that mapping over it, can match the performance of a hand-optimized c-like iteration. The authors relied on hand-written specialized code assisted by runtime reflection and casts and they manage to achieve their goal. We included this experiment because ```miniboxing``` (with the additions that are discussed in the paper about the function transformation and a new array type) managed to achieve the same goal with extremely minimal effort.
 
 In more detail the _challenge_ is the following: by simply invoking the ```map``` method on a vector that holds values of primitive type, etc. ```Double```'s, how is possible to achieve the performance of a hand-written loop that performs the same operation? ```map``` is a generic method that is applied to a vector of elements of type ```A``` and will produce a vector of elements of type ```B```.
