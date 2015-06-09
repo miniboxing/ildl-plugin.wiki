@@ -19,7 +19,7 @@ The `ildl-plugin` is a meta-programming technique aimed at allowing safe, custom
  * [[Trying the ildl-plugin in a virtual machine|Setup-~-VM]]
  * [[Setting up the ildl-plugin locally|Setup-~-Local]]
 * OOPSLA
- * [[Getting Started|OOPSLA-~-Step-by-step]]
+ * [[Getting Started|OOPSLA-~-Getting-Started]]
  * [[Step by step guide|OOPSLA-~-Step-by-step]]
  * [[iLDL Benchmarks|OOPSLA-~-iLDL-Benchmarks]]
  * [[External Benchmarks: Streams|OOPSLA-~-External-Benchmarks-Streams]]
