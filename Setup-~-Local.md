@@ -179,6 +179,8 @@ Compiling scopes-pickling.scala                                        ... [ OK 
   28 tests ran, all good :)
 ```
 
+(hint: don't run the [miniboxing test suite](https://travis-ci.org/miniboxing/miniboxing-plugin), it has 300+ tests)
+
 Congratulations! You have installed the `ildl-plugin` locally! Now you can [run the benchmarks](https://github.com/miniboxing/ildl-plugin/wiki/Benchmarks-%7E-iLDL) as well.
 
 ### From Here:
