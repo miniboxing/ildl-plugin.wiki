@@ -1,3 +1,5 @@
+<img src="https://github.com/miniboxing/ildl-plugin/wiki/images/work.png" alt="Frog Work Ahead">
+
 <img src="http://scala-miniboxing.org/images/ildl-logo.png" alt="ildl logo" width="100" align="right">
 
 ### From Here:
