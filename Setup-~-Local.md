@@ -140,7 +140,7 @@ For the `ildl-plugin` you should have 4 projects:
  * `ildl-runtime` contains API classes (such as `TransformationDescription`)
  * `ildl-tests` contains the tests
 
-This is what Eclipse should look like:
+This is what the ScalaIDE should look like:
 
 <img src="https://github.com/miniboxing/ildl-plugin/wiki/images/eclipse.png" width="100%" alt="Eclipse Screenshot">
 
