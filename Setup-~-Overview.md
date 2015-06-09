@@ -44,8 +44,9 @@ scala>
 Then, set the following environment variables:
 
 ```
-$ export SCALA_PATH=$(dirname `which scala`) # or manually the path to the distribution bin/ directory
-$ export ILDL_PATH=`pwd`                     # or manually, the path to the ildl-plugin directory, including the directory
+$ cd ildl-plugin
+$ export SCALA_PATH=$(dirname `which scala`) # the path to the distribution bin/ directory
+$ export ILDL_PATH=`pwd`                     # the path to the ildl-plugin directory
 $ export PATH=$PATH:$SCALA_PATH:$ILDL_PATH
 ```
 
