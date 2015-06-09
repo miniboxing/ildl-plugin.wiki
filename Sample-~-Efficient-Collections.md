@@ -1,3 +1,7 @@
+*If you haven't read the [introductory tutorial](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-~-Introduction) already, it's a good time to do so, as this benchmark description assumes familiarity with the `ildl-plugin`.*
+
+The benchmark files described in the reminder of this presentation are available in the [`ildl-plugin` repository](https://github.com/miniboxing/ildl-plugin/), in the [`tests/benchmarks/src/ildl/benchmark/hamming` directory](https://github.com/miniboxing/ildl-plugin/tree/master/tests/benchmarks/src/ildl/benchmark/hamming).
+
 ## Problem
 The current benchmark is finding the 10001-th Hamming number, and the implementation is lifted directly from the Rosetta code website: http://rosettacode.org/wiki/Hamming_numbers#Scala and adapted to improve performance.
 
