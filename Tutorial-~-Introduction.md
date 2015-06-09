@@ -39,6 +39,5 @@ Ultimately, it is the developer who knows exactly how would the data be represen
 
 ### From Here:
 
-* [see an example of an `ildl` transformation]( * [[Exploring the Source Code|Tutorial-~-Source-Code]]
- * [[Transformation|Tutorial-~-Transformation]])
+* [see an example of an `ildl` transformation](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7E-Example)
 * return to the [main page](https://github.com/miniboxing/ildl-plugin/wiki)
