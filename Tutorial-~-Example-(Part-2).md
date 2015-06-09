@@ -77,7 +77,7 @@ object Test {
 }
 ```
 
-You will notice that we were able to compile both the transformation and the transformed code in the same file. While this is true for data-centric optimization rules, it is not generally the case for metaprogramming. This makes yet another case for the well-behaved nature of data-centric metaprogramming.
+You will notice that we compile both the transformation and the transformed code in the same run. While this is true for data-centric optimization rules, it is not generally the case for metaprogramming. This makes yet another case for the well-behaved nature of data-centric metaprogramming.
 
 Compiling and running the code produces the following result:
 
