@@ -128,4 +128,8 @@ $ ildl-scala  Test
 
 Wait, what? Still wrong? Yes, because long integers have `+` and `*` operations of their own, so the `IntPairAsComplex` methods are not being invoked anymore. While we started with a toy example, it is clear that refactoring by hand is tedious and very error-prone, even with the advanced features of Scala, such as implicit conversions. Furthermore, we have to introduce different artifacts in the code, which makes it lose its high level.
 
+### From Here:
+
+* [continue with the example, part two](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7E-Example-(Part-2))
+* return to the [main page](https://github.com/miniboxing/ildl-plugin/wiki)
 Now, how would `ildl-plugin` work here? Let's find out in [part two]().
