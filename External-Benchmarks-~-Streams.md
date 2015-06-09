@@ -1,5 +1,3 @@
-<img src="images/work.png" alt="Frog Work Ahead">
-
 A stream type has a single constructor. The Stream constructor takes as a parameter a function which takes as a parameter another function with type ```(T => Boolean) => Unit```. A stream holds a function that represents the entire iteration over elements of an array, with another function applied to each one. The
 ```bool``` return value serves to indicate whether the next consumer down the operator chain should be called on the element or not. The  iteration  itself  is  encoded  as  a  loop . The ```ofArray```
 operator   creates   such   a stream with the initial looping function passed as the ```iterf``` function. Intermediate operators (e.g., ```map```) alter these iteration functions and a  terminal  operator  (e.g.,
