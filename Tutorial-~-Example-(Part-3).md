@@ -178,9 +178,9 @@ This got rid of two of the tuple allocations. We can now implement the operation
 
 ```
     // operations:
-    def implicit_IntPairAsComplex_+(c1: Long @high, c2: Long @high): Long @high =
+    def implicit_IntPairAsComplex_+(c1: Long @high, c2: Long @high) =
       pack(real(c1) + real(c2), imag(c1) + imag(c2))
-    def implicit_IntPairAsComplex_*(c1: Long @high, c2: Long @high): Long @high =
+    def implicit_IntPairAsComplex_*(c1: Long @high, c2: Long @high) =
       pack(real(c1) * real(c2) - imag(c1) * imag(c2),
            real(c1) * imag(c2) + imag(c1) * real(c2))
 ```
@@ -247,9 +247,9 @@ object Complex {
     // constructor:
     def ctor_Tuple2(_1: Int, _2: Int): Long @high = pack(_1, _2)
     // operations:
-    def implicit_IntPairAsComplex_+(c1: Long @high, c2: Long @high): Long @high =
+    def implicit_IntPairAsComplex_+(c1: Long @high, c2: Long @high) =
       pack(real(c1) + real(c2), imag(c1) + imag(c2))
-    def implicit_IntPairAsComplex_*(c1: Long @high, c2: Long @high): Long @high =
+    def implicit_IntPairAsComplex_*(c1: Long @high, c2: Long @high) =
       pack(real(c1) * real(c2) - imag(c1) * imag(c2),
            real(c1) * imag(c2) + imag(c1) * real(c2))
     def extension_toString(c: Long @high) = 
