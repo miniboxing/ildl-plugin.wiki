@@ -174,7 +174,7 @@ And, as you can probably imagine, the constructors have been transformed:
     }
 ```
 
-This got rid of two of the tuple allocations. We can now implement the operations, by adding them in the `IntPairAsComplex` transformation object as well:
+This got rid of two of the tuple allocations. We can now implement the operations, by adding them in the `IntPairAsComplex` transformation description object as well:
 
 ```scala
     // operations:
