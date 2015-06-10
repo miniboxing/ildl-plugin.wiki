@@ -42,7 +42,18 @@ $ ildl-scala  Test          # invoke the Scala runner + ildl-plugin
 (-34,34)
 ```
 
-> if you get an error message that `Test` cannot be found, define classpath manually by  using `ildl-scala -cp . Test`
+> If running the `ildl-scala` command produces:
+> ```
+$ ildl-scala  Test
+No such file or class on classpath: Test
+```
+> Then you need to unset the `CLASSPATH` environment variable:
+> ```
+$ unset CLASSPATH
+$ ildl-scala Test
+(5,13)
+(-34,34)
+```
 
 *(since we do not use `ildl` in this section, `scalac` and `scala` can be used equally well)*
 
