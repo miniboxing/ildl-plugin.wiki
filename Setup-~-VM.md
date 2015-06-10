@@ -17,14 +17,14 @@ The uploaded virtual machine is available using these two alternative links:
 
 URLs:
 
-* xxx
+* https://www.dropbox.com/s/od9vjj6rgw45cbw/iLDL-VM-v1.2.tar.gz?dl=0
 * http://chara.epfl.ch/~ureche/iLDL-VM-v1.2.tar.gz
 
 The hash code for the vm archive is:
 
 ```
-md5sum  xxx
-sha1sum xxx
+md5sum  9c573cb37ef13add778c9808146512ec
+sha1sum e54876412f878db49c08b7a4c204627d4a16faae
 ```
 
 ### Version 1.1 (old, not recommended)
