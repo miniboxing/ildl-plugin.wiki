@@ -4,11 +4,11 @@ The `ildl-plugin` is a meta-programming technique aimed at allowing safe, custom
 Let's take tuples of two integers as an example:
 
 ```scala
-scala> val x1 = (5, 2)
-x1: (Int, Int) = (5,2)
+scala> val x1 = (3, 5)
+x1: (Int, Int) = (3,5)
 
-scala> val x2 = (10, 3)
-x2: (Int, Int) = (10,3)
+scala> val x2 = (2, 8)
+x2: (Int, Int) = (2,8)
 ```
 
 In Scala, it is fairly easy to extend their functionality:
@@ -24,7 +24,7 @@ scala> implicit class IntPairComplex(val p1: Complex) extends AnyVal {
 defined class IntPairComplex
 
 scala> val x3 = x1 * x2
-x3: Complex = (44,35)
+x3: Complex = (34,-34)
 ```
 
 In two lines of code we defined the `Complex` type and added a multiplication method. It is great to be able to add semantics on top of existing objects and to easily compose a complex type form smaller, reusable bits, even across different libraries. 
