@@ -345,7 +345,7 @@ Exception in thread "main" java.lang.StackOverflowError
 	at scala.tools.nsc.typechecker.Typers$Typer.scala$tools$nsc$typechecker$Typers$Typer$$typedInternal(Typers.scala:5423)
 ```
 
-This is known bug and [has been fixed recently](https://github.com/miniboxing/ildl-plugin/commit/922492ce815e01598ce943ab0b94f0c09280e1c7). To get the example compiling, you need to update the `ildl-plugin` source and recompile:
+This is known bug and [has been fixed recently](https://github.com/miniboxing/ildl-plugin/commit/00619ed3fcbf6714b1ebda7669c073fc1d6013f9). To get the example compiling, you need to update the `ildl-plugin` source and recompile:
 
 ```
 $ cd ildl-plugin
