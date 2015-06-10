@@ -24,7 +24,7 @@ scala> implicit class IntPairComplex(val p1: Complex) extends AnyVal {
 defined class IntPairComplex
 
 scala> val x3 = x1 * x2
-x3: Complex = (34,-34)
+x3: Complex = (-34,34)
 ```
 
 In two lines of code we defined the `Complex` type and added a multiplication method. It is great to be able to add semantics on top of existing objects and to easily compose a complex data types from small, generic and reusable bits, even across different libraries. 
