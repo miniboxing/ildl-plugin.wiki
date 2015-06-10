@@ -27,5 +27,5 @@ The `ildl-plugin` is a meta-programming technique aimed at allowing safe, custom
         * [[External Benchmarks: Streams|OOPSLA-~-External-Benchmarks-Streams]]
         * [[External Benchmarks: Vectors|OOPSLA-~-External-Benchmarks-Framian-Vectors]]
 
-Enjoy!
-
+If you have any questions don't hesitate to contact us on the Gitter channel:
+[![Gitter Badge](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/miniboxing/ildl-plugin)
