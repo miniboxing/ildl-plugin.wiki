@@ -1,22 +1,22 @@
 <img src="http://scala-miniboxing.org/images/ildl-logo.png" alt="ildl logo" width="100" align="right"> 
 The `ildl-plugin` is a meta-programming technique aimed at allowing safe, custom data representation transformations across library boundaries. Using `ildl`-based transformations, we were able to obtain speedups in excess of 20x and have optimized code across a wide range of use-cases. <br/>
 
-* Tutorial:
+* Introduction
  * [[Introduction|Tutorial-~-Introduction]]
  * Example: - [[part 1|Tutorial-~-Example-(Part-1)]], [[part 2|Tutorial-~-Example-(Part-2)]], [[part 3|Tutorial-~-Example-(Part-3)]] and [[part 4|Tutorial-~-Example-(Part-4)]]
-* Examples:
+* Examples
  * [[Tweaking the Data Encoding|Sample-~-Data-Encoding]]
  * [[Tweaking Collections|Sample-~-Efficient-Collections]]
  * [[Lazyfying Operations|Sample-~-Deforestation]]
  * [[Improving Locality|Sample-~-Array-of-Struct]]
-* Running:
+* Running
  * [[Demo Virtual Machine|Setup-~-VM]]
  * [[Local Setup|Setup-~-Local]]
-* In-depth:
+* Reference
  * [[Writing Transformations|Details-~-Transformation-Description]]
  * [[Nesting different Scopes|Details-~-Scope-Nesting]]
  * [[Object model and Generics|Details-~-Object-Model]]
-* Hacking:
+* Hacking
  * [[Transformation Pipeline|Tutorial-~-Transformation]]
  * [[Exploring the Source Code|Tutorial-~-Source-Code]]
 * OOPSLA AEC:
