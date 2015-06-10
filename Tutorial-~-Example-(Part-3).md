@@ -80,7 +80,7 @@ In the code above, there are two suboptimal parts:
  * for the `new` operator, the new tuple being created is immediately converted to a long integer value, creating useless heap garbage that needs to be collected later;
  * for the `+` and `*` operations, there are even more operations. Let's take one of the statements and see exactly what it is doing:
 
-```
+```scala
       println(IntPairAsComplex(IntPairAsComplex.toHigh(x1)).+(IntPairAsComplex.toHigh(x2)));
                                \_________________________/    \_________________________/
                                 x1 converted to (Int,Int)      x2 converted to (Int,Int)
@@ -176,7 +176,7 @@ And, as you can probably imagine, the constructors have been transformed:
 
 This got rid of two of the tuple allocations. We can now implement the operations:
 
-```
+```scala
     // operations:
     def implicit_IntPairAsComplex_+(c1: Long @high, c2: Long @high) =
       pack(real(c1) + real(c2), imag(c1) + imag(c2))
@@ -198,7 +198,7 @@ Now if we compile the program, there are no more warnings (and no more redundant
 
 Let's look at the operation now:
 
-```
+```scala
       println(IntPairAsComplex.toHigh(IntPairAsComplex.implicit_IntPairAsComplex_+(x1, x2)));
                                       \__________________________________________/
                                        our newly-defined + operation, equivalent
