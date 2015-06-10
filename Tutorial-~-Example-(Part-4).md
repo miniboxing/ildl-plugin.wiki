@@ -286,7 +286,8 @@ object Ops {
 ```
 And this code in `example.scala`:
 
-```object Test {
+```
+object Test {
   import ildl._
   import Complex._
   import Ops._
