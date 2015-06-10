@@ -109,7 +109,7 @@ object Test {
 
 We introduced the `ComplexOperation` trait and two implementations: `ComplexAddition` and `ComplexMultiplication`. In the test, we randomly choose one of the two and apply it. A question you may be asking yourself is whether the newly defined objects are aware of the optimized long integer representation. A quick call to `-Xprint:ildl-commit` will give us the answer:
 
-```
+```scala
 $ ildl-scalac example.scala -Xprint:ildl-commit
 [[syntax trees at end of               ildl-commit]] // example.scala
 ... 
@@ -159,7 +159,7 @@ As you can see, the `adrt` scope can be extended to include not only methods or 
 
 Now, with the transformed code, let us see the `-Xprint:ildl-commit` output (we simplified the code to make it readable):
 
-```
+```scala
 $ ildl-scalac example.scala -Xprint:ildl-commit
 [[syntax trees at end of               ildl-commit]] // example.scala
 package <empty> {
@@ -366,7 +366,7 @@ $ ildl-scala  Test
 
 Now, seeing it works correctly, does it also work optimally? If you run the last compilation step with `-Xprint:ildl-commit`, you will notice the methods are called using the long integer encoding, even though the `ComplexOperation`, `ComplexAddition` and `ComplexMultiplication` objects were compiled separately:
 
-```
+```scala
 $ ildl-scalac example.scala -Xprint:ildl-commit
 [[syntax trees at end of               ildl-commit]] // example.scala
 package <empty> {
