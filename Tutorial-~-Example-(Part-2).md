@@ -38,11 +38,11 @@ And let us define an `ildl` data transformation:
   }
 ```
 
-The transformation object looks quite similar to the two implicits we defined in [part one](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-~-Example-(Part-1)), but once it is defined, it becomes an encapsulated and reusable transformation that can easily compose with other transformations. While we won't talk about transformation composition here, [there is a section on that](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7E-Scope-Nesting).
+The transformation object looks quite similar to the two implicit conversions we defined in [part one](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-~-Example-(Part-1)). Still, once this transformation is defined, it is well encapsulated and can easily compose with other transformations. While we won't talk about transformation composition here, [there is an advanced section on this](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7E-Scope-Nesting).
 
-One thing that needs an explanation is the `@high` annotation present in the code. This marks the types that represent a transformed object: in our case, `Long` has the long integer semantics while `Long @high` has the pair of integer semantics. We won't go into many details here, since [the `@high` annotation is better described later on](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7E-Transformation-Description), but each time we transform a type (called the high-level type, `(Int, Int)` in our case) to another type (called representation type, `Long` in this case), then the representation type carries the `@high` annotation.
+One thing that we introduced without an explanation is the `@high` annotation. The `@high` annotation marks the types that represent a transformed object: in our case, `Long` has the long integer semantics while `Long @high` has the pair of integer semantics. We won't go into details here, since [the `@high` annotation is better described later on](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7E-Transformation-Description), but each time we transform a type (called the **high-level type**, `(Int, Int)` in our case) to another type (called data **representation type**, `Long` in this case), then the representation type carries the `@high` annotation. Oh, yes, you just realized why the two conversion methods are called `toHigh` and to `toRepr` -- that's right, because the convert the high-level type to the data representation type and back :smile:.
 
-So far, we just defined a reusable transformation, but we haven't applied it yet. Let us also apply it. Applying the transformation produces the following code, where the `main` method is wrapped in the `adrt` keyword with the `IntPairAsComplex` transformation object:
+So far, we just defined a reusable transformation, but we haven't applied it yet. Let us also apply it. Applying the transformation is done using the `adrt` keyword. In the following code snippet, we wrapped the `main` method in the `adrt` keyword parametrized with the `IntPairAsComplex` transformation object:
 
 ```scala
 object Test {
@@ -77,9 +77,9 @@ object Test {
 }
 ```
 
-You will notice that we compile both the transformation and the transformed code in the same run. While this is true for data-centric optimization rules, it is not generally the case for metaprogramming. This makes yet another case for the well-behaved nature of data-centric metaprogramming.
+You will notice that we compile both the transformation and the transformed code in the same run. While this is true for data-centric optimization rules, it is not generally the case for meta-programming. This makes yet another case for the well-behaved nature of data-centric meta-programming -- since it can't transform any random aspect of the program, *it is not a Turing-complete transformation, and we think of this as an advantage*! (although macro aficionados love the [Turing completeness of C++ templates](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.14.3670) and Scala macros)
 
-Compiling and running the code produces the following result:
+Okay, back to the example. Compiling and running the code produces the following result:
 
 ```
 $ ildl-scalac example.scala
