@@ -23,9 +23,9 @@ The `ildl-plugin` is a meta-programming technique aimed at allowing safe, custom
  * [[Getting Started|OOPSLA-~-Getting-Started]]
  * [[Step by Step Guide|OOPSLA-~-Step-by-step]]
  * Benchmarks:
-   * [[Running the iLDL Benchmarks|OOPSLA-~-iLDL-Benchmarks]]
-   * [[External Benchmarks: Streams|OOPSLA-~-External-Benchmarks-Streams]]
-   * [[External Benchmarks: Vectors|OOPSLA-~-External-Benchmarks-Framian-Vectors]]
+   - [[Running the iLDL Benchmarks|OOPSLA-~-iLDL-Benchmarks]]
+   - [[External Benchmarks: Streams|OOPSLA-~-External-Benchmarks-Streams]]
+   - [[External Benchmarks: Vectors|OOPSLA-~-External-Benchmarks-Framian-Vectors]]
 
 Enjoy!
 
