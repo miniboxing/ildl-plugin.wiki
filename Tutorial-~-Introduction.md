@@ -11,7 +11,7 @@ scala> val x2 = (10, 3)
 x2: (Int, Int) = (10,3)
 ```
 
-In Scala, it is fairly easy to extend the interface to add more methods:
+In Scala, it is fairly easy to extend their functionality:
 
 ```scala
 scala> type Complex = (Int, Int)
