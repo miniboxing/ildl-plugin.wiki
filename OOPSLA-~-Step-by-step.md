@@ -12,7 +12,7 @@ This guide mainly follows the `ildl-plugin` documentation wiki content (see the 
  
  * **The [hacking the plugin chapter](Transformation Pipeline|Tutorial-~-Transformation)** is aimed at other developers who want to rely on the `ildl-plugin` code in their own projects.
 
-<img src="https://github.com/miniboxing/ildl-plugin/wiki/images/work.png" width="200" align="left" alt="Frog Work Ahead">
+<img src="https://github.com/miniboxing/ildl-plugin/wiki/images/work.png" width="200" align="left" hspace="20px" alt="Frog Work Ahead">
 Please note that some of the wiki pages are still in-flux as we are experimenting with the best layout for the wiki. Still, **we hope you will have a nice time exploring the plugin!**
 
 <br/><br/><br/>
