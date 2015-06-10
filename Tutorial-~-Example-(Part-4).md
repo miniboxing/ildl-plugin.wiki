@@ -327,8 +327,8 @@ $ ildl-scala  Test
 (-34,34)
 ```
 
-If you have versions 1.0 or 1.1 of the virtual machine and haven't updated to the latest version of the `ildl` plugin, you will get:
-```
+> If you have versions 1.0 or 1.1 of the virtual machine and haven't updated to the latest version of the `ildl` plugin, you will get the following output:
+> ```
 $ ildl-scalac example.scala
 error: value <none> is not a member of object Complex.IntPairAsComplex
 error: value <none> is not a member of object Complex.IntPairAsComplex
@@ -344,10 +344,10 @@ Exception in thread "main" java.lang.StackOverflowError
 	at scala.tools.nsc.typechecker.Typers$Typer.runTyper$1(Typers.scala:5410)
 	at scala.tools.nsc.typechecker.Typers$Typer.scala$tools$nsc$typechecker$Typers$Typer$$typedInternal(Typers.scala:5423)
 ```
-
-This is known bug and [has been fixed recently](https://github.com/miniboxing/ildl-plugin/commit/00619ed3fcbf6714b1ebda7669c073fc1d6013f9). To get the example compiling, you need to update the `ildl-plugin` source and recompile:
-
-```
+> 
+> This is known bug and [has been fixed recently](https://github.com/miniboxing/ildl-plugin/commit/00619ed3fcbf6714b1ebda7669c073fc1d6013f9). To get the example compiling, you need to update the `ildl-plugin` source and recompile:
+> 
+> ```
 $ cd ildl-plugin
 $ git reset HEAD~10 --hard # sorry, we did a couple of force-pushes
 $ git pull origin master
