@@ -4,6 +4,8 @@ The benchmark files described in the reminder of this presentation are available
 
 ## Problem
 
+In the parts 1-4 of the step-by-step, introductory example, we defined complex numbers with integer components. But why integer instead of floating-point?
+
 The current benchmark is the Gaussian integer greatest common divisor, which is explained on [http://math.stackexchange.com/questions/82350/gcd-of-gaussian-integers](http://math.stackexchange.com/questions/82350/gcd-of-gaussian-integers).
 
 Complex numbers with integers as both their real and imaginary parts are known as Gaussian integers, and are a countable subset of all complex numbers. The operations defined on Gaussian integers are similar to complex number operations, with one exception: division is not precise, as it rounds the result to the nearest Gaussian integer, meaning that both the real and imaginary axes will contain integers. 
