@@ -3,7 +3,7 @@ The `ildl-plugin` is a meta-programming technique aimed at allowing safe, custom
 
 * Introduction
  * [[Introduction|Tutorial-~-Introduction]]
- * Example: - [[part 1|Tutorial-~-Example-(Part-1)]], [[part 2|Tutorial-~-Example-(Part-2)]], [[part 3|Tutorial-~-Example-(Part-3)]] and [[part 4|Tutorial-~-Example-(Part-4)]]
+ * My first `ildl` transformation - [[part 1|Tutorial-~-Example-(Part-1)]], [[part 2|Tutorial-~-Example-(Part-2)]], [[part 3|Tutorial-~-Example-(Part-3)]] and [[part 4|Tutorial-~-Example-(Part-4)]]
 * Examples
  * [[Tweaking the Data Encoding|Sample-~-Data-Encoding]]
  * [[Tweaking Collections|Sample-~-Efficient-Collections]]
