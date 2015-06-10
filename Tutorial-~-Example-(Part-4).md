@@ -349,6 +349,7 @@ This is known bug and [has been fixed recently](https://github.com/miniboxing/il
 
 ```
 $ cd ildl-plugin
+$ git reset HEAD~10 --hard # sorry, we did a couple of force-pushes
 $ git pull origin master
 ...
 $ sbt package
