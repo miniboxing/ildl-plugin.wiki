@@ -44,7 +44,7 @@ $ sbt package
 
 Now go grab coffee while `sbt` downloads the internet and compiles the code:
 
-<img src="http://imgs.xkcd.com/comics/compiling.png" align="center" alt="xkcd"/>
+<img src="http://imgs.xkcd.com/comics/compiling.png" alt="xkcd"/>
 
 ## Runner (Optional)
 
