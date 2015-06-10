@@ -65,7 +65,8 @@ package <empty> {
 }
 ```
 
-This is what the `main` method looks like after the `ildl` transformation. We can simplify it by hiding printing qualified names:
+This is what the `main` method looks like after the `ildl` transformation. We can simplify it by hiding the qualified names:
+
 ```scala
     def main(args: Array[String]): Unit = {
       val x1: Long = IntPairAsComplex.toRepr(new (Int, Int)(3, 5));
@@ -77,9 +78,29 @@ This is what the `main` method looks like after the `ildl` transformation. We ca
 
 In the code above, there are two suboptimal parts:
  * for the `new` operator, the new tuple being created is immediately converted to a long integer value, creating useless heap garbage that needs to be collected later;
- * for the `+` and `*` operations, the values are converted to tuples, the operations are executed and then the results are converted back to integer pairs, which allocates redundant objects.
+ * for the `+` and `*` operations, there are even more operations. Let's take one of the statements and see exactly what it is doing:
 
-Of course, we can correct his. And the warnings are exactly what we need:
+```
+      println(IntPairAsComplex(IntPairAsComplex.toHigh(x1)).+(IntPairAsComplex.toHigh(x2)));
+                               \_________________________/    \_________________________/
+                                x1 converted to (Int,Int)      x2 converted to (Int,Int)
+              \___________________________________________/
+               x1 converted to (Int, Int) and later to
+               IntPairAsComplex (which has the + operation
+               we defined for Complex numbers before)
+              \__________________________________________________________________________/
+               x1 + x2 using the + operation defined in the implicis IntPairAsComplex class
+```
+
+So, values are first converted to tuples, then `x1` is converted from a tuple to the implicit class `IntPairAsComplex`, which has the `+` operation. Finally, the `+` operation occurs between the two tuples, returning a tuple, corresponding to the complex number addition. 
+
+Overall, the transformed code allocates four redundant tuples:
+  * two for the `new` operator and 
+  * two for the `+` and `*` operations 
+  * the implicit value class `IntPairAsComplex` is removed later by the Scala compiler, in the `posterasure` phase. 
+
+Ideally, we should avoid all allocations, and the warnings are telling us exactly how to do this:
+
 ```
 $ ildl-scalac example.scala
 example.scala:24: warning: The new operator can be optimized if you define a public,
@@ -105,9 +126,9 @@ with the name implicit_IntPairAsComplex_*:
 four warnings found
 ```
 
-Let us now try to optimize the constructor. As suggested, we create a `ctor_Tuple2` method in the `IntPairAsComplex` transformation. We won't go into explaining how to create this method, as this is done [later in the tutorial](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7E-Transformation-Description). 
+Let us now try to optimize the constructor. As suggested, we create a `ctor_Tuple2` method in the `IntPairAsComplex` transformation. We won't go into explaining how to create this method, as this is done [later in the tutorial](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7E-Transformation-Description), but the simple idea is we have to match the tuple constructor arguments, namely, two integers.
 
-To implement `ctor_Tuple2` we refactor the transformation object:
+To implement `ctor_Tuple2` we refactor the transformation object a bit (the constructor is at the bottom):
 
 ```scala
   import ildl._
@@ -125,7 +146,7 @@ To implement `ctor_Tuple2` we refactor the transformation object:
   }
 ```
 
-Now, if we compile the example, we only obtain two warnings:
+As you can imagine, instead of returning a tuple, the constructor directly generates the equivalent long integer, skipping an element allocation. If we compile the example now, we get just two warnings:
 
 ```
 $ ildl-scalac example.scala 
@@ -141,7 +162,8 @@ with the name implicit_IntPairAsComplex_*:
                  ^
 two warnings found
 ```
-As you can probably imagine, the constructors have been transformed:
+
+And, as you can probably imagine, the constructors have been transformed:
 
 ```scala
     def main(args: Array[String]): Unit = {
@@ -152,7 +174,7 @@ As you can probably imagine, the constructors have been transformed:
     }
 ```
 
-We can now implement the operations:
+This got rid of two of the tuple allocations. We can now implement the operations:
 
 ```
     // operations:
@@ -163,7 +185,7 @@ We can now implement the operations:
            real(c1) * imag(c2) + imag(c1) * real(c2))
 ```
 
-And the compiler output will be:
+Now if we compile the program, there are no more warnings (and no more redundant allocations):
 
 ```scala
     def main(args: Array[String]): Unit = {
@@ -174,17 +196,30 @@ And the compiler output will be:
     }
 ```
 
-While we eliminated the warnings and this triggered a slight change in the code, what is the final result? If we follow the code, we notice it keeps the long integer encoding for as long as possible:
- * the `x1` and `x2` values are created directly encoded as long integers by the `ctor_Tuple2` method;
- * the `+` and `*` operations occur directly on the long integer encoding
- * only at the last step, before printing, the long integers are decoded into pairs, and this happens because any other translation would have been incorrect.
+Let's look at the operation now:
 
-While these optimizations might not seem very productive, [we will later](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7E-Data-Encoding) see how exactly these transformations were able to speed up the a complex number example by almost 13x.
+```
+      println(IntPairAsComplex.toHigh(IntPairAsComplex.implicit_IntPairAsComplex_+(x1, x2)));
+                                      \__________________________________________/
+                                       our newly-defined + operation, equivalent
+                                       to the IntPairAsComplex.+
+                                      \__________________________________________________/
+                                       x1 + x2, in long integer format
+              \___________________________________________________________________________/
+               x1 + x2, in integer tuple format (so they can be printed)
+```
+
+Thus, if we follow the code, we notice it keeps the long integer encoding for as long as possible:
+ * the `x1` and `x2` values are created directly encoded as long integers by the `ctor_Tuple2` method;
+ * the `+` and `*` operations occur directly on the long integer encoding;
+ * only at the last step, before printing, the long integers are decoded into tuples, as otherwise the transformation would have been incorrect ([[this page explains the problem in detail|Details-~-Object-Model]]).
+
+While these optimizations might not seem very productive, [[we will later see|Sample-~-Data-Encoding]] how exactly this transformation was able to speed up the a complex number example by almost 13x.
 
 Now, we have developed our transformation into a rather large one:
 
 ```scala
-// complex number support
+// complex number support:
 object Complex {
 
   // "define" type complex based on integer pairs
