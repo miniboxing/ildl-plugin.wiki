@@ -167,7 +167,6 @@ $ sbt
 > ildl-benchmarks/runMain ildl.benchmark.gcd.BenchmarkRunner
 ```
 
-
 | Benchmark                                  | Running Time | Speedup |
 |--------------------------------------------|--------------|---------|
 | 10000 GCD runs, original code              |      28.1 ms |    none |
@@ -175,4 +174,8 @@ $ sbt
 | 10000 GCD runs, step 2 transformation      |      15.0 ms |    1.9x |
 | 10000 GCD runs, step 3 transformation      |       2.2 ms |   12.7x |
 
-Conclusion: the speedups observed range between **`3.2x`** and **`13.6x`**.
+Conclusion: the speedups observed range between **`2.2x`** and **`12.7x`**.
+
+### From here:
+ * **to continue reading the samples and benchmarks series, jump to the [efficient collections optimization](https://github.com/miniboxing/ildl-plugin/wiki/Sample-~-Efficient-Collections)**
+ * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
