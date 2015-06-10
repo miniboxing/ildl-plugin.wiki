@@ -264,7 +264,7 @@ Although only one of the objects was transformed, the transformation remains con
 
 Let us try something else now: moving the object definitions to another file. As we mentioned previously, we can't put the `adrt` scope at the top level (at the package level) due to technical limitations, but we can enclose the three definitions in another object. Put the following code in `ops.scala`:
 
-```
+```scala
 object Ops {
   import ildl._
   import Complex._
@@ -286,7 +286,7 @@ object Ops {
 ```
 And this code in `example.scala`:
 
-```
+```scala
 object Test {
   import ildl._
   import Complex._
