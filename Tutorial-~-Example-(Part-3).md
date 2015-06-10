@@ -136,7 +136,7 @@ To implement `ctor_Tuple2` we refactor the transformation object a bit (the cons
     // bitwise conversions:
     private def real(l: Long @high): Int = (l >>> 32).toInt
     private def imag(l: Long @high): Int = (l & 0xFFFFFFFF).toInt
-    private def pack(re: Int, im: Int) =
+    private def pack(re: Int, im: Int): Long @high =
       (re.toLong << 32l) | (im.toLong & 0xFFFFFFFFl)  	
     // conversions:
     def toRepr(p: (Int, Int)): Long @high = pack(p._1, p._2)
@@ -178,9 +178,9 @@ This got rid of two of the tuple allocations. We can now implement the operation
 
 ```
     // operations:
-    def implicit_IntPairAsComplex_+(c1: Long @high, c2: Long @high)=
+    def implicit_IntPairAsComplex_+(c1: Long @high, c2: Long @high): Long @high =
       pack(real(c1) + real(c2), imag(c1) + imag(c2))
-    def implicit_IntPairAsComplex_*(c1: Long @high, c2: Long @high)=
+    def implicit_IntPairAsComplex_*(c1: Long @high, c2: Long @high): Long @high =
       pack(real(c1) * real(c2) - imag(c1) * imag(c2),
            real(c1) * imag(c2) + imag(c1) * real(c2))
 ```
@@ -239,7 +239,7 @@ object Complex {
     // bitwise conversions:
     private def real(l: Long @high): Int = (l >>> 32).toInt
     private def imag(l: Long @high): Int = (l & 0xFFFFFFFF).toInt
-    private def pack(re: Int, im: Int) =
+    private def pack(re: Int, im: Int): Long @high =
       (re.toLong << 32l) | (im.toLong & 0xFFFFFFFFl)  	
     // conversions:
     def toRepr(p: (Int, Int)): Long @high = pack(p._1, p._2)
@@ -247,9 +247,9 @@ object Complex {
     // constructor:
     def ctor_Tuple2(_1: Int, _2: Int): Long @high = pack(_1, _2)
     // operations:
-    def implicit_IntPairAsComplex_+(c1: Long @high, c2: Long @high)=
+    def implicit_IntPairAsComplex_+(c1: Long @high, c2: Long @high): Long @high =
       pack(real(c1) + real(c2), imag(c1) + imag(c2))
-    def implicit_IntPairAsComplex_*(c1: Long @high, c2: Long @high)=
+    def implicit_IntPairAsComplex_*(c1: Long @high, c2: Long @high): Long @high =
       pack(real(c1) * real(c2) - imag(c1) * imag(c2),
            real(c1) * imag(c2) + imag(c1) * real(c2))
     def extension_toString(c: Long @high) = 
