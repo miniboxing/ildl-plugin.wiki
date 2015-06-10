@@ -77,7 +77,7 @@ object Test {
 }
 ```
 
-You will notice that we compile both the transformation and the transformed code in the same run. While this is true for data-centric optimization rules, it is not generally the case for meta-programming. This makes yet another case for the well-behaved nature of data-centric meta-programming -- since it can't transform any random aspect of the program, *it is not a Turing-complete transformation, and we think of this as an advantage*! (although macro aficionados love the [Turing completeness of C++ templates](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.14.3670) and Scala macros)
+You will notice that we compile both the transformation and the transformed code in the same run. While this is true for data-centric optimization rules, it is not generally the case for meta-programming. This makes yet another case for the well-behaved nature of data-centric meta-programming -- since it can't transform any random aspect of the program, it is not a Turing-complete transformation, and we see this as an advantage, although some people like the [Turing completeness of C++ templates](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.14.3670) and Scala macros.
 
 Okay, back to the example. Compiling and running the code produces the following result:
 
