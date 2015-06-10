@@ -7,7 +7,6 @@ This guide mainly follows the `ildl-plugin` documentation wiki content (see the 
  * **The [benchmarks chapter](OOPSLA-~-iLDL-Benchmarks)**, shows how to run both the four sample transformations locally and the additional two external benchmarks shown in the OOPSLA paper.
  * **The in-depth discussions** on [writing transformation objects](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7E-Transformation-Description), [nesting scopes](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7E-Scope-Nesting) and [the object model and generics](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7E-Object-Model) are probably most interesting for developers trying to use the `ildl-plugin` in their daily work. These in-depth discussions give an exhaustive walk-through of the key `ildl-plugin` features.
  * **The [hacking the plugin chapter](Transformation Pipeline|Tutorial-~-Transformation)** is aimed at other developers who want to rely on the `ildl-plugin` code in their own projects.
-
 <br/>
 
 <img src="https://github.com/miniboxing/ildl-plugin/wiki/images/work.png" width="200" align="right" hspace="20px" alt="Frog Work Ahead">
