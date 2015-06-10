@@ -1,5 +1,12 @@
 <img src="http://scala-miniboxing.org/images/ildl-logo.png" alt="ildl logo" width="100" align="right">
-This section will transform the code shown in [the introduction](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-~-Introduction) using the `ildl-plugin`. If you have either the [demo virtual machine](https://github.com/miniboxing/ildl-plugin/wiki/Setup-%7E-VM) or have [set up `ildl-plugin` locally](https://github.com/miniboxing/ildl-plugin/wiki/Setup-%7E-Local), you can use the `ildl-scalac` runner script to execute the code on your machine.
+This section will transform the code shown in [the introduction](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-~-Introduction) using the `ildl-plugin`. If you have either the [demo virtual machine](https://github.com/miniboxing/ildl-plugin/wiki/Setup-%7E-VM) or have [set up `ildl-plugin` locally](https://github.com/miniboxing/ildl-plugin/wiki/Setup-%7E-Local), you can use the `ildl-scalac` runner script to execute the code on your machine:
+
+```
+$ cd ildl-plugin
+$ mkdir -p sandbox
+$ cd sandbox
+$ vim example.scala # or your favorite editor
+```
 
 Let us take a small example:
 
@@ -29,14 +36,14 @@ object Test {
 If we compile this code, we get:
 
 ```
-$ ildl-scalac example.scala
-$ ildl-scala  Test
+$ ildl-scalac example.scala # invoke the Scala compiler + ildl-plugin
+$ ildl-scala  Test          # invoke the Scala runner + ildl-plugin
 (5,13)
 (-34,34)
 ```
 *(since we do not use `ildl` in this section, `scalac` and `scala` can be used equally well)*
 
-So far, so good. Let's now assume we heard from a fellow programmer that tuples are inefficient and that we could encode our complex numbers as long integers. The first step would be to change the alias:
+So far, so good. Let's now assume we heard from a fellow programmer that we could encode our complex numbers as long integers. The first step would be to change the alias:
 
 ```scala
   type Complex = Long
