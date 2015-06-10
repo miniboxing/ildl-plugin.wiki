@@ -107,7 +107,7 @@ object Test {
 }
 ```
 
-We introduced the `ComplexOperation` trait and two implementations: `ComplexAddition` and `ComplexMultiplication`. In the test, we randomly choose one of the two and apply it. Now, a question one may ask is whether the newly defined objects are aware of the optimized long integer representation. A quick call to `-Xprint:ildl-commit` will give us the answer:
+We introduced the `ComplexOperation` trait and two implementations: `ComplexAddition` and `ComplexMultiplication`. In the test, we randomly choose one of the two and apply it. A question you may be asking yourself is whether the newly defined objects are aware of the optimized long integer representation. A quick call to `-Xprint:ildl-commit` will give us the answer:
 
 ```
 $ ildl-scalac example.scala -Xprint:ildl-commit
@@ -119,7 +119,7 @@ $ ildl-scalac example.scala -Xprint:ildl-commit
 ...
 ```
 
-So, the answer is no: since the newly defined objects are not part of the `adrt(IntPairAsComplex)`, they are not transformed. But, we can include them:
+No, they are not. Since the newly defined objects are not part of the `adrt(IntPairAsComplex)` scope, they are not transformed. But, we can include them:
 
 ```scala
 object Test {
@@ -155,7 +155,7 @@ object Test {
 }
 ```
 
-As you can see, the `adrt` scope can be extended to include not only methods or statements but entire classes. It behaves much like a keyword, with the only limitation that it cannot occur at the top level, due to technical limitations (we don't currently extend the Scala parser from the `ildl` plugin -- although it has been done before by the [macro-paradise plugin](http://docs.scala-lang.org/overviews/macros/roadmap.html), it is rather difficult and negatively impacts portability across Scala versions).
+As you can see, the `adrt` scope can be extended to include not only methods or statements but entire classes. It behaves much like a keyword, with the only limitation that it cannot occur at the top level, due to technical limitations (we don't currently extend the Scala parser from the `ildl` plugin -- although it has been done before by the [macro-paradise plugin](http://docs.scala-lang.org/overviews/macros/roadmap.html), it is rather difficult and negatively impacts portability across different Scala versions).
 
 Now, with the transformed code, let us see the `-Xprint:ildl-commit` output (we simplified the code to make it readable):
 
@@ -204,7 +204,7 @@ $ ildl-scala  Test
 (5,13)
 ```
 
-One question you may be wondering is what if we abuse the `adrt` scope and leave one of the objects outside. While [[we discuss such cases thoroughly later|Details-~-Object-Model]], it is interesting to experiment:
+A question to ask now is what if we abuse the `adrt` scope and leave some of the objects outside? While [[we discuss such cases thoroughly later|Details-~-Object-Model]], it is interesting to experiment:
 
 ```scala
 object Test {
@@ -242,7 +242,7 @@ object Test {
 }
 ```
 
-Well, if you hoped the fact that signatures are no longer compatible would break the transformation, tough luck:
+Well, if you hoped the fact that signatures are no longer compatible would break the transformation, too bad:
 
 ```
 $ ildl-scalac example.scala
@@ -284,8 +284,31 @@ object Ops {
   }
 }
 ```
+And this code in `example.scala`:
 
-After this, you can run right:
+```object Test {
+  import ildl._
+  import Complex._
+  import Ops._
+
+  adrt(IntPairAsComplex) {
+    // test the output
+    def main(args: Array[String]): Unit = {
+      val x1: Complex = (3, 5)
+      val x2: Complex = (2, 8)
+      val op: ComplexOperation =
+        if (util.Random.nextBoolean())
+          ComplexAddition
+        else
+          ComplexMultiplication
+
+      println(op(x1, x2).toString)
+    }
+  }
+}
+```
+
+Now we can recompile everything and run:
 ```
 $ rm *.class
 $ ildl-scalac complex.scala 
@@ -315,7 +338,7 @@ error: value <none> is not a member of object Complex.IntPairAsComplex
 error: value <none> is not a member of object Complex.IntPairAsComplex
 Exception in thread "main" java.lang.StackOverflowError
 	at scala.collection.immutable.List.hashCode(List.scala:84)
-        .. .....................................................
+        ...
 	at ildl.plugin.transform.coerce.CoerceTreeTransformer$TreeAdapters$TreeAdapter.adapt(CoerceTreeTransformer.scala:130)
 	at scala.tools.nsc.typechecker.Typers$Typer.runTyper$1(Typers.scala:5410)
 	at scala.tools.nsc.typechecker.Typers$Typer.scala$tools$nsc$typechecker$Typers$Typer$$typedInternal(Typers.scala:5423)
@@ -339,7 +362,7 @@ $ ildl-scala  Test
 (-34,34)
 ```
 
-Also, if you run the last compilation step with `-Xprint:ildl-commit`, you will notice the methods are called using the long integer encoding, even though the objects were compiled separately:
+Now, seeing it works correctly, does it also work optimally? If you run the last compilation step with `-Xprint:ildl-commit`, you will notice the methods are called using the long integer encoding, even though the `ComplexOperation`, `ComplexAddition` and `ComplexMultiplication` objects were compiled separately:
 
 ```
 $ ildl-scalac example.scala -Xprint:ildl-commit
@@ -368,11 +391,12 @@ package <empty> {
 }
 ```
 
-Now that you've transformed both methods and objects, how about putting this transformation to good use?
+This shows an important property of `ildl` transformations: composition across separate compilation. If we compile two parts of the code using the same transformation, they will consistently interact using the optimized representation type, instead of converting to the high-level type. Enough about scopes, you'll [[read about them later|Details-~-Scope-Nesting]].
+
+Congratulations! You have just finished reading all the introductory material on the `ildl` transformations.
+Now that you've gone through all the pain to read and understand, how about putting this to good use? The first example transformation used the `IntPairAsComplex` transformation we just developed to work :)
 
 ### From Here:
 
-Congratulations! You have just finished reading all the introductory material on the `ildl` transformations. The next part is seeing the transformation we developed, `IntPairAsComplex` in a real benchmark!
-
-* [[see a benchmark of our transformation|Sample-~-Data-Encoding]]
+* [[see the first sample transformation: Greatest Common Divisor|Sample-~-Data-Encoding]]
 * return to the [main page](https://github.com/miniboxing/ildl-plugin/wiki)
