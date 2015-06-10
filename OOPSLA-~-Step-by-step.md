@@ -10,7 +10,9 @@ This guide mainly follows the `ildl-plugin` documentation wiki content (see the 
 <br/>
 
 <img src="https://github.com/miniboxing/ildl-plugin/wiki/images/work.png" width="200" align="right" hspace="20px" alt="Frog Work Ahead">
-Please note that some of the wiki pages are still in flux as we are experimenting with different ways to organize all the material. Still, **we hope you will have a nice time exploring the plugin!**
+Please note that some of the wiki pages are still in flux as we are experimenting with different ways to organize all the material. 
+
+**We hope you will have a nice time exploring the plugin!**
 
 <!--<br/><br/><br/>
 <img src="http://scala-miniboxing.org/images/ildl-logo.png" alt="ildl logo" width="100%" align="right">-->
