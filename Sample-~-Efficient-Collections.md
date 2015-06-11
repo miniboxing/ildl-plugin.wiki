@@ -259,12 +259,9 @@ This brings an additional 33% improvement, for a total of `4.0x` faster executio
 
 ## Benchmark
 
-Running the benchmark can be done in `sbt`, using the `ildl-benchmarks/runMain ildl.benchmark.hamming.BenchmarkRunner` command:
+> Okay, what are the results?
 
-```
-$ cd ildl-plugin
-$ sbt 'ildl-benchmarks/runMain ildl.benchmark.hamming.BenchmarkRunner'
-```
+To run the benchmark, we invoke the `sbt` command and we select the fourth option from the selection menu as described in the [Running the iLDL Benchmarks](https://github.com/miniboxing/ildl-plugin/wiki/OOPSLA-%7E-iLDL-Benchmarks) section.
 
 The results obtained on our test machine are:
 
