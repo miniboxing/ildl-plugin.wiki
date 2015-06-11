@@ -23,6 +23,6 @@ Each of the four benchmarks is described in detail on the wiki:
 
 ## From Here:
 
-* see the [[first set of external benchmarks|OOPSLA-~-External-Benchmarks-Streams]]
+ * see the [[first set of external benchmarks|OOPSLA-~-External-Benchmarks-Streams]]
  * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
 
