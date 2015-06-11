@@ -423,7 +423,9 @@ $ sbt 'ildl-benchmarks/runMain ildl.benchmark.hamming.BenchmarkRunner'
 
 The results obtained on our test machine for 5M elements are:
 
+Results:
 
+```
 | Benchmark                                  | Running Time | Speedup |
 |--------------------------------------------|--------------|---------|
 | Least Squares Regression, original         |      8264 ms |    none |
@@ -432,6 +434,7 @@ The results obtained on our test machine for 5M elements are:
 | Least Squares Regression, adrt miniboxed   |       280 ms |   29.5x |
 | Least Squares Regression, manual traversal |       195 ms |   42.4x |
 | Least Squares Regression, manual fusion    |        79 ms |  105.0x |
+```
 
 Note that the benchmark runs for sizes between 1 million elements and 5 million elements, but here we report only numbers for 5M elements.
 

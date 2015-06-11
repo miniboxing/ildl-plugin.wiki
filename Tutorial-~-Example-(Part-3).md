@@ -95,9 +95,9 @@ In the code above, there are two suboptimal parts:
 So, values are first converted to tuples, then `x1` is converted from a tuple to the implicit class `IntPairAsComplex`, which has the `+` operation. Finally, the `+` operation occurs between the two tuples, returning a tuple, corresponding to the complex number addition. 
 
 Overall, the transformed code allocates four redundant tuples:
-  * two for the `new` operator and 
-  * two for the `+` and `*` operations 
-  * the implicit value class `IntPairAsComplex` is removed later by the Scala compiler, in the `posterasure` phase. 
+* two for the `new` operator and 
+* two for the `+` and `*` operations 
+* the implicit value class `IntPairAsComplex` is removed later by the Scala compiler, in the `posterasure` phase. 
 
 Ideally, we should avoid all allocations, and the warnings are telling us exactly how to do this:
 

@@ -67,12 +67,15 @@ $ sbt
 ```
 
 The results of the benchmark are:
+Results:
 
+```
 | Benchmark                    | μs     |
 |------------------------------|--------|
 | Manual C-like code           | 0.650  |
 | Miniboxing with functions    | 0.705  |
 | Generic                      | 13.409 |
+```
 
 ## From Here:
 

@@ -69,10 +69,10 @@ In the virtual machine, open the `Tutorial` directory and double-click the [[`St
 
 In the `Links` directory, you will find three links:
 * a link to the workspace, with the following projects:
-  * [ildl-plugin](https://github.com/miniboxing/ildl-plugin) (main artifact)
-  * [scala-streams](https://github.com/biboudis/scala-streams) (external benchmark)
-  * [optimistic-respecialization](https://github.com/biboudis/optimistic-spec-article) (external benchmark)
-  * [miniboxing plugin](https://github.com/miniboxing/miniboxing-plugin) (used by the external benchmarks)
+    * [ildl-plugin](https://github.com/miniboxing/ildl-plugin) (main artifact)
+    * [scala-streams](https://github.com/biboudis/scala-streams) (external benchmark)
+    * [optimistic-respecialization](https://github.com/biboudis/optimistic-spec-article) (external benchmark)
+    * [miniboxing plugin](https://github.com/miniboxing/miniboxing-plugin) (used by the external benchmarks)
 * a link to the `ScalaIDE` with all the projects set up
 * a link to a `Terminal`, where you can run the `ildl-scalac` and `ildl-scala` scripts (you will use them throughout the project exploration)
 
