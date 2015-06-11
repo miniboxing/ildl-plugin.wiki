@@ -14,32 +14,44 @@ The project uses heavily function types (e.g., ```T => Stream[R]``` for ```flatM
 
 The project uses [JMH](http://openjdk.java.net/projects/code-tools/jmh/) through a necessary wrapper for the build tool that the project uses. The wrapper(sbt plugin) is called [sbt-jmh](https://github.com/ktoso/sbt-jmh).
 
-To explore the scala-streams benchmarks you can either a) clone the project via git clone or b) download the archive, disconnected from git. Afterwards invoke the ```sbt``` console. In summary:
-
-a) git-based exploration:
+To explore the scala-streams benchmarks you can either:
+ * clone the project via git clone:
 ```shell
-git clone git@github.com:biboudis/scala-streams.git
-cd scala-streams
-git checkout oopsla15
-sbt
+$ git clone git@github.com:biboudis/scala-streams.git
+$ cd scala-streams
+$ git checkout oopsla15
+$ sbt
 ```
-
-b) archive-based exploration:
+ * download the archive, disconnected from git:
 ```shell
-wget https://github.com/biboudis/scala-streams/archive/oopsla15.zip && unzip oopsla15.zip && rm oopsla15.zip
-cd scala-streams-oopsla15
-sbt
+$ wget https://github.com/biboudis/scala-streams/archive/oopsla15.zip 
+$ unzip oopsla15.zip 
+$ rm oopsla15.zip
+$ cd scala-streams-oopsla15
+$ sbt
 ```
 
 ## Running the Benchmarks
 
-To enable or disable the miniboxing plugin use the ```build.sbt``` configuration file. To run the benchmarks enter the command below in the sbt command line prompt. This runs JMH five times, with five warmup iterations, for 1 fork (more are recommended to measure run-to-run variance) and selects only the streams benchmarks included in the paper. More are included in the benchmark file (baseline and scala-views that are omitted for our purposes here).
+To enable or disable the miniboxing plugin edit the ```build.sbt``` configuration file. To run the benchmarks enter the command below in the sbt command line prompt. This runs JMH five times, with five warmup iterations, for 1 fork (more are recommended to measure run-to-run variance) and selects only the streams benchmarks included in the paper. More are included in the benchmark file (baseline and scala-views that are omitted for our purposes here):
 
 ```
 run -i 5 -wi 5 -f 1 ".*streams.*"
 ```
 
-Generic/Erased
+### Generic/Erased
+The last lines in the `build.sbt` file should all be commented:
+```
+// Enable miniboxing
+// addCompilerPlugin("org.scala-miniboxing.plugins" %% "miniboxing-plugin" % "0.4-M4")
+
+// Miniboxed
+// scalacOptions ++= Seq("-P:minibox:mark-all", "-P:minibox:Ykeep-functionX-values")
+
+// Miniboxed + functions
+// scalacOptions ++= Seq("-P:minibox:mark-all")
+```
+And the results are:
 ```
 [info] Benchmark                           Mode  Cnt    Score    Error  Units
 [info] Pipelines.streams_sum               avgt    5   98.212 ± 4.558  ms/op
@@ -48,11 +60,23 @@ Generic/Erased
 [info] Pipelines.streams_cart              avgt    5  217.351 ± 6.302  ms/op
 ```
 
-Enable Miniboxing by enabling (uncommenting) the following declaration:
+### Miniboxing without function support
+
+Enable Miniboxing by un-commenting the following declarations:
+
 ```
+// Enable miniboxing
+addCompilerPlugin("org.scala-miniboxing.plugins" %% "miniboxing-plugin" % "0.4-M4")
+
+// Miniboxed
 scalacOptions ++= Seq("-P:minibox:mark-all", "-P:minibox:Ykeep-functionX-values")
+
+// Miniboxed + functions
+// scalacOptions ++= Seq("-P:minibox:mark-all")
 ```
-and enter the ```run``` command:
+
+and re-run `sbt`:
+
 ```
 [info] Benchmark                           Mode  Cnt    Score    Error  Units
 [info] Pipelines.streams_sum               avgt    5  158.565 ±  8.642  ms/op
@@ -61,11 +85,22 @@ and enter the ```run``` command:
 [info] Pipelines.streams_cart              avgt    5  214.849 ±  3.725  ms/op
 ```
 
-Enable Miniboxing + [the function layout transformation](http://scala-miniboxing.org/example_functions.html) by removing the ```"-P:minibox:Ykeep-functionX-values"``` flag, thus getting the declaration below:
+### Miniboxed, with function support
+
+Enable miniboxing function support:
+
 ```
+// Enable miniboxing
+addCompilerPlugin("org.scala-miniboxing.plugins" %% "miniboxing-plugin" % "0.4-M4")
+
+// Miniboxed
+// scalacOptions ++= Seq("-P:minibox:mark-all", "-P:minibox:Ykeep-functionX-values")
+
+// Miniboxed + functions
 scalacOptions ++= Seq("-P:minibox:mark-all")
 ```
-and enter the ```run``` command:
+
+and re-run `sbt`:
 ```
 [info] Benchmark                           Mode  Cnt   Score   Error  Units
 [info] Pipelines.streams_sum               avgt    5  17.953 ± 3.994  ms/op
@@ -73,6 +108,8 @@ and enter the ```run``` command:
 [info] Pipelines.streams_sumOfSquaresEven  avgt    5  48.699 ± 2.148  ms/op
 [info] Pipelines.streams_cart              avgt    5  57.464 ± 2.215  ms/op
 ```
+
+Great! Now you've seen how the `ildl`-like function support in miniboxing can improve the performance of the Streams library!
 
 ## From Here:
 
