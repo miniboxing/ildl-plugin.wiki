@@ -87,10 +87,9 @@ We will now describe each step individually.
 
 ### Step 1: The Circular Buffer, called FunnyQueue
 
-Transforming the queue into a circular array-based buffer brought the most benefit, since it achieved
-two results at once: being implemented as a fixed-size circular buffer queue and backed by a simple array, it improved locality and reduced access time. 
+As the title suggests, transforming the queue into a circular array-based buffer brought the most benefit, since it achieved two results at once: being backed by a fixed-size array, it both improved locality and reduced access time. However, this fixed-size circular buffer will not be able to handle any random number of elements -- we need to give an upper bound at construction time.
 
-Furthermore, as shown before, `Queue.enque` takes a batch of elements, which adds further overhead for packing and unpacking them. By intercepting `enqueue1` allowed us to specialize the case where we introduce only one element at a time, bringing an overall speedup of `2.4x` to the benchmark.
+Furthermore, as shown before, `Queue.enqueue` takes a batch of elements, which adds further overhead for packing and unpacking them. By intercepting `enqueue1` allowed us to specialize the case where we introduce only one element at a time, bringing an overall speedup of `2.4x` to the benchmark.
 
 The `FunnyQueue` code is:
 
