@@ -168,5 +168,5 @@ $ sbt 'ildl-benchmarks/runMain ildl.benchmark.gcd.BenchmarkRunner'
 Conclusion: the speedups observed range between **`2.2x`** and **`12.7x`**.
 
 ### From Here:
- * see the next sample transformation: [[tweaking collections|Sample-~-Efficient-Collections]]**
+ * see the next sample transformation: [[tweaking collections|Sample-~-Efficient-Collections]]
  * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
