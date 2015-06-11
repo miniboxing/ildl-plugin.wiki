@@ -1,4 +1,4 @@
-*This page describes an external benchmark: a full description is outside of the scope of this wiki, but we recommend seeing the [`scala-streams`](https://github.com/biboudis/scala-streams) repository for more information.*
+*This page describes an external benchmark: a full description is outside of the scope of this wiki, but we recommend seeing the [`scala-streams`](https://github.com/biboudis/scala-streams) repository for more information. The reason this benchmark was included in the tutorial is because miniboxing uses a mechanism similar to `ildl` to [transform the function representation](http://scala-miniboxing.org/example_functions.html).*
 
 The benchmark files described in the reminder of this presentation are available in the [`scala-streams` repository](https://github.com/biboudis/scala-streams) in the `oopsla15` tag. 
 
