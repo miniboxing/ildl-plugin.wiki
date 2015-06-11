@@ -1,16 +1,25 @@
-*If you haven't read the [introductory tutorial](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-~-Introduction) already, it's a good time to do so, as this benchmark description assumes familiarity with the `ildl-plugin`.*
+*If you haven't read the [[introduction|Tutorial-~-Introduction]] and [[first example|Tutorial-~-Example-(Part-1)]] already, it's a good time to do so, as this benchmark description assumes familiarity with the `ildl-plugin`.*
 
-The benchmark results, shown in the last section, speed up our gcd benchmark by factors ranging between 2.2x and 12.7x.
+We will show a benchmark that uses the transformation developed during the [[example|Tutorial-~-Example-(Part-1)]] section. You will finally see the fruit of defining the large transformation description object in the tutorial, with speedups ranging between 2.2x and 12.7x.
 
-The benchmark files described in the reminder of this presentation are available in the [`ildl-plugin` repository](https://github.com/miniboxing/ildl-plugin/), in the [`tests/benchmarks/src/ildl/benchmark/gcd` directory](https://github.com/miniboxing/ildl-plugin/tree/master/tests/benchmarks/src/ildl/benchmark/gcd).
+The benchmark files are available in the [`ildl-plugin`](https://github.com/miniboxing/ildl-plugin/) repository, in the [`tests/benchmarks/src/ildl/benchmark/gcd`](https://github.com/miniboxing/ildl-plugin/tree/master/tests/benchmarks/src/ildl/benchmark/gcd) directory. If you have the `ildl-plugin` projects in the Scala IDE, this benchmark is available under the `ildl-benchnarks` project, in the `src` directory, in package `ildl.benchmark.gcd`.
 
 ## Problem
 
-In the parts 1-4 of the step-by-step, introductory example, we defined complex numbers with integer components. But why integer instead of floating-point?
+> Have you noticed...?
 
-The current benchmark is the Gaussian integer greatest common divisor, which is explained on [http://math.stackexchange.com/questions/82350/gcd-of-gaussian-integers](http://math.stackexchange.com/questions/82350/gcd-of-gaussian-integers).
+Have you noticed that, in the introductory example, we defined complex number with integer components instead of floating-point ones, as it is usually done? Did it seem peculiar?
 
-Complex numbers with integers as both their real and imaginary parts are known as Gaussian integers, and are a countable subset of all complex numbers. The operations defined on Gaussian integers are similar to complex number operations, with one exception: division is not precise, as it rounds the result to the nearest Gaussian integer, meaning that both the real and imaginary axes will contain integers. 
+Complex numbers with integers as both their real and imaginary parts are known as [Gaussian integers](http://en.wikipedia.org/wiki/Gaussian_integer), and are a countable subset of all complex numbers. The operations defined on Gaussian integers are similar to complex number operations, with one exception: division is not precise, as it rounds the result to the nearest Gaussian integer. This matches the behaviour of integers:
+
+```scala
+scala> 5/2
+res0: Int = 2
+```
+
+The interesting thing about Gaussian integers is that we can define the greatest common divisor, which is computed exactly as for integers. This following stackexchange page explains more: [http://math.stackexchange.com/questions/82350/gcd-of-gaussian-integers](http://math.stackexchange.com/questions/82350/gcd-of-gaussian-integers).
+
+## Solution
 
 Let's take a look at the following snippet. It encodes the GCD algorithm for complex numbers in a tail recursive function.
 
