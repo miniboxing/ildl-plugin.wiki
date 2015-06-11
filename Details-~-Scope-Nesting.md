@@ -1,4 +1,4 @@
-*If you haven't read the [Introduction](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Introduction) and [Getting Started](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Getting-Started) pages already, it's a good time to do so, as this in-depth tutorial assumes familiarity with the `ildl-plugin` functionality and internals.*
+*If you haven't read the [[introduction|Tutorial-~-Introduction]] and [[first example|Tutorial-~-Example-(Part-1)]] already, it's a good time to do so, as this advanced discussion assumes familiarity with the `ildl-plugin`.*
 
 This page presents the interactions between different `adrt` transformation scopes. Most of these interactions are exactly what programmers expect, but there are a few corner cases might be surprising. The invariant among these interactions is that they preserve correctness, which would otherwise be difficult to guarantee using manual transformations or [implicit conversions](https://github.com/miniboxing/ildl-plugin/wiki/Details-|-Implicit-Conversions).
 
@@ -394,5 +394,5 @@ This example is checked automatically in the test suite: [test file](https://git
 Congratulations! After reading this in-depth tutorial, you are an expert in `adrt` scopes!
 
 ### From here:
- * **continue reading the in-depth explanation [for bridges](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7C-Bridges)**
+ * continue reading the in-depth explanation [[of the object model|Details-~-Object-Model]]
  * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
