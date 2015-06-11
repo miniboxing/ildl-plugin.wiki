@@ -18,7 +18,7 @@ Each of the four benchmarks is described in detail on the wiki:
 
 1. `ildl.benchmark.gcd` demonstrates [[memory-efficient data encoding|Sample-~-Data-Encoding]]
 1. `ildl.benchmark.hamming` demonstrates [[access-efficient collections|Sample-~-Efficient-Collections]]
-1. `ildl.benchmark.deforest` demonstrates [optimization through deforestation|Sample-~-Deforestation]]
+1. `ildl.benchmark.deforest` demonstrates [[optimization through deforestation|Sample-~-Deforestation]]
 1. `ildl.benchmark.aos2soa` demonstrates [[locality optimizations|Sample-~-Array-of-Struct]]
 
 ## From Here:
