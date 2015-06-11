@@ -159,12 +159,12 @@ $ sbt 'ildl-benchmarks/runMain ildl.benchmark.gcd.BenchmarkRunner'
 ```
 Results:
 
-| Benchmark                                  | Running Time | Speedup |
-| ------------------------------------------ | ------------ | ------- |
-| 10000 GCD runs, original code              |      28.1 ms |    none |
-| 10000 GCD runs, step 1 transformation      |      12.5 ms |    2.2x |
-| 10000 GCD runs, step 2 transformation      |      15.0 ms |    1.9x |
-| 10000 GCD runs, step 3 transformation      |       2.2 ms |   12.7x |
+Benchmark                                  | Running Time | Speedup
+------------------------------------------ | ------------ | -------
+10000 GCD runs, original code              |      28.1 ms |    none
+10000 GCD runs, step 1 transformation      |      12.5 ms |    2.2x
+10000 GCD runs, step 2 transformation      |      15.0 ms |    1.9x
+10000 GCD runs, step 3 transformation      |       2.2 ms |   12.7x
 
 Conclusion: the speedups observed range between **`2.2x`** and **`12.7x`**.
 
