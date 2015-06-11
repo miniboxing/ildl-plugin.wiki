@@ -2,7 +2,7 @@
 
 To run the benchmarks, change to the directory where you cloned the `ildl-plugin` repository and start `sbt`:
 
-```shell
+```
 cd ildl-plugin
 sbt ildl-benchmarks/run
 ```

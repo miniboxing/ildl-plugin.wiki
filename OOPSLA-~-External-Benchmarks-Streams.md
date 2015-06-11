@@ -16,14 +16,14 @@ The project uses [JMH](http://openjdk.java.net/projects/code-tools/jmh/) through
 
 To explore the scala-streams benchmarks you can either:
  * clone the project via git clone:
-```shell
+```
 $ git clone git@github.com:biboudis/scala-streams.git
 $ cd scala-streams
 $ git checkout oopsla15
 $ sbt
 ```
  * download the archive, disconnected from git:
-```shell
+```
 $ wget https://github.com/biboudis/scala-streams/archive/oopsla15.zip 
 $ unzip oopsla15.zip 
 $ rm oopsla15.zip

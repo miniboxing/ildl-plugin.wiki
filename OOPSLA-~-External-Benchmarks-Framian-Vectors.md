@@ -22,7 +22,7 @@ object Vec {
 
 The project is divided into 6 attempts towards the goal and the thought process was documented at the [pellucid blog](http://io.pellucid.com/blog/optimistic-respecialization). To play around with the code-base we forked the code that accompanied the blog post's analysis and we provide an updated setup. The command sequence as-is in the original project is shown below (for `attempt1`, the first in 6 different solutions):
 
-```shell
+```
 $ git@github.com:biboudis/optimistic-spec-article.git
 $ cd optimistic-spec-article
 $ sbt
@@ -60,7 +60,7 @@ In this code, manual specialization is avoided by using a data structure that is
 
 In the sbt console window and for attempt 6 we run:
 
-```shell
+```
 $ sbt
 > project attempt6
 > benchmark
