@@ -226,13 +226,11 @@ This brings an additional 33% improvement, for a total of `4.0x` faster executio
 
 Running the benchmark can be done in `sbt`, using the `ildl-benchmarks/runMain ildl.benchmark.hamming.BenchmarkRunner`. The results obtained on our test machine are:
 
-|------------------------------------|--------------|---------|
 | Benchmark                          | Running Time | Speedup |
 |------------------------------------|--------------|---------|
 | 10001-th Hamming number, original  |      6.56 ms |    none |
 | 10001-th Hamming number, step1     |      2.70 ms |    2.4x |
 | 10001-th Hamming number, step2     |      2.16 ms |    3.0x |
 | 10001-th Hamming number, step3     |      1.64 ms |    4.0x |
-|------------------------------------|--------------|---------|
 
 Conclusion: Using the nested ADRT scopes allows the code to run between **`2.4x`** and **`4x`** faster.
