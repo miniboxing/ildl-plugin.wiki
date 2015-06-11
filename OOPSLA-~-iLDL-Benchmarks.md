@@ -3,8 +3,8 @@
 To run the benchmarks, change to the directory where you cloned the `ildl-plugin` repository and start `sbt`:
 
 ```
-cd ildl-plugin
-sbt ildl-benchmarks/run
+$ cd ildl-plugin
+$ sbt ildl-benchmarks/run
 ```
 
 You will be presented with the benchmark selection menu:
