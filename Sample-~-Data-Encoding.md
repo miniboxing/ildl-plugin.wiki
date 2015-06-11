@@ -157,14 +157,46 @@ To run the benchmarks in a local installation, do:
 $ cd ildl-plugin
 $ sbt 'ildl-benchmarks/runMain ildl.benchmark.gcd.BenchmarkRunner'
 ```
-Results:
 
-Benchmark                                  | Running Time | Speedup
------------------------------------------- | ------------ | -------
-10000 GCD runs, original code              |      28.1 ms |    none
-10000 GCD runs, step 1 transformation      |      12.5 ms |    2.2x
-10000 GCD runs, step 2 transformation      |      15.0 ms |    1.9x
-10000 GCD runs, step 3 transformation      |       2.2 ms |   12.7x
+
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Running Time</th>
+<th>Speedup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10000 GCD runs, original code</td>
+<td>28.1 ms</td>
+<td>none</td>
+</tr>
+<tr>
+<td>10000 GCD runs, step 1 transformation</td>
+<td>12.5 ms</td>
+<td>2.2x</td>
+</tr>
+<tr>
+<td>10000 GCD runs, step 2 transformation</td>
+<td>15.0 ms</td>
+<td>1.9x</td>
+</tr>
+<tr>
+<td>10000 GCD runs, step 3 transformation</td>
+<td>2.2 ms</td>
+<td>12.7x</td>
+</tr>
+</tbody>
+
+<!--
+| Benchmark                                  | Running Time | Speedup |
+| ------------------------------------------ | ------------ | ------- |
+| 10000 GCD runs, original code              |      28.1 ms |    none |
+| 10000 GCD runs, step 1 transformation      |      12.5 ms |    2.2x |
+| 10000 GCD runs, step 2 transformation      |      15.0 ms |    1.9x |
+| 10000 GCD runs, step 3 transformation      |       2.2 ms |   12.7x |
+-->
 
 Conclusion: the speedups observed range between **`2.2x`** and **`12.7x`**.
 
