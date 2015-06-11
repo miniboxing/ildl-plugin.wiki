@@ -1,3 +1,10 @@
+*If you haven't read the other sections, it's a good time to do so, as this `ildl-plugin` hacking tutorial requires a good understanding of pretty much everything else!*
+
 <img src="images/work.png" alt="Frog Work Ahead">
 
-**This is a stub while we're preparing the documentation. Come back soon for the final page.**
+
+### From here:
+
+Congratulations! You read all the `ildl-plugin` hacking tutorials! You can now make a Pull Request!
+
+ * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
