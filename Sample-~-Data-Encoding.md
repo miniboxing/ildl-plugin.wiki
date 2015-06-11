@@ -1,5 +1,7 @@
 *If you haven't read the [introductory tutorial](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-~-Introduction) already, it's a good time to do so, as this benchmark description assumes familiarity with the `ildl-plugin`.*
 
+The benchmark results, shown in the last section, speed up our gcd benchmark by factors ranging between 2.2x and 12.7x.
+
 The benchmark files described in the reminder of this presentation are available in the [`ildl-plugin` repository](https://github.com/miniboxing/ildl-plugin/), in the [`tests/benchmarks/src/ildl/benchmark/gcd` directory](https://github.com/miniboxing/ildl-plugin/tree/master/tests/benchmarks/src/ildl/benchmark/gcd).
 
 ## Problem
@@ -169,12 +171,12 @@ $ sbt
 > ildl-benchmarks/runMain ildl.benchmark.gcd.BenchmarkRunner
 ```
 
-| Benchmark                                  | Running Time | Speedup |
-|--------------------------------------------|--------------|---------|
-| 10000 GCD runs, original code              |      28.1 ms |    none |
-| 10000 GCD runs, step 1 transformation      |      12.5 ms |    2.2x |
-| 10000 GCD runs, step 2 transformation      |      15.0 ms |    1.9x |
-| 10000 GCD runs, step 3 transformation      |       2.2 ms |   12.7x |
+| Benchmark                                  | Running Time | Speedup   |
+|--------------------------------------------|--------------|-----------|
+| 10000 GCD runs, original code              |      28.1 ms |    none   |
+| 10000 GCD runs, step 1 transformation      |      12.5 ms |    *2.2x* |
+| 10000 GCD runs, step 2 transformation      |      15.0 ms |    *1.9x* |
+| 10000 GCD runs, step 3 transformation      |       2.2 ms |   *12.7x* |
 
 Conclusion: the speedups observed range between **`2.2x`** and **`12.7x`**.
 
