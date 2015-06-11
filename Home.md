@@ -1,4 +1,5 @@
-<img src="images/ildl-logo.png" alt="ildl logo" width="100" align="right"> 
+<img src="images/ildl-logo.png" width="100" align="right"> 
+<img src="wiki/images/ildl-logo.png" width="100" align="right"> 
 The `ildl-plugin` is a meta-programming technique aimed at allowing safe, custom data representation transformations across library boundaries. Using `ildl`-based transformations, we were able to obtain speedups in excess of 20x and have optimized code across a wide range of use-cases. <br/>
 
 * Introduction
