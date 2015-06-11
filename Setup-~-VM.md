@@ -13,7 +13,21 @@ The following minimum specs are necessary for the virtual machine:
 
 The uploaded virtual machine is available using these two alternative links:
 
-### Version 1.2
+### Version 1.3
+
+URLs:
+
+* https://www.dropbox.com/s/k31xd256w3m4qu5/iLDL-VM-v1.3.tar.gz?dl=0
+* http://chara.epfl.ch/~ureche/iLDL-VM-v1.3.tar.gz
+
+The hash code for the vm archive is:
+
+```
+md5sum  0fd04b2281cbb441352d8ebfc8346635
+sha1sum 6d733b797cc0cbe1a905758b4897a93793eea946
+```
+
+### Version 1.2 (old, not recommended)
 
 URLs:
 
