@@ -327,7 +327,7 @@ Specialization could be done with [miniboxing](http://scala-miniboxing.org) as w
 
 > Okay, what are the results?
 
-To run the benchmark, we invoke the `sbt` command and we select the corresponding option from the selection menu as described in the [Running the iLDL Benchmarks](https://github.com/miniboxing/ildl-plugin/wiki/OOPSLA-%7E-iLDL-Benchmarks) section:
+To run the benchmark, we invoke the `sbt` command and we select the corresponding option from the selection menu as described in the [Running the iLDL Benchmarks](https://github.com/miniboxing/ildl-plugin/wiki/OOPSLA-%7E-iLDL-Benchmarks) section.
 
 When benchmarking these methods on a `i7-4702HQ` processor with the frequency set to `2.20GHz` and with a heap of `2GB` given to the `Oracle Java Virtual Machine version 1.7.0_76`, we obtained the following numbers:
 
