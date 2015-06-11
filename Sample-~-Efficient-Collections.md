@@ -52,7 +52,7 @@ There is one change we made from the original benchmark: In Scala, the [`mutable
   }
 ```
 
-For the original code, the wrapper just uses the batch `enqueue` to introduce one element, but our custom ring buffer queue is able to intercept the `enqueue1` method and benefit from that.
+This method, when invoked, prepares a batch of one element and uses the `enqueue` method. However, since the code never introduces an improved queue, which can introduce one element at a time, our transformation intercepts the `enqueue1` method and uses the more efficient 1-element `enqueue` of our data structure.
 
 We will now describe the optimizations that we've done on this code using `ildl` transformations.
 
