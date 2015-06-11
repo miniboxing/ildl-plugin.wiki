@@ -30,7 +30,7 @@ While some readings occur regularly, like temperature and humidity, others only 
  entry1
 ```
 
-Now let's examine the following method that reads sensor data and averages reading for a certain (potentially sparse) event. Let's imagine we ask the question: "What was the average temperature last night?" To answer this question, we have to traverse the array of entries and, for each one, check if the measurement is a temperature reading (and not humidity, ...) and, if it is, add the measurement to our computed sum and count.
+Now let's examine the following method that reads sensor data and averages the readings for a certain (potentially sparse) event. Let's imagine we ask the question: "What was the average temperature last night?" To answer this question, we have to traverse the array of entries and, for each one, check if the measurement is a temperature reading (and not humidity, ...) and, if it is, add the measurement to our computed sum and count.
 
 ```scala
 def getAverageDirect(data: SensorReadings, event: Long): Double = {
@@ -52,8 +52,28 @@ def getAverageDirect(data: SensorReadings, event: Long): Double = {
 }
 ```
 
+Although the code is written as efficiently as possible, using `while` loops, we can optimize it even further.
+
 ## Solution
-Now, a much better way to do this is using the struct of array format:
+
+Currently, the data is stored as an array of pointers to each event:
+
+```
++-----+-----+-----+-----
+|  o  |  o  |  o  | ...
++- | -+- | -+- | -+-----
+   |     |     |
+   |     |     v    ...
+   |     |   entry3
+   |     |
+   |     v
+   |   entry2
+   |
+   v
+ entry1
+```
+
+A much better way to store it would be to split each field in its own array:
 
 ```
 +--------+--------+--------+-----
@@ -69,9 +89,9 @@ Now, a much better way to do this is using the struct of array format:
 +----------+----------+----------+-----
 ```
 
-Now, we only need to traverse the types array, one element after another. When we encounter a temperature event, only then we access the reading array and add the sensor value to our sum and count one more entry (so we can output the average temperature, not the sum of temperatures). The gist of this transformation is to transform an array of tuples (or struct) to a tuple of arrays. It's important to have this transformation across both data loading and reading, as we don't want to pay for the cost of transforming form one representation to another.
+Now, we only need to traverse the types array, one element after another. When we encounter a temperature event, only then we access the reading array and add the sensor value to our sum and count one more entry (so we can output the average temperature, not the sum of temperatures). The gist of this transformation is to transform an array of tuples (or struct) to a tuple (or struct) of arrays. It's important to have this transformation across both data loading and reading, as we don't want to pay for the cost of transforming form one representation to another.
 
-Effectively what the programmer should do is to transform ```SensorReadings``` to a
+Effectively what the programmer should do is to transform ```SensorReadings``` to:
 
 ```scala
 case class SensorReadingsSoA(arrayOfTimestamps: Array[Long],
@@ -79,10 +99,9 @@ case class SensorReadingsSoA(arrayOfTimestamps: Array[Long],
                              arrayOfReadings:   Array[Double])
 ```
 
-Of course, we can change the existing code to transform the arrays and the processing code to improve the 
-performance by hand. But can we do it using the ildl-plugin? Sure we can.
+Of course, we can change the existing code to transform the arrays and the processing code manually. But can we do it using the ildl-plugin? Sure we can.
 
-## Automating the Solution
+## Transformation
 
 ```
 SensorReadings ===> SensorReadingsSoA
@@ -91,7 +110,9 @@ SensorReadings ===> SensorReadingsSoA
   ArrayOfStructToStructOfArray
 ```
 
-We use the `ArrayOfStructToStructOfArray` transformation both when loading the data (well, in our case randomly producing it) and when traversing the data structure. With this, we can obtain the speed benefits without rewriting any of our code. In the artifact, you will notice that aside from the `adrt` annotation, there are no differences between the `createDataDirect` and `createDataSoA`, and, respectively, the `getAverageDirect` and `getAverageSoA` methods.
+We use the `ArrayOfStructToStructOfArray` transformation both when loading the data (well, in our case randomly producing it) and when traversing the data structure. With this, we can obtain the speed benefits without rewriting any of our code. In the artifact, you will notice that aside from the `adrt` annotation, there are no differences between the `createDataDirect` and `createDataSoA`, and, respectively, the `getAverageDirect` and `getAverageSoA` methods. 
+
+The [`AverageTemperature.scala`](https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/aos2soa/AverageTemperature.scala) file contains the benchmarked code.
 
 ## Running the Benchmark
 
@@ -123,7 +144,7 @@ Note: In the paper we only included the random distribution, but now we plan to 
 
 ### From Here:
 
-Congratulations! You've seen all our sample transformations!
+Congratulations! You've now seen all our sample transformations!
 
  * check out the [[description transformation tutorial|Details-~-Transformation-Descriptions]]
  * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
