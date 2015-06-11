@@ -6,19 +6,45 @@ The benchmark files are available in the [`ildl-plugin`](https://github.com/mini
 
 ## The Problem
 
-In this section we will look at the [least squares 
+In this section we will look at the [least squares method](http://en.wikipedia.org/wiki/Least_squares) for fitting a straight line that best approximates a set of `(x, y)` points given. The benchmarked methods are located in the [`LeastSquares.scala` file](https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/deforest/LeastSquares.scala) and are called using the [scalameter benchmarking framework](https://scalameter.github.io/) from [`Benchmark.scala`](https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/deforest/Benchmark.scala).
 
-## Solution
+Given a `List[(Double, Double)]`, we can compute the `slope` and the `offset` of a straight line that best approximates the data:
 
-## Transformation
+```scala
+  def leastSquaresDirect(data: List[(Double, Double)]): (Double, Double) = {
+    val size = data.length
+    val sumx = data.map(_._1).sum
+    val sumy = data.map(_._2).sum
+    val sumxy = data.map(p => p._1 * p._2).sum
+    val sumxx = data.map(p => p._1 * p._1).sum
 
-The benchmark results, shown in the last section, speed up our `leastSquares` benchmark by factors ranging between **`3.4x`** and **`6x`** over the normal collections and between **`2.9x`** and **`4x`** over the dedicated `scala-blitz` collection optimizer.
+    val slope  = (size * sumxy - sumx * sumy) / (size * sumxx - sumx * sumx)
+    val offset = (sumy * sumxx - sumx * sumxy) / (size * sumxx - sumx * sumx)
 
-> So, how do we obtain these speedups? 
+    (slope, offset)
+  }
+```
 
-The short answer: by eliminating intermediate collections that are produced as a result of successive comprehensions applied to a collection, an optimization called *deforestation*. Intermediate collections take time to create and are immediately discarded, leading to long garbage collection cycles.
+And we can use the `optimize` scope from [scala-blitz](https://scala-blitz.github.io/):
 
-Let us take a simple example:
+```scala
+  def leastSquaresBlitz(data: List[(Double, Double)]): (Double, Double) = 
+    optimize {
+      // same code as before:
+      val size = data.length
+      val sumx = data.map(_._1).sum
+      val sumy = data.map(_._2).sum
+      val sumxy = data.map(p => p._1 * p._2).sum
+      val sumxx = data.map(p => p._1 * p._1).sum
+
+      val slope  = (size * sumxy - sumx * sumy) / (size * sumxx - sumx * sumx)
+      val offset = (sumy * sumxx - sumx * sumxy) / (size * sumxx - sumx * sumx)
+
+      (slope, offset)
+    }
+```
+
+Of course, the ultimate goal is performance. Yet, using eager collections, it is compromised:
 
 ```scala
 scala> val list = 1 to 1E6
@@ -32,9 +58,35 @@ In the above code, the first call to `map` creates a new collection, where each 
 
 Later, the call to `sum` produces a single value, summing up all the elements of the third collection and making it redundant. At this point, the code has created 2 intermediate collections which took time and memory to create and will later take time to garbage collect.
 
-> Can we do any better? 
+## Solution
 
-The answer is a clear YES. One solution is to avoid the creation of intermediate lists by collecting all the functions that are mapped over a collection and only computing the result when necessary. In our example, a result is only necessary when calling `sum`. To do this, we create a [`LazyList` interface](https://github.com/miniboxing/ildl-plugin/blob/master/tests/benchmarks/src/ildl/benchmark/deforest/LazyList.scala):
+The natural answer to this is eliminating intermediate collections that are produced as a result of successive comprehensions applied to a collection, an optimization called *deforestation*. While we can't afford to explain deforestation here, it is described in the literature: http://homepages.inf.ed.ac.uk/wadler/topics/deforestation.html
+
+This can be done using an `adrt` scope:
+
+```scala
+  adrt(erased.ListAsLazyList){
+    def leastSquaresADRTGeneric(data: List[(Double, Double)]): (Double, Double) = {
+      // same code as before:
+      val size = data.length
+      val sumx = data.map(_._1).sum
+      val sumy = data.map(_._2).sum
+      val sumxy = data.map(p => p._1 * p._2).sum
+      val sumxx = data.map(p => p._1 * p._1).sum
+
+      val slope  = (size * sumxy - sumx * sumy) / (size * sumxx - sumx * sumx)
+      val offset = (sumy * sumxx - sumx * sumxy) / (size * sumxx - sumx * sumx)
+
+      (slope, offset)
+    }
+  }
+```
+
+Next, we will see how this can be achieved.
+
+## Transformation
+
+The simplest solution do avoiding intermediate lists is to collect all the functions that are mapped over a collection and only computing the result when necessary. In our example, a result is only necessary when calling `sum`. To do this, we create a [`LazyList` interface](https://github.com/miniboxing/ildl-plugin/blob/master/tests/benchmarks/src/ildl/benchmark/deforest/LazyList.scala):
 
 ```scala
 /**
@@ -115,30 +167,32 @@ class LazyListMapper[T, To](list: List[To], fs: To => T) extends LazyList[T] {
 }
 ```
 
-With these two classes, we can now turn our example into a `LazyList`:
+As with the other benchmarks, we have split the benchmark into several steps:
 
-```scala
-scala> val list = 1 to 1E6
-val list: List[Int] = ...
-
-scala> new LazyListWrapper(list).map(_ + 1).map(_ * 2).foldLeft(0)(_+_)
-val res1: Int = ...
+```
+List[T] ===> LazyList[T] ===> LazyList[@miniboxed T] -+-> manual traversal -+-> manual fusion
+   \             ^                    ^              /                     /
+    \___step1___/                    /              /                     /
+     \ erased.ListAsLazyList        /              /                     /
+      \                            /              /                     /
+       \                          /              /                     /
+        \___step2________________/              /                     /
+          miniboxed.ListAsLazyList             /                     /
+                                            manual                manual
+                                       transformation         transformation
 ```
 
-This avoids the creation of intermediate collections, since the two functions (`_ + 1` and `_ * 2`) are collected by the `LazyListMapper` and are only executed with the `foldLeft, bringing a 2-3x speedup compares to the earlier example. But asking the programmers to modify their code is usually not going to make them happy. So a more automated approch is required.
+We will now go through each transformation.
 
-## Automating the Solution
+## Step1: Lazyfying the List
 
 > Can we automate this transformation? 
 
-YES, using the `adrt` scope. To start, we need to define a transformation description object, which will allow jumping between `List[T]` and `LazyList[T]`.
-
-Since the two collections are generic, we need to use a `FreestyleTransformationDescription` instead of the more common `RigidTransformationDescription`. You can read more on the [`Transformation Description` page](https://github.com/miniboxing/ildl-plugin/wiki/Details-|-Transformation-Description) about these transformations. The transformation description object we used for the benchmark is located in the [`DescrObject.scala`](https://github.com/miniboxing/ildl-plugin/blob/master/tests/benchmarks/src/ildl/benchmark/deforest/DescrObject.scala) file.
-
+YES, we can use the `adrt` scope to automate the transformation from `List[T]` and `LazyList[T]`.
 To start, we need to specify how a list is transformed:
 
 ```scala
-object ListAsLazyList extends FreestyleTransformationDescription {
+object ListAsLazyList extends TransformationDescription {
 
   // conversions:
   def toRepr[T](list: List[T]): LazyList[T] @high = new LazyListWrapper(list)
@@ -151,30 +205,16 @@ object ListAsLazyList extends FreestyleTransformationDescription {
 
 The generic `fromRepr` and `toRepr` methods allow the `adrt` scope to transform between `List[T]` and `LazyList[T]`. That is great. But there's a problem here:
 
-```scala
-scala> val list = 1 to 1E6
-val list: List[Int] = ...
-
-scala> adrt(ListAsLazyList){ list.map(_ + 1).map(_ * 2).sum }
-<console>:8: warning: The method map can be optimized if you define a public, non-overloaded
-and matching exension method for it in object ListAsLazyList, with the name extension_map
-             adrt(ListAsLazyList){ list.map(_ + 1).map(_ * 2).sum }
-                                       ^
-val res2: Int = ...
-```
-
-Hmm, and if we benchmark performance, there's no improvement at all. Why could this be?
-
-The `adrt` scope is conservative: although there is a `map` method on `LazyList`, it does not match the signature of `List[A]`'s `map`, which is:
+Then we need to add operations, such as `map`:
 
 ```scala
 def map[B, That](f: A => B)(implicit bf: CanBuildFrom[Repr, B, That]): That
 ```
 
-Furthermore, even if the signatures would match, it wouldn't redirect a method without the transformation description object clearly specifying it. Therefore, the key is the transformation description object again:
+To do so, we add the following operations to the transformation object:
 
 ```scala
-object ListAsLazyList extends FreestyleTransformationDescription {
+object ListAsLazyList extends TransformationDescription {
 
   // conversions:
   def toRepr[T](list: List[T]): LazyList[T] @high = new LazyListWrapper(list)
@@ -202,7 +242,7 @@ object ListAsLazyList extends FreestyleTransformationDescription {
 }
 ```
 
-The code here is describing exactly how to transform the `List[T]` operations to `LazyList[T]` operations. This is further described in the [`Transformation Description` page](https://github.com/miniboxing/ildl-plugin/wiki/Details-|-Transformation-Description). But let us focus on the content of the `extension_map` method:
+The code here is describing exactly how to transform the `List[T]` operations to `LazyList[T]` operations. This is further described in the [[`Transformation Description` page|Details-~-Transformation-Description]]. But let us focus on the content of the `extension_map` method:
 
 ```scala
   def extension_map[T, U, That](lazylist: LazyList[T] @high)
@@ -246,88 +286,44 @@ If we look at the `extension_foldLeft` method, we can see that it has 2 type par
 
 Although the arguments must match exactly, the type parameters will be re-inferred when redirecting methods. This allows programmers to add or remove type parameters when defining the transformation description object.
 
-## Benchmark
-
-With this long introduction, we can now look at the benchmark. We tested the deforestation mechanism on the [least squares method](http://en.wikipedia.org/wiki/Least_squares) for fitting a straight line that best approximates a set of `(x, y)` points given. The benchmarked methods are located in the [`LeastSquares.scala` file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/benchmarks/src/ildl/benchmark/deforest/LeastSquares.scala) and are called using the [scalameter benchmarking framework](https://scalameter.github.io/) from [`Benchmark.scala`](https://github.com/miniboxing/ildl-plugin/blob/master/tests/benchmarks/src/ildl/benchmark/deforest/Benchmark.scala).
-
-Given a `List[(Double, Double)]`, we can compute the `slope` and the `offset` of a straight line that best approximates the data:
-
-```scala
-  def leastSquaresDirect(data: List[(Double, Double)]): (Double, Double) = {
-    val size = data.length
-    val sumx = data.map(_._1).sum
-    val sumy = data.map(_._2).sum
-    val sumxy = data.map(p => p._1 * p._2).sum
-    val sumxx = data.map(p => p._1 * p._1).sum
-
-    val slope  = (size * sumxy - sumx * sumy) / (size * sumxx - sumx * sumx)
-    val offset = (sumy * sumxx - sumx * sumxy) / (size * sumxx - sumx * sumx)
-
-    (slope, offset)
-  }
-```
-
-The same can be done using an `adrt` scope:
-
-```scala
-  adrt(ListAsLazyList){
-    def leastSquaresADRTGeneric(data: List[(Double, Double)]): (Double, Double) = {
-      // same code as before:
-      val size = data.length
-      val sumx = data.map(_._1).sum
-      val sumy = data.map(_._2).sum
-      val sumxy = data.map(p => p._1 * p._2).sum
-      val sumxx = data.map(p => p._1 * p._1).sum
-
-      val slope  = (size * sumxy - sumx * sumy) / (size * sumxx - sumx * sumx)
-      val offset = (sumy * sumxx - sumx * sumxy) / (size * sumxx - sumx * sumx)
-
-      (slope, offset)
-    }
-  }
-```
-
-And with the `optimize` scope from [scala-blitz](https://scala-blitz.github.io/):
-
-```scala
-  def leastSquaresBlitz(data: List[(Double, Double)]): (Double, Double) = optimize {
-    // same code as before:
-    val size = data.length
-    val sumx = data.map(_._1).sum
-    val sumy = data.map(_._2).sum
-    val sumxy = data.map(p => p._1 * p._2).sum
-    val sumxx = data.map(p => p._1 * p._1).sum
-
-    val slope  = (size * sumxy - sumx * sumy) / (size * sumxx - sumx * sumx)
-    val offset = (sumy * sumxx - sumx * sumxy) / (size * sumxx - sumx * sumx)
-
-    (slope, offset)
-  }
-```
-
-## Adding Specialization
+### Step 2: Adding Miniboxing
 
 > During a discussion with [**@DarkDimius**](https://github.com/DarkDimius), one of the authors of `scala-blitz`, he pointed out that, for the least squares example, `scala-blitz` only performs specialization, not deforestation. Therefore, although the `adrt` and `blitz` running times are on-par, they are obtained through very different optimizations. And he also asked why is `LazyList` not specialized?
 
 That was a good question. We tried doing just that: 
- * created a [specialized version of `LazyList`, called `LazySpecializedList`](https://github.com/miniboxing/ildl-plugin/blob/master/tests/benchmarks/src/ildl/benchmark/deforest/specialized/LazySpecializedList.scala)  
- * created a [transformation description object](https://github.com/miniboxing/ildl-plugin/blob/master/tests/benchmarks/src/ildl/benchmark/deforest/specialized/DescrObject.scala) that uses the `LazySpecializedList`.
+ * created a [miniboxed version of `LazyList`](https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/deforest/miniboxed/LazyList.scala)  
+ * we created a [transformation description object](https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/deforest/miniboxed/DescrObject.scala) that uses the `LazySpecializedList`.
 
 Adding another version of the least squares method was very easy:
 
 ```scala
-  adrt(ListAsLazySpecializedList){
+  adrt(miniboxed.ListAsLazyList){
     def leastSquaresADRTSpecialized(data: List[(Double, Double)]): (Double, Double) = {
       ... // same code as before
     }
   }
 ```
 
-> Why not use [`@miniboxed`](http://scala-miniboxing.org) instead of `@specialized`?
+As shown before, we have benchmarked other transformations.
 
-Specialization could be done with [miniboxing](http://scala-miniboxing.org) as well, but that would require adding the `miniboxing-plugin` to the build and the phases being injected by `ildl-plugin` and `miniboxing-plugin` would overlap, leading to errors. For our simple `LazySpecializedList` implementation the performance difference between `@specialized` and `@miniboxed` is minimal, thus there is no reason for the extra effort.
+ As a curiosity, the Scala compiler has 25 phases, but when both the plugins are active, they add 21 extra phases, 15 for the miniboxing transformation and 6 for the ildl-plugin. Of course, including these plugins into the Scala compiler would reduce the phases a lot. :)
 
-## The Benchmark
+### ScalaBlitz
+
+We have also used the ScalaBlitz, as part of the benchmarking process. The code can be found here: https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/deforest/LeastSquares.scala#L171-L182
+
+### Manual traversal
+
+This is the manual counterpart of the automated deforestation that we have seen in the previous examples. It reduces the running time to some extent, as there is still some abstraction in applying the functions instead of doing the element  manipulation by hand. This example serves to show the additional benefit coming from
+inlining the functions.
+
+The code can be found here: https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/deforest/LeastSquares.scala#L185-L221
+
+### Fusion
+
+The code can be found here: https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/deforest/LeastSquares.scala#L223-L249
+
+## Benchmark
 
 > Okay, what are the results?
 
