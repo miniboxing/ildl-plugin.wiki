@@ -414,7 +414,7 @@ The code can be found here: https://github.com/miniboxing/ildl-plugin/blob/oopsl
 
 > Okay, what are the results?
 
-Running the benchmark can be done in `sbt`, using the `ildl-benchmarks/runMain ildl.benchmark.hamming.BenchmarkRunner` command:
+Running the benchmark can be done in `sbt`:
 
 ```
 $ cd ildl-plugin
