@@ -1,6 +1,6 @@
 *If you haven't read the [[introduction|Tutorial-~-Introduction]] and [[first example|Tutorial-~-Example-(Part-1)]] already, it's a good time to do so, as this benchmark description assumes familiarity with the `ildl-plugin`.*
 
-We will show a benchmark that uses the transformation developed during the [[example|Tutorial-~-Example-(Part-1)]] section. You will finally see the fruit of defining the large transformation description object in the tutorial, with speedups ranging between 2.2x and 12.7x.
+We will show a benchmark that uses the transformation developed during the [[example|Tutorial-~-Example-(Part-1)]] section. You will finally see why we spent so much energy defining the large transformation description object in the tutorial: it brings speedups of up to `12.7x`.
 
 The benchmark files are available in the [`ildl-plugin`](https://github.com/miniboxing/ildl-plugin/) repository, in the [`tests/benchmarks/src/ildl/benchmark/gcd`](https://github.com/miniboxing/ildl-plugin/tree/master/tests/benchmarks/src/ildl/benchmark/gcd) directory. If you have the `ildl-plugin` projects in the Scala IDE, this benchmark is available under the `ildl-benchnarks` project, in the `src` directory, in package `ildl.benchmark.gcd`.
 
