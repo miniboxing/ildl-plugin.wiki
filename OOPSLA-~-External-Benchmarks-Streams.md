@@ -1,3 +1,9 @@
+*If you haven't read the [introductory tutorial](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-~-Introduction) already, it's a good time to do so, as this benchmark description assumes familiarity with the `ildl-plugin`.*
+
+The benchmark files described in the reminder of this presentation are available in the [`optimistic-spec-article` repository](https://github.com/biboudis/scala-streams) in the `oopsla15` tag. 
+
+## Description
+
 A stream type has a single constructor. The Stream constructor takes as a parameter a function which takes as a parameter another function with type ```(T => Boolean) => Unit```. A stream holds a function that represents the entire iteration over elements of an array, with another function applied to each one. The
 ```bool``` return value serves to indicate whether the next consumer down the operator chain should be called on the element or not. The  iteration  itself  is  encoded  as  a  loop . The ```ofArray```
 operator   creates   such   a stream with the initial looping function passed as the ```iterf``` function. Intermediate operators (e.g., ```map```) alter these iteration functions and a  terminal  operator  (e.g.,
@@ -24,6 +30,8 @@ wget https://github.com/biboudis/scala-streams/archive/oopsla15.zip && unzip oop
 cd scala-streams-oopsla15
 sbt
 ```
+
+## Running the Benchmarks
 
 To enable or disable the miniboxing plugin use the ```build.sbt``` configuration file. To run the benchmarks enter the command below in the sbt command line prompt. This runs JMH five times, with five warmup iterations, for 1 fork (more are recommended to measure run-to-run variance) and selects only the streams benchmarks included in the paper. More are included in the benchmark file (baseline and scala-views that are omitted for our purposes here).
 
