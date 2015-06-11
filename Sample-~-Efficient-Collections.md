@@ -218,6 +218,39 @@ object BigIntAsLong extends TransformationDescription {
 
 The two transformations are stored in [`DescrObject.scala`](https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/hamming/step2/DescrObject.scala) in [package `step2`](https://github.com/miniboxing/ildl-plugin/tree/oopsla15/tests/benchmarks/src/ildl/benchmark/hamming/step2).
 
+This transformation is interesting for another reason: it is the first one to use [[nested scopes|Details-~-Scope-Nesting]]:
+
+```scala
+  adrt(step2.BigIntAsLong) {
+    adrt(step2.QueueOfLongAsFunnyQueue) {
+      class HammingADRT_2 extends Iterator[BigInt] {
+        val q2 = new Queue[BigInt]
+        val q3 = new Queue[BigInt]
+        val q5 = new Queue[BigInt]
+        def enqueue(n: BigInt) = {
+          q2 enqueue1 n * 2
+          q3 enqueue1 n * 3
+          q5 enqueue1 n * 5
+        }
+        def next = {
+          val n = q2.head min q3.head min q5.head
+          if (q2.head == n) q2.dequeue
+          if (q3.head == n) q3.dequeue
+          if (q5.head == n) q5.dequeue
+          enqueue(n)
+          n
+        }
+        def hasNext = true
+        q2 enqueue 1
+        q3 enqueue 1
+        q5 enqueue 1
+      }
+    }
+  }
+```
+
+This snippet of code is taken from the [`HammingNumbers.scala`](https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/hamming/HammingNumbers.scala#L139-L164) file.
+
 ### Step 3: Stack Allocation
 
 The final step to allocate long integers on the stack. To do this, we switch from `java.lang.Long` to `scala.Long`, which the Scala compiler backend automatically unboxes in method signatures and the underlying array used by the `FunnyQueue` data structure.
