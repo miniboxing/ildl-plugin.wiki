@@ -7,5 +7,5 @@
 
 Congratulations! You read all the in-depth discussions!
 
- * learn about the [[transformation internals|Tutorial-~-Object-Model]]
+ * learn about the [[transformation internals|Tutorial-~-Transformation]]
  * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
