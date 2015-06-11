@@ -159,6 +159,7 @@ $ sbt 'ildl-benchmarks/runMain ildl.benchmark.gcd.BenchmarkRunner'
 ```
 
 
+<table>
 <thead>
 <tr>
 <th>Benchmark</th>
@@ -188,6 +189,7 @@ $ sbt 'ildl-benchmarks/runMain ildl.benchmark.gcd.BenchmarkRunner'
 <td>12.7x</td>
 </tr>
 </tbody>
+</table>
 
 <!--
 | Benchmark                                  | Running Time | Speedup |
