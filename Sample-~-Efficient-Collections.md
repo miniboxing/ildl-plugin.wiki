@@ -58,7 +58,7 @@ This method, when invoked, prepares a batch of one element and uses the `enqueue
 
 We will now describe the optimizations that we've done on this code using `ildl` transformations.
 
-### Description Object
+## Transformations
 
 Several factors influence the overall speedup. To see how each change influences the performance, we added intermediate steps to the transformation, allowing us to pinpoint exactly which transformation adds more benefit.
 
@@ -85,7 +85,7 @@ Queue[BigInt] ===> FunnyQueue* ===> FunnyQueue*    ===> FunnyQueue*
 
 We will now describe each step individually.
 
-#### Step 1: The Circular Buffer, called FunnyQueue
+### Step 1: The Circular Buffer, called FunnyQueue
 
 Transforming the queue into a circular array-based buffer brought the most benefit, since it achieved
 two results at once: being implemented as a fixed-size circular buffer queue and backed by a simple array, it improved locality and reduced access time. 
@@ -168,7 +168,7 @@ Right now, we're using a runtime exception to signal the value escaping, but, si
 
 Another thing to notice is that the transformation only supports the basic queue operations: `head`, `enqueue`, `enqueue1` and `dequeue`. We can get away with this as we don't use the other operations in the example. In a real scenario, the programmer would have to write additional cases for all the desired operations.
 
-#### Step 2: Scope Reduction
+### Step 2: Scope Reduction
 
 In the benchmark, we aim at finding the 10001-th element of the Hamming numbers. For this, there is no need for the full [`scala.BigInt`](http://www.scala-lang.org/api/current/index.html#scala.math.BigInt) range: the long integer suffices. Therefore, this transformation step switched from the `scala.BigInt` object (backed by the `java.math.BigInteger`) to the `java.lang.Long` object. 
 
@@ -218,7 +218,7 @@ object BigIntAsLong extends TransformationDescription {
 
 The two transformations are stored in [`DescrObject.scala`](https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/hamming/step2/DescrObject.scala) in [package `step2`](https://github.com/miniboxing/ildl-plugin/tree/oopsla15/tests/benchmarks/src/ildl/benchmark/hamming/step2).
 
-#### Step 3: Stack Allocation
+### Step 3: Stack Allocation
 
 The final step to allocate long integers on the stack. To do this, we switch from `java.lang.Long` to `scala.Long`, which the Scala compiler backend automatically unboxes in method signatures and the underlying array used by the `FunnyQueue` data structure.
 
