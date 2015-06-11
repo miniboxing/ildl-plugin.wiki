@@ -226,7 +226,13 @@ This brings an additional 33% improvement, for a total of `4.0x` faster executio
 
 ## Benchmark
 
-Running the benchmark can be done in `sbt`, using the `ildl-benchmarks/runMain ildl.benchmark.hamming.BenchmarkRunner`. The results obtained on our test machine are:
+Running the benchmark can be done in `sbt`, using the `ildl-benchmarks/runMain ildl.benchmark.hamming.BenchmarkRunner` command:
+
+```
+$ sbt 'ildl-benchmarks/runMain ildl.benchmark.hamming.BenchmarkRunner'
+```
+
+The results obtained on our test machine are:
 
 | Benchmark                          | Running Time | Speedup |
 |------------------------------------|--------------|---------|
