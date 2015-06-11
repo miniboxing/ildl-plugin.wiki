@@ -283,7 +283,7 @@ There are several things to see here:
 
 This would prevent other `CanBuildFrom` objects from type-checking and would therefore produce the warning we've seen before when map is invoked with a custom `CanBuildFrom` object.
 
-Another thing to notice is the definition of the `exension_foldLeft` method. This is the signature for `foldLeft` in `List[A]`:
+Another thing to notice is the definition of the `extension_foldLeft` method. This is the signature for `foldLeft` in `List[A]`:
 
 ```scala
   def foldLeft[B](z: B)(f: (B, A) => B): B = ...
@@ -442,7 +442,7 @@ There are some observations/fine print disclaimers:
 * The numbers we obtained this time are significantly better than the ones reported in the paper.
 We realized the difference when we implemented the manual traversal, which took only `195 ms`. By
 tracing back the difference, we realized we were triggering an unwarranted garbage collection run
-exactly before executing the adrt scope, also counting that towards the execution time. Now, running
+exactly before executing the `adrt` scope, also counting that towards the execution time. Now, running
 a garbage collection cycle in the setup phase, we do not incur any GC cycle for the miniboxed adrt
 version (and the manual versions) and we only incur one GC cycle in the generic case;
 * Note that, given an large enough heap (in this case, `8GB`), the original benchmark runs in `700 ms`,
