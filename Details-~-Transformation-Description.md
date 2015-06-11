@@ -19,7 +19,7 @@ It is recommended that description objects **do not inherit from anything** whos
 
 Going back to the marker traits, the difference between the two comes from the ability to target generic data types: flexible transformations can target any generic type while rigid transformations can only target monomorphic types.
 
-> **It is important to distinguish between targeting generics and targeting inside generics. Current `ildl` transformations can target generic types such as `List[T]` and use the type parameters in the transformation (e.g. to `LazyList[T]`) but, under the current generics compilation scheme, they cannot target inside generics, for example targeting `BigInt` inside `List[BigInt]`. This is why, in the [[efficient collections|Sample-~-Efficient-Collections]] benchmark, we had to create two objects: `BigIntToLong` and `QueueOfBigIntToFunnyQueue`. This will be discussed [[later|Details-~-Object-Model]] in detail.
+**A note about generics:** It is important to distinguish between targeting generics and targeting inside generics. Current `ildl` transformations can target generic types such as `List[T]` and use the type parameters in the transformation (e.g. to `LazyList[T]`) but, under the current generics compilation scheme, they cannot target inside generics, for example targeting `BigInt` inside `List[BigInt]`. This is why, in the [[efficient collections|Sample-~-Efficient-Collections]] benchmark, we had to create two objects: `BigIntToLong` and `QueueOfBigIntToFunnyQueue`. This will be discussed [[later|Details-~-Object-Model]] in detail.
 
 ## Writing Coercions
 
