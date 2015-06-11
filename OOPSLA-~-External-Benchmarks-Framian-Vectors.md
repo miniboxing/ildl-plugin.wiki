@@ -55,7 +55,7 @@ object Vec {
 
 In this code, manual specialization is avoided by using a data structure that is included in the miniboxing plugin, ```MbArray``` and is essentially an alternative to ```Array```. This type automatically uses ```Array[AnyRef]``` in generic cases and ```Array[Long]```, ```Array[Double]``` in primitive cases and it also eliminates the need to use ```ClassTag```s for instantiation.
 
-## Running the benchmarks
+## Running the Benchmarks
 In the sbt console window and for attempt 6 we run:
 
 ```shell
