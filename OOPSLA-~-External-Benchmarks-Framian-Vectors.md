@@ -64,3 +64,11 @@ benchmark
 project attempt6
 benchmark
 ```
+You can switch between miniboxing versions (with / without) with the flag `-P:minibox:Ykeep-functionX-values` as in the [scala-streams benchmark](https://github.com/miniboxing/ildl-plugin/wiki/OOPSLA-~-External-Benchmarks-Streams). The numbers represent μsec.
+
+| Benchmark                    | μs     |
+|------------------------------|--------|
+| Manual C-like code           | 0.650  |
+| Miniboxing with functions    | 0.705  |
+| Miniboxing without functions | 0.734  |
+| Generic                      | 13.409 |
