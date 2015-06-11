@@ -56,14 +56,22 @@ object Vec {
 In this code, manual specialization is avoided by using a data structure that is included in the miniboxing plugin, ```MbArray``` and is essentially an alternative to ```Array```. This type automatically uses ```Array[AnyRef]``` in generic cases and ```Array[Long]```, ```Array[Double]``` in primitive cases and it also eliminates the need to use ```ClassTag```s for instantiation.
 
 ## Running the benchmarks
-In the sbt console window and for attempts 1 and 6 we run:
+In the sbt console window and for attempt 6 we run:
 
 ```shell
-project attempt1
-benchmark
 project attempt6
 benchmark
 ```
+
+After altering the `build.sbt` file we continue with:
+
+```shell
+clean
+reload
+project attempt6
+benchmark
+```
+
 You can switch between miniboxing versions (with / without) with the flag `-P:minibox:Ykeep-functionX-values` as in the [scala-streams benchmark](https://github.com/miniboxing/ildl-plugin/wiki/OOPSLA-~-External-Benchmarks-Streams). The numbers represent μsec.
 
 | Benchmark                    | μs     |
