@@ -2,7 +2,7 @@
 
 This section will show a benchmark we have randomly picked from the [Rosetta code](http://rosettacode.org/wiki/Rosetta_Code) repository: [The Hamming Numbers benchmark](http://rosettacode.org/wiki/Hamming_numbers#Scala). 
 
-The benchmark files are available in the [`ildl-plugin`](https://github.com/miniboxing/ildl-plugin/) repository, in the [`tests/benchmarks/src/ildl/benchmark/hamming`](https://github.com/miniboxing/ildl-plugin/tree/master/tests/benchmarks/src/ildl/benchmark/hamming) directory. If you have the `ildl-plugin` projects in the Scala IDE, this benchmark is available under the `ildl-benchnarks` project, in the `src` directory, in package `ildl.benchmark.hamming`.
+The benchmark files are available in the [`ildl-plugin`](https://github.com/miniboxing/ildl-plugin/) repository, in the [`tests/benchmarks/src/ildl/benchmark/hamming`](https://github.com/miniboxing/ildl-plugin/tree/master/tests/benchmarks/src/ildl/benchmark/hamming) directory. If you have imported the `ildl-*` projects in the Scala IDE, this benchmark is available under the `ildl-benchnarks` project, in the `src` directory, in package `ildl.benchmark.hamming`.
 
 ## Problem
 
