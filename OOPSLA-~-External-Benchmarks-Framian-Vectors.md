@@ -1,4 +1,4 @@
-*If you haven't read the [introductory tutorial](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-~-Introduction) already, it's a good time to do so, as this benchmark description assumes familiarity with the `ildl-plugin`.*
+*This page describes an external benchmark: a full description is outside of the scope of this wiki, but we recommend seeing the [`scala-streams`](https://github.com/biboudis/scala-streams) repository for more information.*
 
 The benchmark files described in the reminder of this presentation are available in the [`optimistic-spec-article` repository](https://github.com/biboudis/optimistic-spec-article). This case study/benchmark is forked from the [pellucid blog](http://io.pellucid.com/blog/optimistic-respecialization) that was featured as a series of articles and features miniboxing + the function transformation in its analysis.
 
@@ -80,3 +80,9 @@ You can switch between miniboxing versions (with / without) with the flag `-P:mi
 | Miniboxing with functions    | 0.705  |
 | Miniboxing without functions | 0.734  |
 | Generic                      | 13.409 |
+
+## From Here:
+
+Congratulations! You've gone through all the benchmarks!
+
+ * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
