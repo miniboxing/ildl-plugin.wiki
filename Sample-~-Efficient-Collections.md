@@ -83,12 +83,12 @@ Queue[BigInt] ===> FunnyQueue* ===> FunnyQueue*    ===> FunnyQueue*
 
 We will now describe each step individually.
 
-#### Step1. The Circular Buffer, called FunnyQueue
+#### Step 1: The Circular Buffer, called FunnyQueue
 
 Transforming the queue into a circular array-based buffer brought the most benefit, since it achieved
 two results at once: being implemented as a fixed-size circular buffer queue and backed by a simple array, it improved locality and reduced access time. 
 
-Furthermore, as shown before, `Queue.enque` takes a batch of elements, which adds further overhead for packing and unpacking them. By intercepting `enqueue1` allowed us to specialize the case where we introduce only one element at a time, bringing an overall speedup of 2.4x to the benchmark.
+Furthermore, as shown before, `Queue.enque` takes a batch of elements, which adds further overhead for packing and unpacking them. By intercepting `enqueue1` allowed us to specialize the case where we introduce only one element at a time, bringing an overall speedup of `2.4x` to the benchmark.
 
 The `FunnyQueue` code is:
 
@@ -120,40 +120,119 @@ class FunnyQueue {
 
 The code is located in [`FunnyQueue.scala`](https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/hamming/step1/FunnyQueue.scala) files attached to each step. Also note that the `FunnyQueue` implementation is specialized by hand to the type we're expecting to use.
 
-Since in the first step we're only changing the `Queue` implementation, the 
+Since in the first step we're only changing the `Queue` implementation, there is a single transformation description in the [`DescrObject.scala`](https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/hamming/step1/DescrObject.scala) file corresponding to [`step1`](https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/hamming/step1):
+
+```scala
+
+/**
+ *  A transformation object that transforms the Queue[BigInt] to a [[FunnyQueue]].
+ *  @see the comment in [[ildl.benchmark.hamming.HammingNumbers]] for more information
+ */
+object QueueOfLongAsFunnyQueue extends TransformationDescription {
+
+  // coercions:
+  def toRepr(in: Queue[BigInt]): FunnyQueue @high =
+    throw new Exception("We shouldn't need this!")
+  def toHigh(q: FunnyQueue @high): Queue[BigInt] =
+    throw new Exception("We shouldn't need this!")
+
+  // constructor:
+  def ctor_Queue(): FunnyQueue @high =
+    new FunnyQueue()
 
 
+  // extension methods and implicits:
+  def implicit_QueueWithEnqueue1_enqueue1(q: FunnyQueue @high)(bi: BigInt): Unit = {
+    q.enqueue(bi)
+  }
+
+  def extension_enqueue(q: FunnyQueue @high, bis: BigInt*): Unit = {
+    // we don't support more than one element :)
+    assert(bis.size == 1)
+    val bi = bis.apply(0)
+    assert(bi.isValidLong)
+    q.enqueue(bi.longValue())
+  }
+
+  def extension_dequeue(q: FunnyQueue @high): BigInt = q.dequeue()
+
+  def extension_head(q: FunnyQueue @high): BigInt = q.head()
+}
 ```
-               |
-               |                +--> knowing the range is limited, we can reduce the size of the
-               |                |    data by switching from the scala.BigInt object (backed by
-               |                |    the java.math.BigInteger) to a smaller java.lang.Long. This
-               |                |    saves some memory and some cycles when operating on the data,
-               |                |    although there's not a lot of saving since both BigInt and
-               |                |    java.lang.Long are heap-allocated objects.
-               |                |
-               |                |                   +--> unboxing: we switch from j.l.Long to
-               |                |                   |              scala.Long and the backend
-               |                |                   |              automatically unboxes it in
-               |                |                   |              method signatures and the
-               |                |                   |              underlying array used by the
-               |                |                   |              FunnyQueue data structure.
-               |                |                   |
 
+The first thing about the `FunnyQueue` transformation is that the `toHigh` and `toRepr` methods are not implemented, instead choosing to throw an exception. In this case, the two conversion methods are only useful to guide the compiler into matching the correct types to transform, but will throw an exception if a `FunnyQueue` leaks into the rest of the code. 
 
-### Transformed Code 
+Right now, we're using a runtime exception to signal the value escaping, but, since this information is available at compile-time, we plan to introduce an annotation which tells the compiler that the conversions should not be introduced, and instead producing a compile-time error explaining how the value leaked outside the transformed scope (or scopes, as we are allowed to pass encoded values among scopes).
+
+Another thing to notice is that the transformation only supports the basic queue operations: `head`, `enqueue`, `enqueue1` and `dequeue`. We can get away with this as we don't use the other operations in the example. In a real scenario, the programmer would have to write additional cases for all the desired operations.
+
+#### Step 2: Scope Reduction
+
+In the benchmark, we aim at finding the 10001-th element of the Hamming numbers. For this, there is no need for the full [`scala.BigInt`](http://www.scala-lang.org/api/current/index.html#scala.math.BigInt) range: the long integer suffices. Therefore, this transformation step switched from the `scala.BigInt` object (backed by the `java.math.BigInteger`) to the `java.lang.Long` object. 
+
+Reducing the range saves some memory and some cycles when operating on the data, although there's not a lot of saving since both `scala.BigInt` and `java.lang.Long` are heap-allocated objects. Compared to the last transformation, this only brings a 25% improvement, for a total `3.0x` improvement over the original case.
+
+The [`FunnyQueue`](https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/hamming/step2/FunnyQueue.scala) is now adapted to store `java.lang.Long` objects and the there are two transformations:
+ * one from `Queue[BigIng]` to `FunnyQueue` (similar to the one above)
+ * one from `BigInt` to `java.lang.Long`, shown below.
+
+```scala
+/**
+ *  A transformation object that transforms [[BigInt]] values into [[java.lang.Long]]s.
+ *  @see the comment in [[ildl.benchmark.hamming.HammingNumbers]] for more information
+ */
+object BigIntAsLong extends TransformationDescription {
+
+  // coercions:
+  def toRepr(high: BigInt): Long @high = {
+    assert(high.isValidLong)
+    high.longValue()
+  }
+  def toHigh(repr: Long @high): BigInt = BigInt(repr)
+
+  // extension methods:
+  def extension_*(recv: Long @high, other: Long @high): Long @high =
+    // note: Math.multiplyExact requires Java 8
+    // java.lang.Math.multiplyExact(recv, other)
+    Long.valueOf(recv.longValue() * other.longValue())
+
+  def extension_+(recv: Long @high, other: Long @high): Long @high =
+    // note: Math.multiplyExact requires Java 8
+    // java.lang.Math.addExact(recv, other)
+    Long.valueOf(recv.longValue() + other.longValue())
+
+  def extension_==(recv: Long @high, other: Long @high): Boolean =
+    // note: Math.multiplyExact requires Java 8
+    // java.lang.Math.addExact(recv, other)
+    recv == other
+
+    def extension_min(recv: Long @high, other: Long @high): Long @high =
+    if (recv.longValue() < other.longValue())
+      recv
+    else
+      other
+}
+```
+
+The two transformations are stored in [`DescrObject.scala`](https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/hamming/step2/DescrObject.scala) in [package `step2`](https://github.com/miniboxing/ildl-plugin/tree/oopsla15/tests/benchmarks/src/ildl/benchmark/hamming/step2).
+
+#### Step 3: Stack Allocation
+
+The final step to allocate long integers on the stack. To do this, we switch from `java.lang.Long` to `scala.Long`, which the Scala compiler backend automatically unboxes in method signatures and the underlying array used by the `FunnyQueue` data structure.
+
+This brings an additional 33% improvement, for a total of `4.0x` faster execution compared to the original code. What should be noted is the fact that all 4 versions of the code look identical, except for the `adrt` scopes. 
 
 ## Benchmark
-The current benchmark is finding the 10001-th Hamming number, and the implementation is lifted directly from the Rosetta code website: http://rosettacode.org/wiki/Hamming_numbers#Scala and adapted to improve performance.
 
-```
-+------------------------------------+--------------+---------+
+Running the benchmark can be done in `sbt`, using the `ildl-benchmarks/runMain ildl.benchmark.hamming.BenchmarkRunner`. The results obtained on our test machine are:
+
+|------------------------------------|--------------|---------|
 | Benchmark                          | Running Time | Speedup |
-+------------------------------------+--------------+---------|
+|------------------------------------|--------------|---------|
 | 10001-th Hamming number, original  |      6.56 ms |    none |
 | 10001-th Hamming number, step1     |      2.70 ms |    2.4x |
 | 10001-th Hamming number, step2     |      2.16 ms |    3.0x |
 | 10001-th Hamming number, step3     |      1.64 ms |    4.0x |
-+------------------------------------+--------------+---------+
-```
-Conclusion: Using the nested ADRT scopes allows the code to run between **`1.79x`** and **`3x`** faster.
+|------------------------------------|--------------|---------|
+
+Conclusion: Using the nested ADRT scopes allows the code to run between **`2.4x`** and **`4x`** faster.
