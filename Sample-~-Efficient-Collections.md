@@ -258,14 +258,21 @@ This brings an additional 33% improvement, for a total of `4.0x` faster executio
 
 ## Benchmark
 
-Running the benchmark can be done using `sbt`:
+Running the benchmark can be done in `sbt`, using the `ildl-benchmarks/runMain ildl.benchmark.hamming.BenchmarkRunner` command:
 
 ```
 $ cd ildl-plugin
-$ sbt 'ildl-benchmarks/runMain ildl.benchmark.deforest.BenchmarkRunner'
+$ sbt 'ildl-benchmarks/runMain ildl.benchmark.hamming.BenchmarkRunner'
 ```
 
 The results obtained on our test machine are:
+
+| Benchmark                          | Running Time | Speedup |
+|------------------------------------|--------------|---------|
+| 10001-th Hamming number, original  |      6.56 ms |    none |
+| 10001-th Hamming number, step1     |      2.70 ms |    2.4x |
+| 10001-th Hamming number, step2     |      2.16 ms |    3.0x |
+| 10001-th Hamming number, step3     |      1.64 ms |    4.0x |
 
 Conclusion: Using [[nested scopes|Details-~-Scope-Nesting]] allows the code to transform multiple aspects of the code, in this case producing speedups between **`2.4x`** and **`4x`**.
 
