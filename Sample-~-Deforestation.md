@@ -37,13 +37,13 @@ val res0: Int = ...
 
 In the above code, the first call to `map` creates a new collection, where each element has been incremented by one. This collection is used for another call `map`, leading to the creation of the third list where each element is multiplied by 2. Already at this point, the first and second collections can be safely discarded -- and will indeed be removed from the heap through garbage collection.
 
-Later, the call to `sum` produces a single value, summing up all the elements of the third collection and making it redundant. At this point, the code has created 2 intermediate collections which took time and memory to create and will later take time to garbage collect.
+Later, the call to `sum` produces a single value, summing up all the elements of the third collection and making it redundant. At this point, the code has created 3 intermediate collections which took time and memory to create and will later take time to garbage collect.
 
 ## Solution
 
 The natural answer to this is eliminating intermediate collections that are produced as a result of successive comprehensions applied to a collection, an optimization called *deforestation*. While we can't afford to explain deforestation here, it is described in the literature: http://homepages.inf.ed.ac.uk/wadler/topics/deforestation.html
 
-This can be done using an `adrt` scope:
+One of the ways this can be achieved is through the `adrt` scope:
 
 ```scala
   adrt(erased.ListAsLazyList){
@@ -63,13 +63,13 @@ This can be done using an `adrt` scope:
   }
 ```
 
-Next, we will see how this can be achieved.
+Next, we will see how this is achieved.
 
 ## Transformation
 
 We tried several solutions to optimizing the least squares regression case:
  * using the [scala-blitz](https://scala-blitz.github.io/) tool
- * using `adrt` scopes, in two cases
+ * using `adrt` scopes, in two cases: erased and miniboxed
  * manually rewriting the scopes by hand
 
 We will present each case with its explanation.
@@ -95,13 +95,14 @@ The [scala-blitz](https://scala-blitz.github.io/) tool promises to auto-magicall
     }
 ```
 
-As part of the benchmarking process, aside from the original benchmark, we have also tested `scala-blitz`. The code can be found here: https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/deforest/LeastSquares.scala#L171-L182
+As part of the benchmarking process, aside from the original benchmark, we have also tested `scala-blitz`. The code can be found here: https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/deforest/LeastSquares.scala#L171-L182. The `scala-blitz` tool was quickly able to cut the execution time by 2.4x. This raised several questions:
 
-Now that at least one tool was able to automatically transform the code, a natural question to ask was: can our `adrt` scope do it?
+* Can our `adrt` scope do it?
+* Can it be done even better?
 
 ### Step 2: ADR Transformation
 
-A simple solution that avoids intermediate lists is to collect all the functions that are mapped over a collection and only computing the result when necessary. In our example, a result is only necessary when calling `sum`. To do this, we create a [`LazyList` interface](https://github.com/miniboxing/ildl-plugin/blob/master/tests/benchmarks/src/ildl/benchmark/deforest/LazyList.scala):
+A simple solution that avoids intermediate lists is to collect all the functions that are mapped over a collection and only compute the result when necessary. In our example, a result is only necessary when calling `sum`. To do this, we create a [`LazyList` interface](https://github.com/miniboxing/ildl-plugin/blob/master/tests/benchmarks/src/ildl/benchmark/deforest/LazyList.scala):
 
 ```scala
 /**
@@ -157,7 +158,7 @@ class LazyListWrapper[T](list: List[T]) extends LazyList[T] {
 }
 ```
 
-`LazyListWrapper` is optimized to avoid the cost of applying a function, which is substantial (as the benchmarks will show). However, the `LazyListMapper` collects functions and thus is required to apply them:
+The `LazyListWrapper` class corresponds to a newly created `LazyList`, which hasn't seen any map calls so far. Contrarily, the `LazyListMapper` has an aggregate function, which composes all the mapped functions until that point:
 
 ```scala
 class LazyListMapper[T, To](list: List[To], fs: To => T) extends LazyList[T] {
@@ -182,7 +183,7 @@ class LazyListMapper[T, To](list: List[To], fs: To => T) extends LazyList[T] {
 }
 ```
 
-As with the other benchmarks, we have split the benchmark into several steps:
+These classes form the basic blocks of our transformation. As with the other benchmarks, we have split the benchmark into several steps:
 
 ```
 List[T] ===> LazyList[T] ===> LazyList[@miniboxed T] -+-> manual traversal -+-> manual fusion
@@ -212,9 +213,6 @@ object ListAsLazyList extends TransformationDescription {
   // conversions:
   def toRepr[T](list: List[T]): LazyList[T] @high = new LazyListWrapper(list)
   def fromRepr[T](lazylist: LazyList[T] @high): List[T] = lazylist.force
-
-  // operations:
-  // none yet :)
 }
 ```
 
@@ -223,7 +221,7 @@ The generic `fromRepr` and `toRepr` methods allow the `adrt` scope to transform 
 Then we need to add operations, such as `map`:
 
 ```scala
-def map[B, That](f: A => B)(implicit bf: CanBuildFrom[Repr, B, That]): That
+  def map[B, That](f: A => B)(implicit bf: CanBuildFrom[Repr, B, That]): That
 ```
 
 To do so, we add the following operations to the transformation object:
@@ -257,7 +255,7 @@ object ListAsLazyList extends TransformationDescription {
 }
 ```
 
-The code here is describing exactly how to transform the `List[T]` operations to `LazyList[T]` operations. This is further described in the [[`Transformation Description` page|Details-~-Transformation-Description]]. But let us focus on the content of the `extension_map` method:
+The code here is describing exactly how to perform the `List[T]` operations directly on a `LazyList[T]`. This is further described in the [[`Transformation Description` page|Details-~-Transformation-Description]]. But let us focus on the content of the `extension_map` method:
 
 ```scala
   def extension_map[T, U, That](lazylist: LazyList[T] @high)
@@ -285,13 +283,13 @@ There are several things to see here:
 
 This would prevent other `CanBuildFrom` objects from type-checking and would therefore produce the warning we've seen before when map is invoked with a custom `CanBuildFrom` object.
 
-Another thing we can notice lies in the definition of the `exension_foldLeft` method. This is the signature for `foldLeft` in `List[A]`:
+Another thing to notice is the definition of the `exension_foldLeft` method. This is the signature for `foldLeft` in `List[A]`:
 
 ```scala
   def foldLeft[B](z: B)(f: (B, A) => B): B = ...
 ```
 
-If we look at the `extension_foldLeft` method, we can see that it has 2 type parameters:
+If we look at the `extension_foldLeft` method, we can see that it has two type parameters instead of one:
 
 ```scala
   def extension_foldLeft[T, U](lazylist: LazyList[T] @high)
@@ -301,11 +299,13 @@ If we look at the `extension_foldLeft` method, we can see that it has 2 type par
 
 Although the arguments must match exactly, the type parameters will be re-inferred when redirecting methods. This allows programmers to add or remove type parameters when defining the transformation description object.
 
+Using this `ildl` transformation improved the running time by almost 10x compared to the scala-blitz optimizer.
+
 #### Step 2, Part 2: Adding Miniboxing
 
-> During a discussion with [**@DarkDimius**](https://github.com/DarkDimius), one of the authors of `scala-blitz`, he pointed out that, for the least squares example, `scala-blitz` only performs specialization, not deforestation. Therefore, although the `adrt` and `blitz` running times are on-par, they are obtained through very different optimizations. And he also asked why is `LazyList` not specialized?
+> During a discussion with [**@DarkDimius**](https://github.com/DarkDimius), one of the authors of `scala-blitz`, he pointed out that, for the least squares example, `scala-blitz` only performs specialization, not deforestation. Therefore, a natural question is: Can we specialize `LazyList` and its subclasses?
 
-That was a good question. We tried doing just that: 
+That is a good question. We tried doing just that: 
  * created a [miniboxed version of `LazyList`](https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/deforest/miniboxed/LazyList.scala)  
  * we created a [transformation description object](https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/deforest/miniboxed/DescrObject.scala) that uses the `LazySpecializedList`.
 
@@ -319,9 +319,9 @@ Adding another version of the least squares method was very easy:
   }
 ```
 
-As shown before, we have benchmarked other transformations.
+This version has further improved the running time by 50% compared to the erased version of the `LazyList`.
 
-As a curiosity, the Scala compiler has 25 phases, but when both the plugins are active, they add 21 extra phases, 15 for the miniboxing transformation and 6 for the ildl-plugin. Of course, including these plugins into the Scala compiler would reduce the phases a lot. :)
+As a curiosity, the Scala compiler has 25 phases, but when both `ildl-plugin` and `miniboxing-plugin` are active, they add 21 extra phases, 15 for the miniboxing transformation and 6 for the ildl-plugin. Of course, including these plugins into the Scala compiler would reduce the phases a lot. :)
 
 ### Step 4: Manual traversal
 
@@ -406,7 +406,7 @@ Finally, to understand the most that can be achieved, we fused all the operation
   }
 ```
 
-This is the most effective transformation, since it is performing both horizontal and vertical fusion. The list is traversed only once instead of four times, as a result of horizontal fusion. However, the conditions for which this techinque is applicable are very restrictive (such as the closed world restriction) This example is meant to give a lower bound on the running time, assuming unlimited power to transform the program.
+This is the most effective transformation, since it performs both horizontal and vertical fusion. The list is traversed only once instead of four times, as a result of horizontal fusion. However, the conditions for which this technique is applicable are very restrictive (e.g. a closed world restriction). This example is meant to give a lower bound on the running time, assuming unlimited power to transform the program.
 
 The code can be found here: https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/deforest/LeastSquares.scala#L223-L249
 
