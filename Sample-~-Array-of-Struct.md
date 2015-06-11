@@ -91,11 +91,11 @@ SensorReadings ===> SensorReadingsSoA
 
 We use the `ArrayOfStructToStructOfArray` transformation both when loading the data (well, in our case randomly producing it) and when traversing the data structure. With this, we can obtain the speed benefits without rewriting any of our code. In the artifact, you will notice that aside from the `adrt` annotation, there are no differences between the `createDataDirect` and `createDataSoA`, and, respectively, the `getAverageDirect` and `getAverageSoA` methods.
 
-## Benchmark
+## Running the Benchmark
 
 > Okay, what are the results?
 
-To run the benchmark, we invoke the `sbt` command and we select the corresponding option from the selection menu as described in the [Running the iLDL Benchmarks](https://github.com/miniboxing/ildl-plugin/wiki/OOPSLA-%7E-iLDL-Benchmarks) section.
+To run the benchmark, we invoke the `sbt` command and we select the third option from the selection menu as described in the [Running the iLDL Benchmarks](https://github.com/miniboxing/ildl-plugin/wiki/OOPSLA-%7E-iLDL-Benchmarks) section.
 
 We analyzed this transformation in two scenarios: 1) If the temperature readings are randomly spaced, assuming there are many triggered readings 2) If the temperature readings are evenly spaced, assuming a calm residential setting.
 
