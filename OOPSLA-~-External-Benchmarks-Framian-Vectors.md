@@ -1,4 +1,4 @@
-*This page describes an external benchmark: a full description is outside of the scope of this wiki, but we recommend seeing the [`scala-streams`](https://github.com/biboudis/scala-streams) repository for more information.*
+*This page describes an external benchmark: a full description is outside of the scope of this wiki, but we recommend seeing the [`io.pellucid.com`](http://io.pellucid.com/blog/optimistic-respecialization-attempt-6) blog for more information.*
 
 The benchmark files described in the reminder of this presentation are available in the [`optimistic-spec-article` repository](https://github.com/biboudis/optimistic-spec-article). This case study/benchmark is forked from the [pellucid blog](http://io.pellucid.com/blog/optimistic-respecialization) that was featured as a series of articles and features miniboxing + the function transformation in its analysis.
 
