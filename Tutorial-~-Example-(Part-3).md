@@ -1,4 +1,4 @@
-<img src="http://scala-miniboxing.org/images/ildl-logo.png" alt="ildl logo" width="100" align="right">
+<img src="images/ildl-logo.png" alt="ildl logo" width="100" align="right">
 In the [[the last part|Tutorial-~-Example-(Part-2)]], we managed to define a transformation object and apply it to the main method. We will now see why the `ildl-plugin` produced four warnings.
 
 To understand the warnings, we will examine how the Scala compiler transforms the code. Luckily, this is not very difficult, as we can output the intermediate representation after every compiler phase as source code. While some parts of the tree are verbose and difficult to follow, the specific one we are interested in is quite clear.

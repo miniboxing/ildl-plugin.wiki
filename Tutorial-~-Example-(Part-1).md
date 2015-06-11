@@ -1,4 +1,4 @@
-<img src="http://scala-miniboxing.org/images/ildl-logo.png" alt="ildl logo" width="100" align="right">
+<img src="images/ildl-logo.png" alt="ildl logo" width="100" align="right">
 This section will transform the code shown in [[the introduction|Tutorial-~-Introduction]] using the `ildl-plugin`. If you have either the [[demo virtual machine|Setup-~-VM]] or have [[set up `ildl-plugin` locally|Setup-~-Local]], you can use the `ildl-scalac` runner script to execute the code on your machine:
 
 ```

@@ -1,4 +1,4 @@
-<img src="http://scala-miniboxing.org/images/ildl-logo.png" alt="ildl logo" width="100" align="right">
+<img src="images/ildl-logo.png" alt="ildl logo" width="100" align="right">
 In [[the last part|Tutorial-~-Example-(Part-3)]], we've seen how the `ildl-plugin` not only transforms code correctly, but also warns us about possible suboptimal behaviour and gives us actionable points. In this part, we will play around with the transformation more, extending it to traits and objects.
 
 Since we have finished working on the transformation, let us put it in a separate file and compile it once and for all:

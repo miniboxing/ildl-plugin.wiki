@@ -1,4 +1,4 @@
-<img src="http://scala-miniboxing.org/images/ildl-logo.png" alt="ildl logo" width="100" align="right"> 
+<img src="images/ildl-logo.png" alt="ildl logo" width="100" align="right"> 
 Thank you for offering to evaluate our artifact! This is hard work, and we really appreciate the effort involved. We have done our best to provide you with a pleasant experience and all the documentation within reach.
 
 ## Introduction

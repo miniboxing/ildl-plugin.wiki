@@ -1,4 +1,4 @@
-<img src="http://scala-miniboxing.org/images/ildl-logo.png" alt="ildl logo" width="100" align="right">
+<img src="images/ildl-logo.png" alt="ildl logo" width="100" align="right">
 In [[the last part|Tutorial-~-Example-(Part-1)]] we've seen that even on a small example, rewriting the code to its low-level equivalent can easily become a nightmare. In this part we will define a transformation using the `ildl` plugin.
 
 Let us return to the original example:
