@@ -452,5 +452,5 @@ allocation is highly optimized, but if we give it 8GB of heap we don't consider 
 of creating an intermediate list after the map.
 
 ### From Here:
- * see the next sample transformation: [[lazyfying collections|]]
+ * see the next sample transformation: [[lazyfying collections|Sample-~-Array-of-Struct]]
  * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
