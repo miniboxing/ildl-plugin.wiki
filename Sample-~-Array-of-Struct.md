@@ -1,6 +1,8 @@
-*If you haven't read the [introductory tutorial](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-~-Introduction) already, it's a good time to do so, as this benchmark description assumes familiarity with the `ildl-plugin`.*
+*If you haven't read the [[introduction|Tutorial-~-Introduction]] and [[first example|Tutorial-~-Example-(Part-1)]] already, it's a good time to do so, as this benchmark description assumes familiarity with the `ildl-plugin`.*
 
-The benchmark files described in the reminder of this presentation are available in the [`ildl-plugin` repository](https://github.com/miniboxing/ildl-plugin/), in the [`tests/benchmarks/src/ildl/benchmark/aos2soa` directory](https://github.com/miniboxing/ildl-plugin/tree/master/tests/benchmarks/src/ildl/benchmark/aos2soa).
+This section will show how to optimize data structures across different libraries. Case in question, we optimize `Vector[SensorReadings]`, where the `Vector` and `SensorReading` classes are defined independently, unaware of each other. This results in a suboptimal data layout, which the `ildl` plugin can fix, for speedups of up to 5.7x.
+
+The benchmark files are available in the [`ildl-plugin`](https://github.com/miniboxing/ildl-plugin/) repository, in the [`tests/benchmarks/src/ildl/benchmark/aos2soa`](https://github.com/miniboxing/ildl-plugin/tree/master/tests/benchmarks/src/ildl/benchmark/aos2soa) directory. If you have imported the `ildl-*` projects in the Scala IDE, this benchmark is available under the `ildl-benchnarks` project, in the `src` directory, in package `ildl.benchmark.aos2soa`.
 
 ## Problem
 The current benchmark is inspired by a presentation given by Lee Mighdoll during ScalaDays 2015 in San Francisco on fast visualization tools for sensor data. Here's the presentation he gave: [https://www.parleys.com/tutorial/visualize-things](https://www.parleys.com/tutorial/visualize-things)
