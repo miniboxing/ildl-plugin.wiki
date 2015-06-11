@@ -149,14 +149,11 @@ By transforming our pairs of integers to `scala.Long`, we allowed the Scala comp
 
 The transformation description object is stored in [`step3`](https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/gcd/step2/DescrObject.scala#L11-L57) of our transformation.
 
-## Benchmark
+## Running the Benchmark
 
-To run the benchmarks in a local installation, do:
+> Okay, what are the results?
 
-```
-$ cd ildl-plugin
-$ sbt 'ildl-benchmarks/runMain ildl.benchmark.gcd.BenchmarkRunner'
-```
+To run the benchmark, we invoke the `sbt` command and we select the second option from the selection menu as described in the [Running the iLDL Benchmarks](https://github.com/miniboxing/ildl-plugin/wiki/OOPSLA-%7E-iLDL-Benchmarks) section.
 
 | Benchmark                                  | Running Time | Speedup |
 |--------------------------------------------|--------------|---------|
