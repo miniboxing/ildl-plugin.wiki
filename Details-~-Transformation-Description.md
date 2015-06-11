@@ -21,6 +21,8 @@ Going back to the marker traits, the difference between the two comes from the a
 
 > **It is important to distinguish between targeting generics and targeting inside generics. Current `ildl` transformations can target generic types such as `List[T]` and use the type parameters in the transformation (e.g. to `LazyList[T]`) but, under the current generics compilation scheme, they cannot target inside generics, for example targeting `BigInt` inside `List[BigInt]`. This is why, in the [[efficient collections|Sample-~-Efficient-Collections]] benchmark, we had to create two objects: `BigIntToLong` and `QueueOfBigIntToFunnyQueue`. This will be discussed [[later|Details-~-Object-Model]] in detail.
 
+## Writing Coercions
+
 Both the `TransformationDescription` and the `RigidTransformationDescription` objects have the two `toRepr` and `toHigh` coercions:
 * in flexible transformations these can be fully generic, taking as many type parameters as necessary:
 ```scala
@@ -39,6 +41,19 @@ object MyRigidTransformation extends RigidTransformationDescription {
 }
 ```
 
+**A word of warning in writing coercions:** Coercions are automatically considered to be transparent:
+
+```
+  X.toHigh(X.toRepr(obj)) == obj
+```
+
+Not respecting this restriction can lead to incorrect behaviour and loss of data. Furthermore, for mutable collections, where aliasing can occur, or for objects that can be used for synchronization, the following (much stronger) restriction applies:
+
+```
+  X.toHigh(X.toRepr(obj)) eq obj
+```
+
+This ...
 
 ### From here:
  * continue reading the in-depth explanation [[scope nesting|Details-~-Scope-Nesting]]
