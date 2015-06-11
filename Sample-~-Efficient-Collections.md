@@ -1,4 +1,4 @@
-*If you haven't read the [[introduction|Tutorial-~-Introduction]] and [[example|Tutorial-~-Example-(Part-1)]] already, it's a good time to do so, as this benchmark description assumes familiarity with the `ildl-plugin`.*
+*If you haven't read the [[introduction|Tutorial-~-Introduction]] and [[first example|Tutorial-~-Example-(Part-1)]] already, it's a good time to do so, as this benchmark description assumes familiarity with the `ildl-plugin`.*
 
 This section will show a benchmark we have randomly picked from the [Rosetta code](http://rosettacode.org/wiki/Rosetta_Code) repository: [The Hamming Numbers benchmark](http://rosettacode.org/wiki/Hamming_numbers#Scala). 
 
