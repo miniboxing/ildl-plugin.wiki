@@ -12,7 +12,7 @@ The tricky part in generating the sequence of Hamming numbers is that the three 
 
 ## Solution
 
-We have taken the 2nd solution on the Rosetta code website:
+We have taken the 2nd solution on the [Rosetta code website](http://rosettacode.org/wiki/Hamming_numbers#Scala):
 
 ```scala
 class Hamming extends Iterator[BigInt] {
