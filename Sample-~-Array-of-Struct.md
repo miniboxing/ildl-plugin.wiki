@@ -93,14 +93,11 @@ We use the `ArrayOfStructToStructOfArray` transformation both when loading the d
 
 ## Benchmark
 
-We analyzed this transformation in two scenarios: 1) If the temperature readings are randomly spaced, assuming there are many triggered readings 2) If the temperature readings are evenly spaced, assuming a calm residential setting.
+> Okay, what are the results?
 
-```
-$ cd ildl-plugin
-$ sbt
-...
-> ildl-benchmarks/runMain ildl.benchmark.aos2soa.BenchmarkRunner
-```
+To run the benchmark, we invoke the `sbt` command and we select the corresponding option from the selection menu as described in the [Running the iLDL Benchmarks](https://github.com/miniboxing/ildl-plugin/wiki/OOPSLA-%7E-iLDL-Benchmarks) section.
+
+We analyzed this transformation in two scenarios: 1) If the temperature readings are randomly spaced, assuming there are many triggered readings 2) If the temperature readings are evenly spaced, assuming a calm residential setting.
 
 These are the results we obtained:
 
