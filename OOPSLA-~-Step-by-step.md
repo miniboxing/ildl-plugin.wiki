@@ -1,4 +1,4 @@
-<img src="http://scala-miniboxing.org/images/ildl-logo.png" alt="ildl logo" width="100" align="right"> 
+<img src="images/ildl-logo.png" alt="ildl logo" width="100" align="right"> 
 
 This guide mainly follows the `ildl-plugin` documentation wiki content (see the [[Home page|Home]]). We suggest following the guide in this order, but you start and end wherever you want: 
 

@@ -142,7 +142,7 @@ For the `ildl-plugin` you should have 4 projects:
 
 This is what the ScalaIDE should look like:
 
-<img src="https://github.com/miniboxing/ildl-plugin/wiki/images/eclipse.png" width="100%" alt="Eclipse Screenshot">
+<img src="images/eclipse.png" width="100%" alt="Eclipse Screenshot">
 
 
 
@@ -193,4 +193,4 @@ Congratulations! You have installed the `ildl-plugin` locally! Now you can [[run
 
  * now that the `ildl-plugin` is up and running, check out the [[**Step by Step Guide**|OOPSLA-~-Step-by-step]].
  * or jump to [[using the demo virtual machine|Setup-~-VM]]
- * return to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
+ * return to the [[home page|Home]]

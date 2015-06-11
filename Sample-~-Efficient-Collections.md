@@ -278,4 +278,4 @@ Conclusion: Using [[nested scopes|Details-~-Scope-Nesting]] allows the code to t
 
 ### From Here:
  * see the next sample transformation: [[lazyfying collections|Sample-~-Deforestation]]
- * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
+ * get back to the [[home page|Home]]

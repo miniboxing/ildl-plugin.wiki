@@ -278,4 +278,4 @@ In the next section we will be able to play with the transformation description 
 ### From Here:
 
 * [[continue with the example, part four | Tutorial-~-Example-(Part-4)]]
-* return to the [main page](https://github.com/miniboxing/ildl-plugin/wiki)
+* return to the [[home page|Home]]

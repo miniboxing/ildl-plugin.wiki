@@ -78,4 +78,4 @@ The results of the benchmark are:
 
 Congratulations! You've gone through all the benchmarks!
 
- * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
+ * get back to the [[home page|Home]]

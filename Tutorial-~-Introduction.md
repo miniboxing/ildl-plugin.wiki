@@ -44,4 +44,4 @@ The next section will show the example that motivated the creation of the `ildl-
 ### From Here:
 
 * [[see an example of an `ildl` transformation|Tutorial-~-Example-(Part-1)]]
-* return to the [main page](https://github.com/miniboxing/ildl-plugin/wiki)
+* return to the [[home page|Home]]

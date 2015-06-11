@@ -7,7 +7,7 @@ This guide will explain how to set up the artifacts for the "Automating Ad hoc D
 
 There are two artifacts described in the paper:
 
- * the [`ildl-plugin`](https://github.com/miniboxing/ildl-plugin) ([documentation](https://github.com/miniboxing/ildl-plugin/wiki)), which enables ad hoc data representation transformations (data-centric metaprogramming)
+ * the [[home page|Home]]
  * the [`miniboxing plugin`](https://github.com/miniboxing/miniboxing-plugin) ([documentation](https://github.com/miniboxing/miniboxing-plugin/wiki), [website](http://scala-miniboxing.org/)), that embeds an ildl-like transformation for function representation (and is tested by the two external benchmarks)
 
 There are ways to explore the artifact:
@@ -23,4 +23,4 @@ Please make a choice of installation:
 
  * [[using the demo virtual machine|Setup-~-VM]]
  * [[using a local installation|Setup-~-Local]]
- * return to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
+ * return to the [[home page|Home]]

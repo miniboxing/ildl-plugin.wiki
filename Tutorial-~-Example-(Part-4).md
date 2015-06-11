@@ -401,4 +401,4 @@ Now that you've gone through all the pain to read and understand, how about putt
 ### From Here:
 
 * [[see the first sample transformation: Greatest Common Divisor|Sample-~-Data-Encoding]]
-* return to the [main page](https://github.com/miniboxing/ildl-plugin/wiki)
+* return to the [[home page|Home]]

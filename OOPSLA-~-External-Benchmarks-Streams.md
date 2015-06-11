@@ -114,5 +114,5 @@ Great! Now you've seen how the `ildl`-like function support in miniboxing can im
 ## From Here:
 
  * see the [[second set of external benchmarks|OOPSLA-~-External-Benchmarks-Framian-Vectors]]
- * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
+ * get back to the [[home page|Home]]
 

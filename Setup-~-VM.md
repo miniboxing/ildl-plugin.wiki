@@ -124,4 +124,4 @@ Congratulations, you just ran the `ildl-plugin` test suite!
 
  * now that the VM is up and running, check out the [[**Step by Step Guide** | OOPSLA-~-Step-by-step]]
  * or jump to [[using a local installation | Setup-~-Local]]
- * return to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
+ * return to the [[home page|Home]]

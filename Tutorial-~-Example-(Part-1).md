@@ -157,4 +157,4 @@ Then next part shows how the `ildl-plugin` automates the transformation and does
 ### From Here:
 
 * [[continue with the example, part two|Tutorial-~-Example-(Part-2)]]
-* return to the [main page](https://github.com/miniboxing/ildl-plugin/wiki)
+* return to the [[home page|Home]]

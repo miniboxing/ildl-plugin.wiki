@@ -450,4 +450,4 @@ instead of `8264 ms`. This time corresponds to traversing the list and allocatin
 
 ### From Here:
  * see the next sample transformation: [[optimizing locality|Sample-~-Array-of-Struct]]
- * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
+ * get back to the [[home page|Home]]

@@ -8,4 +8,4 @@
 Congratulations! You read all the in-depth discussions!
 
  * learn about the [[`ildl` transformation internals|Tutorial-~-Transformation]]
- * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
+ * get back to the [[home page|Home]]

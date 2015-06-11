@@ -224,4 +224,4 @@ val n1: Long = IntPairAsLong.toRepr(new (Int, Int)(1, 0));
 
 ### From here:
  * **to continue reading about the automated solution, jump to the [[data representation transformation|Sample-~-Data-Representation]]**
- * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
+ * get back to the [[home page|Home]]

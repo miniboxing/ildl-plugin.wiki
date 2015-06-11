@@ -115,4 +115,4 @@ While four warnings appeared out of nowhere, the program produced the correct re
 ### From Here:
 
 * [[continue with the example, part three|Tutorial-~-Example-(Part-3)]]
-* return to the [main page](https://github.com/miniboxing/ildl-plugin/wiki)
+* return to the [[home page|Home]]

@@ -395,4 +395,4 @@ Congratulations! After reading this in-depth tutorial, you are an expert in `adr
 
 ### From here:
  * continue reading the in-depth explanation [[of the object model|Details-~-Object-Model]]
- * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
+ * get back to the [[home page|Home]]
