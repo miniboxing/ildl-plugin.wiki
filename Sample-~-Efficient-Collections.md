@@ -275,4 +275,8 @@ The results obtained on our test machine are:
 | 10001-th Hamming number, step2     |      2.16 ms |    3.0x |
 | 10001-th Hamming number, step3     |      1.64 ms |    4.0x |
 
-Conclusion: Using the nested ADRT scopes allows the code to run between **`2.4x`** and **`4x`** faster.
+Conclusion: Using [[nested scopes|Details-~-Scope-Nesting]] allows the code to transform multiple aspects of the code, in this case producing speedups between **`2.4x`** and **`4x`**.
+
+### From Here:
+ * see the next sample transformation: [[lazyfying collections|Sample-~-Deforestation]]
+ * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
