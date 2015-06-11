@@ -95,7 +95,12 @@ We use the `ArrayOfStructToStructOfArray` transformation both when loading the d
 
 We analyzed this transformation in two scenarios: 1) If the temperature readings are randomly spaced, assuming there are many triggered readings 2) If the temperature readings are evenly spaced, assuming a calm residential setting.
 
+```
+$ cd ildl-plugin
+$ sbt
+...
 > ildl-benchmarks/runMain ildl.benchmark.aos2soa.BenchmarkRunner
+```
 
 These are the results we obtained:
 
