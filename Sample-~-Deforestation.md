@@ -1,12 +1,18 @@
-*If you haven't read the [introductory tutorial](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-~-Introduction) already, it's a good time to do so, as this benchmark description assumes familiarity with the `ildl-plugin`.*
+*If you haven't read the [[introduction|Tutorial-~-Introduction]] and [[first example|Tutorial-~-Example-(Part-1)]] already, it's a good time to do so, as this benchmark description assumes familiarity with the `ildl-plugin`.*
 
-This page will present another one of the `adrt` use cases: *collection deforestation*. In the process, we will show how the `adrt` scope enables programmers to write transformations that match and surpass dedicated optimization tools, such as the [`scala-blitz`](https://scala-blitz.github.io/) optimizer.
+This section will present another one of the `adrt` use cases: *collection deforestation*. In the process, we will show how the `adrt` scope enables programmers to write transformations that match and surpass dedicated optimization tools, such as the [`scala-blitz`](https://scala-blitz.github.io/) optimizer.
 
-The benchmark results, shown in the last section, speed up our `leastSquares` benchmark by factors ranging between **`3.4x`** and **`6x`** over the normal collections and between **`2.9x`** and **`4x`** over the dedicated `scala-blitz` collection optimizer.
-
-The benchmark files described in the reminder of this presentation are available in the [`ildl-plugin` repository](https://github.com/miniboxing/ildl-plugin/), in the [`tests/benchmarks/src/ildl/benchmark/deforest` directory](https://github.com/miniboxing/ildl-plugin/tree/master/tests/benchmarks/src/ildl/benchmark/deforest).
+The benchmark files are available in the [`ildl-plugin`](https://github.com/miniboxing/ildl-plugin/) repository, in the [`tests/benchmarks/src/ildl/benchmark/deforest`](https://github.com/miniboxing/ildl-plugin/tree/master/tests/benchmarks/src/ildl/benchmark/deforest) directory. If you have imported the `ildl-*` projects in the Scala IDE, this benchmark is available under the `ildl-benchnarks` project, in the `src` directory, in package `ildl.benchmark.deforest`.
 
 ## The Problem
+
+In this section we will look at the [least squares 
+
+## Solution
+
+## Transformation
+
+The benchmark results, shown in the last section, speed up our `leastSquares` benchmark by factors ranging between **`3.4x`** and **`6x`** over the normal collections and between **`2.9x`** and **`4x`** over the dedicated `scala-blitz` collection optimizer.
 
 > So, how do we obtain these speedups? 
 
@@ -25,8 +31,6 @@ val res0: Int = ...
 In the above code, the first call to `map` creates a new collection, where each element has been incremented by one. This collection is used for another call `map`, leading to the creation of the third list where each element is multiplied by 2. Already at this point, the first and second collections can be safely discarded -- and will indeed be removed from the heap through garbage collection.
 
 Later, the call to `sum` produces a single value, summing up all the elements of the third collection and making it redundant. At this point, the code has created 2 intermediate collections which took time and memory to create and will later take time to garbage collect.
-
-## Solution
 
 > Can we do any better? 
 
@@ -323,67 +327,47 @@ Adding another version of the least squares method was very easy:
 
 Specialization could be done with [miniboxing](http://scala-miniboxing.org) as well, but that would require adding the `miniboxing-plugin` to the build and the phases being injected by `ildl-plugin` and `miniboxing-plugin` would overlap, leading to errors. For our simple `LazySpecializedList` implementation the performance difference between `@specialized` and `@miniboxed` is minimal, thus there is no reason for the extra effort.
 
-## Running the Benchmark
+## The Benchmark
 
 > Okay, what are the results?
 
-To run the benchmark, we invoke the `sbt` command and we select the first option from the selection menu as described in the [Running the iLDL Benchmarks](https://github.com/miniboxing/ildl-plugin/wiki/OOPSLA-%7E-iLDL-Benchmarks) section.
-
-When benchmarking these methods on a `i7-4702HQ` processor with the frequency set to `2.20GHz` and with a heap of `2GB` given to the `Oracle Java Virtual Machine version 1.7.0_76`, we obtained the following numbers:
+Running the benchmark can be done in `sbt`, using the `ildl-benchmarks/runMain ildl.benchmark.hamming.BenchmarkRunner` command:
 
 ```
-::Benchmark leastSquares::
-cores: 8
-hostname: sun-cpu
-jvm-name: Java HotSpot(TM) 64-Bit Server VM
-jvm-vendor: Oracle Corporation
-jvm-version: 24.76-b04
-os-arch: amd64
-os-name: Linux
-Parameters(size -> 1000000, bench -> direct): 545.601214
-Parameters(size -> 1000000, bench -> adrt1_): 319.978792
-Parameters(size -> 1000000, bench -> adrt2_): 90.266205
-Parameters(size -> 1000000, bench -> blitz_): 359.30155
-Parameters(size -> 2000000, bench -> direct): 2284.408105
-Parameters(size -> 2000000, bench -> adrt1_): 1452.584216
-Parameters(size -> 2000000, bench -> adrt2_): 658.810374
-Parameters(size -> 2000000, bench -> blitz_): 1642.705187
-Parameters(size -> 3000000, bench -> direct): 4133.304171
-Parameters(size -> 3000000, bench -> adrt1_): 1951.562975
-Parameters(size -> 3000000, bench -> adrt2_): 962.96202
-Parameters(size -> 3000000, bench -> blitz_): 2147.267612
-Parameters(size -> 4000000, bench -> direct): 7162.877014
-Parameters(size -> 4000000, bench -> adrt1_): 3023.092837
-Parameters(size -> 4000000, bench -> adrt2_): 2100.185309
-Parameters(size -> 4000000, bench -> blitz_): 5172.119516
-Parameters(size -> 5000000, bench -> direct): 8025.972967
-Parameters(size -> 5000000, bench -> adrt1_): 2393.293038
-Parameters(size -> 5000000, bench -> adrt2_): 1643.641197
-Parameters(size -> 5000000, bench -> blitz_): 4763.141488
+$ cd ildl-plugin
+$ sbt 'ildl-benchmarks/runMain ildl.benchmark.hamming.BenchmarkRunner'
 ```
 
-In a table:
+The results obtained on our test machine for 5M elements are:
 
-|  Size      |  Direct (ms) |   ADRT1 (ms) |  ADRT2 (ms)  |  Blitz (ms)  |
-|------------|-------------:|-------------:|-------------:|-------------:|
-|            |              |   `generic`  |`@specialized`|              |
-|  `1M elts` |      `545.6` |      `320.0` |  **`90.3`**  |      `359.3` |
-|  `2M elts` |     `2284.4` |     `1452.6` | **`658.8`**  |     `1642.7` |
-|  `3M elts` |     `4133.3` |     `1951.5` | **`963.0`**  |     `2147.2` |
-|  `4M elts` |     `7162.9` |     `3023.1` |**`2100.2`**  |     `5172.1` |
-|  `5M elts` |     `8026.0` |     `2393.3` |**`1643.6`**  |     `4763.1` |
 
-Conclusions:
- * the `adrt` deforestation based on `LazySpecializedList` speeds up the user's code by factors between **`3.4x`** and **`6x`** compared to the direct implementation;
- * compared to the `scala-blitz` optimizer, the speedups are between **`2.9x`** and **`4x`**.
+| Benchmark                                  | Running Time | Speedup |
+|--------------------------------------------|--------------|---------|
+| Least Squares Regression, original         |      8264 ms |    none |
+| Least Squares Regression, adrt generic     |       429 ms |   19.3x |
+| Least Squares Regression, adrt miniboxed   |       280 ms |   29.5x |
+| Least Squares Regression, scala-blitz      |      3464 ms |    2.4x |
+| Least Squares Regression, manual traversal |       195 ms |   42.4x |
+| Least Squares Regression, manual fusion    |        79 ms |  105.0x |
 
+Note that the benchmark runs for sizes between 1 million elements and 5 million elements, but here we report only numbers for 5M elements.
 
 There are some observations/fine print disclaimers:
 
 * Our simple `LazyList[T]` only handles `map`, but it could handle operations such as `filter`, `groupBy` and `foldRight` as well by following the examples in the literature; 
 * The deforestation example here should not be mistaken for fusion. In a fusion transformation, the five values in the least squares method (`size`, `sumx`, `sumy`, `sumxx` and `sumxy`) would all be computed in a single list traversal, making the execution much more efficient. However, since the `sum` method needs to return a value, this is currently not possible to do with the `adrt` infrastructure. The `scala-blitz` optimizer will add the fusion feature in the future;
-* Numbers are jittery due to patterns in the otherwise non-deterministic Garbage Collection cycles -- some sizes cause.
+* The numbers we obtained this time are significantly better than the ones reported in the paper.
+We realized the difference when we implemented the manual traversal, which took only `195 ms`. By
+tracing back the difference, we realized we were triggering an unwarranted garbage collection run
+exactly before executing the adrt scope, also counting that towards the execution time. Now, running
+a garbage collection cycle in the setup phase, we do not incur any GC cycle for the miniboxed adrt
+version (and the manual versions) and we only incur one GC cycle in the generic case;
+* Note that, given an large enough heap (in this case, 8GB), the original benchmark runs in 700 ms,
+instead of 8000ms. This corresponds only to the cost of traversing the list and allocating the
+intermediate heap objects involved in the processing. However, on the HotSpot virtual machine,
+allocation is highly optimized, but if we give it 8GB of heap we don't consider the garbage cost
+of creating an intermediate list after the map.
 
-### From here:
- * **to continue reading the samples and benchmarks series, jump to the [array of struct optimization](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Array-of-Struct)**
+### From Here:
+ * see the next sample transformation: [[lazyfying collections|]]
  * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
