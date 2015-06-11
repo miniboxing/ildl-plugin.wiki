@@ -4,7 +4,7 @@ This section will present another one of the `adrt` use cases: *collection defor
 
 The benchmark files are available in the [`ildl-plugin`](https://github.com/miniboxing/ildl-plugin/) repository, in the [`tests/benchmarks/src/ildl/benchmark/deforest`](https://github.com/miniboxing/ildl-plugin/tree/master/tests/benchmarks/src/ildl/benchmark/deforest) directory. If you have imported the `ildl-*` projects in the Scala IDE, this benchmark is available under the `ildl-benchnarks` project, in the `src` directory, in package `ildl.benchmark.deforest`.
 
-## The Problem
+## Problem
 
 In this section we will look at the [least squares method](http://en.wikipedia.org/wiki/Least_squares) for fitting a straight line that best approximates a set of `(x, y)` points given. The benchmarked methods are located in the [`LeastSquares.scala` file](https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/deforest/LeastSquares.scala) and are called using the [scalameter benchmarking framework](https://scalameter.github.io/) from [`Benchmark.scala`](https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/deforest/Benchmark.scala).
 
@@ -23,25 +23,6 @@ Given a `List[(Double, Double)]`, we can compute the `slope` and the `offset` of
 
     (slope, offset)
   }
-```
-
-And we can use the `optimize` scope from [scala-blitz](https://scala-blitz.github.io/):
-
-```scala
-  def leastSquaresBlitz(data: List[(Double, Double)]): (Double, Double) = 
-    optimize {
-      // same code as before:
-      val size = data.length
-      val sumx = data.map(_._1).sum
-      val sumy = data.map(_._2).sum
-      val sumxy = data.map(p => p._1 * p._2).sum
-      val sumxx = data.map(p => p._1 * p._1).sum
-
-      val slope  = (size * sumxy - sumx * sumy) / (size * sumxx - sumx * sumx)
-      val offset = (sumy * sumxx - sumx * sumxy) / (size * sumxx - sumx * sumx)
-
-      (slope, offset)
-    }
 ```
 
 Of course, the ultimate goal is performance. Yet, using eager collections, it is compromised:
@@ -86,7 +67,41 @@ Next, we will see how this can be achieved.
 
 ## Transformation
 
-The simplest solution do avoiding intermediate lists is to collect all the functions that are mapped over a collection and only computing the result when necessary. In our example, a result is only necessary when calling `sum`. To do this, we create a [`LazyList` interface](https://github.com/miniboxing/ildl-plugin/blob/master/tests/benchmarks/src/ildl/benchmark/deforest/LazyList.scala):
+We tried several solutions to optimizing the least squares regression case:
+ * using the [scala-blitz](https://scala-blitz.github.io/) tool
+ * using `adrt` scopes, in two cases
+ * manually rewriting the scopes by hand
+
+We will present each case with its explanation.
+
+### Step 1: ScalaBlitz
+
+The [scala-blitz](https://scala-blitz.github.io/) tool promises to auto-magically improve collection performance, just by using the `optimize` scope:
+
+```scala
+  def leastSquaresBlitz(data: List[(Double, Double)]): (Double, Double) = 
+    optimize {
+      // same code as before:
+      val size = data.length
+      val sumx = data.map(_._1).sum
+      val sumy = data.map(_._2).sum
+      val sumxy = data.map(p => p._1 * p._2).sum
+      val sumxx = data.map(p => p._1 * p._1).sum
+
+      val slope  = (size * sumxy - sumx * sumy) / (size * sumxx - sumx * sumx)
+      val offset = (sumy * sumxx - sumx * sumxy) / (size * sumxx - sumx * sumx)
+
+      (slope, offset)
+    }
+```
+
+As part of the benchmarking process, aside from the original benchmark, we have also tested `scala-blitz`. The code can be found here: https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/deforest/LeastSquares.scala#L171-L182
+
+Now that at least one tool was able to automatically transform the code, a natural question to ask was: can our `adrt` scope do it?
+
+### Step 2: ADR Transformation
+
+A simple solution that avoids intermediate lists is to collect all the functions that are mapped over a collection and only computing the result when necessary. In our example, a result is only necessary when calling `sum`. To do this, we create a [`LazyList` interface](https://github.com/miniboxing/ildl-plugin/blob/master/tests/benchmarks/src/ildl/benchmark/deforest/LazyList.scala):
 
 ```scala
 /**
@@ -184,7 +199,7 @@ List[T] ===> LazyList[T] ===> LazyList[@miniboxed T] -+-> manual traversal -+-> 
 
 We will now go through each transformation.
 
-## Step1: Lazyfying the List
+#### Step 2, Part 1: Lazyfying the List
 
 > Can we automate this transformation? 
 
@@ -286,7 +301,7 @@ If we look at the `extension_foldLeft` method, we can see that it has 2 type par
 
 Although the arguments must match exactly, the type parameters will be re-inferred when redirecting methods. This allows programmers to add or remove type parameters when defining the transformation description object.
 
-### Step 2: Adding Miniboxing
+#### Step 2, Part 2: Adding Miniboxing
 
 > During a discussion with [**@DarkDimius**](https://github.com/DarkDimius), one of the authors of `scala-blitz`, he pointed out that, for the least squares example, `scala-blitz` only performs specialization, not deforestation. Therefore, although the `adrt` and `blitz` running times are on-par, they are obtained through very different optimizations. And he also asked why is `LazyList` not specialized?
 
@@ -306,20 +321,92 @@ Adding another version of the least squares method was very easy:
 
 As shown before, we have benchmarked other transformations.
 
- As a curiosity, the Scala compiler has 25 phases, but when both the plugins are active, they add 21 extra phases, 15 for the miniboxing transformation and 6 for the ildl-plugin. Of course, including these plugins into the Scala compiler would reduce the phases a lot. :)
+As a curiosity, the Scala compiler has 25 phases, but when both the plugins are active, they add 21 extra phases, 15 for the miniboxing transformation and 6 for the ildl-plugin. Of course, including these plugins into the Scala compiler would reduce the phases a lot. :)
 
-### ScalaBlitz
+### Step 4: Manual traversal
 
-We have also used the ScalaBlitz, as part of the benchmarking process. The code can be found here: https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/deforest/LeastSquares.scala#L171-L182
+Trying to understand the best-case scenario, we tried to write the list traversals by hand:
 
-### Manual traversal
+```scala
+  /** Least squares with manual traversal */
+  def leastSquaresManual1(data: List[(Double, Double)]): (Double, Double) = {
+    val size = data.length
+    var list = data
+    var sumx = 0.0
+    var sumy = 0.0
+    var sumxy = 0.0
+    var sumxx = 0.0
+    // val sumx = data.map(_._1).sum
+    list = data
+    while (!list.isEmpty) {
+      sumx = sumx + list.head._1
+      list = list.tail
+    }
+    // val sumy = data.map(_._2).sum
+    list = data
+    while (!list.isEmpty) {
+      sumy = sumy + list.head._2
+      list = list.tail
+    }
+    // val sumxy = data.map(p => p._1 * p._2).sum
+    list = data
+    while (!list.isEmpty) {
+      sumxy = sumxy + list.head._1 * list.head._2
+      list = list.tail
+    }
+    // val sumxx = data.map(p => p._1 * p._1).sum
+    list = data
+    while (!list.isEmpty) {
+      sumxx = sumxx + list.head._1 * list.head._1
+      list = list.tail
+    }
+
+    val slope  = (size * sumxy - sumx * sumy) / (size * sumxx - sumx * sumx)
+    val offset = (sumy * sumxx - sumx * sumxy) / (size * sumxx - sumx * sumx)
+
+    (slope, offset)
+  }
+```
 
 This is the manual counterpart of the automated deforestation that we have seen in the previous examples. It reduces the running time to some extent, as there is still some abstraction in applying the functions instead of doing the element  manipulation by hand. This example serves to show the additional benefit coming from
 inlining the functions.
 
 The code can be found here: https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/deforest/LeastSquares.scala#L185-L221
 
-### Fusion
+### Step 5: Fusion
+
+Finally, to understand the most that can be achieved, we fused all the operations into a single traversal:
+
+```scala
+  /** Least squares with manual traversal + fusion */
+  def leastSquaresManual2(data: List[(Double, Double)]): (Double, Double) = {
+    val size = data.length
+    var list = data
+    var sumx = 0.0
+    var sumy = 0.0
+    var sumxy = 0.0
+    var sumxx = 0.0
+    // val sumx = data.map(_._1).sum
+    // val sumy = data.map(_._2).sum
+    // val sumxy = data.map(p => p._1 * p._2).sum
+    // val sumxx = data.map(p => p._1 * p._1).sum
+    list = data
+    while (!list.isEmpty) {
+      sumx = sumx + list.head._1
+      sumy = sumy + list.head._2
+      sumxy = sumxy + list.head._1 * list.head._2
+      sumxx = sumxx + list.head._1 * list.head._1
+      list = list.tail
+    }
+
+    val slope  = (size * sumxy - sumx * sumy) / (size * sumxx - sumx * sumx)
+    val offset = (sumy * sumxx - sumx * sumxy) / (size * sumxx - sumx * sumx)
+
+    (slope, offset)
+  }
+```
+
+This is the most effective transformation, since it is performing both horizontal and vertical fusion. The list is traversed only once instead of four times, as a result of horizontal fusion. However, the conditions for which this techinque is applicable are very restrictive (such as the closed world restriction) This example is meant to give a lower bound on the running time, assuming unlimited power to transform the program.
 
 The code can be found here: https://github.com/miniboxing/ildl-plugin/blob/oopsla15/tests/benchmarks/src/ildl/benchmark/deforest/LeastSquares.scala#L223-L249
 
@@ -340,9 +427,9 @@ The results obtained on our test machine for 5M elements are:
 | Benchmark                                  | Running Time | Speedup |
 |--------------------------------------------|--------------|---------|
 | Least Squares Regression, original         |      8264 ms |    none |
+| Least Squares Regression, scala-blitz      |      3464 ms |    2.4x |
 | Least Squares Regression, adrt generic     |       429 ms |   19.3x |
 | Least Squares Regression, adrt miniboxed   |       280 ms |   29.5x |
-| Least Squares Regression, scala-blitz      |      3464 ms |    2.4x |
 | Least Squares Regression, manual traversal |       195 ms |   42.4x |
 | Least Squares Regression, manual fusion    |        79 ms |  105.0x |
 
