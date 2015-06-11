@@ -2,4 +2,10 @@
 
 <img src="images/work.png" alt="Frog Work Ahead">
 
-**This is a stub while we're preparing the documentation. Come back soon for the final page.**
+
+### From here:
+
+Congratulations! You read all the in-depth discussions!
+
+ * learn about the [[transformation internals|Tutorial-~-Object-Model]]
+ * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
