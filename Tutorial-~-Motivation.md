@@ -168,7 +168,7 @@ In general, the problem is programmers want all the bells and whistles, such as 
 
 ...
 
-In the [**next section**](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Getting-Started) we will look at a concrete example: the Gaussian Integer encoding. 
+In the [[**next section**|Tutorial-~-Getting-Started]] we will look at a concrete example: the Gaussian Integer encoding. 
 
 
 

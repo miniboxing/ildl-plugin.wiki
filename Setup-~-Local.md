@@ -109,7 +109,7 @@ ildl-tweakera...  21
         terminal  31  the last phase during a compilation run
 ```
 
-Note the phases beginning with `ildl`. These are phases introduced by the `ildl` compiler plugin. You can read more about them in the [Transformation](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7E-Transformation) page.
+Note the phases beginning with `ildl`. These are phases introduced by the `ildl` compiler plugin. You can read more about them in the [[Transformation|Tutorial-~-Transformation]] page.
 
 ## IDE Setup (Optional)
 
@@ -187,10 +187,10 @@ Compiling scopes-pickling.scala                                        ... [ OK 
 
 (hint: don't run the [miniboxing test suite](https://travis-ci.org/miniboxing/miniboxing-plugin), it has 300+ tests)
 
-Congratulations! You have installed the `ildl-plugin` locally! Now you can [run the benchmarks](https://github.com/miniboxing/ildl-plugin/wiki/Benchmarks-%7E-iLDL) as well.
+Congratulations! You have installed the `ildl-plugin` locally! Now you can [[run the benchmarks|Benchmarks-~-iLDL]] as well.
 
 ### From Here:
 
- * now that the `ildl-plugin` is up and running, check out the [**Step by Step Guide**](https://github.com/miniboxing/ildl-plugin/wiki/OOPSLA-%7E-Step-by-step).
- * or jump to [using the demo virtual machine](https://github.com/miniboxing/ildl-plugin/wiki/Setup-%7E-VM)
+ * now that the `ildl-plugin` is up and running, check out the [[**Step by Step Guide**|OOPSLA-~-Step-by-step]].
+ * or jump to [[using the demo virtual machine|Setup-~-VM]]
  * return to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)

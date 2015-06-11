@@ -1,5 +1,5 @@
 <img src="http://scala-miniboxing.org/images/ildl-logo.png" alt="ildl logo" width="100" align="right">
-This section will transform the code shown in [the introduction](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-~-Introduction) using the `ildl-plugin`. If you have either the [demo virtual machine](https://github.com/miniboxing/ildl-plugin/wiki/Setup-%7E-VM) or have [set up `ildl-plugin` locally](https://github.com/miniboxing/ildl-plugin/wiki/Setup-%7E-Local), you can use the `ildl-scalac` runner script to execute the code on your machine:
+This section will transform the code shown in [[the introduction|Tutorial-~-Introduction]] using the `ildl-plugin`. If you have either the [[demo virtual machine|Setup-~-VM]] or have [[set up `ildl-plugin` locally|Setup-~-Local]], you can use the `ildl-scalac` runner script to execute the code on your machine:
 
 ```
 $ cd ildl-plugin
@@ -156,5 +156,5 @@ Then next part shows how the `ildl-plugin` automates the transformation and does
 
 ### From Here:
 
-* [continue with the example, part two](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7E-Example-(Part-2))
+* [[continue with the example, part two|Tutorial-~-Example-(Part-2)]]
 * return to the [main page](https://github.com/miniboxing/ildl-plugin/wiki)

@@ -146,5 +146,5 @@ Note: In the paper we only included the random distribution, but now we plan to 
 
 Congratulations! You've now seen all our sample transformations!
 
- * check out the [[description transformation tutorial|Details-~-Transformation-Descriptions]]
+ * check out the [[description transformation tutorial|Details-~-Transformation-Description]]
  * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)

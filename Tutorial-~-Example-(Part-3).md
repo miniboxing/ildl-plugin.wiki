@@ -42,7 +42,7 @@ ildl-tweakera...  21
         terminal  31  the last phase during a compilation run
 ```
 
-The phases starting with `ildl` are the ones introduced by our plugin. Specifically, the interesting phase is `ildl-commit` (we will see [a waltkthrough of what each phase does](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7E-Transformation) later on). For now, we can see the output at the `ildl-commit` phase:
+The phases starting with `ildl` are the ones introduced by our plugin. Specifically, the interesting phase is `ildl-commit` (we will see [[a waltkthrough of what each phase does|Tutorial-~-Transformation]] later on). For now, we can see the output at the `ildl-commit` phase:
 
 ```
 $ ildl-scalac example.scala -Xprint:ildl-commit
@@ -126,7 +126,7 @@ with the name implicit_IntPairAsComplex_*:
 four warnings found
 ```
 
-Let us now try to optimize the constructor. As suggested, we create a `ctor_Tuple2` method in the `IntPairAsComplex` transformation. We won't go into explaining how to create this method, as this is done [later in the tutorial](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7E-Transformation-Description), but the simple idea is we have to match the tuple constructor arguments, namely, two integers.
+Let us now try to optimize the constructor. As suggested, we create a `ctor_Tuple2` method in the `IntPairAsComplex` transformation. We won't go into explaining how to create this method, as this is done [[later in the tutorial|Details-~-Transformation-Description]], but the simple idea is we have to match the tuple constructor arguments, namely, two integers.
 
 To implement `ctor_Tuple2` we refactor the transformation object a bit (the constructor is at the bottom):
 
@@ -277,5 +277,5 @@ In the next section we will be able to play with the transformation description 
 
 ### From Here:
 
-* [continue with the example, part four](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7E-Example-(Part-4))
+* [[continue with the example, part four | Tutorial-~-Example-(Part-4)]]
 * return to the [main page](https://github.com/miniboxing/ildl-plugin/wiki)

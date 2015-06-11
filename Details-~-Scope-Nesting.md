@@ -1,10 +1,10 @@
 *If you haven't read the [[introduction|Tutorial-~-Introduction]] and [[first example|Tutorial-~-Example-(Part-1)]] already, it's a good time to do so, as this advanced discussion assumes familiarity with the `ildl-plugin`.*
 
-This page presents the interactions between different `adrt` transformation scopes. Most of these interactions are exactly what programmers expect, but there are a few corner cases might be surprising. The invariant among these interactions is that they preserve correctness, which would otherwise be difficult to guarantee using manual transformations or [implicit conversions](https://github.com/miniboxing/ildl-plugin/wiki/Details-|-Implicit-Conversions).
+This page presents the interactions between different `adrt` transformation scopes. Most of these interactions are exactly what programmers expect, but there are a few corner cases might be surprising. The invariant among these interactions is that they preserve correctness, which would otherwise be difficult to guarantee using manual transformations or [[implicit conversions|Details-|-Implicit-Conversions]].
 
-The scoping rules presented are part of the [`ildl-plugin` test suite](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7C-Running-the-Test-Suite) and are thus checked with each build of the compiler plugin. For each of the scoping cases, we will point at the corresponding test file, along with the compiler flags that are passed and the expected output. 
+The scoping rules presented are part of the [[`ildl-plugin` test suite|Tutorial-~-Running-the-Test-Suite]] and are thus checked with each build of the compiler plugin. For each of the scoping cases, we will point at the corresponding test file, along with the compiler flags that are passed and the expected output. 
 
-If you have either the [demo vm](https://github.com/miniboxing/ildl-plugin/wiki/Setup-%7E-VM) or a [local installation](https://github.com/miniboxing/ildl-plugin/wiki/Setup-%7E-Local), you can use the `ildl-scala` and `ildl-scalac` scripts to run the examples on your own. For example, given [this test file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-nested.scala) with its [flags file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-nested.flags), we can run:
+If you have either the [[demo vm|Setup~-VM]] or a [[local installation|Setup-~-Local]], you can use the `ildl-scala` and `ildl-scalac` scripts to run the examples on your own. For example, given [this test file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-nested.scala) with its [flags file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-nested.flags), we can run:
 
 ```
 $ cd ildl-plugin
@@ -101,7 +101,7 @@ val n1: (Int, Int) @repr(IntPairAsLong) = scala.Tuple2.apply[Int, Int](1, 0);
 val n2: (Int, Int) @repr(IntPairAsFloat) = n1;
 ```
 
-So far, the assignment is still correct, as both values have the `(Int, Int)` high-level type. The [`ildl-bridge` phase](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7C-Bridges) leaves the tree intact, as there are no overrides.
+So far, the assignment is still correct, as both values have the `(Int, Int)` high-level type. The [[`ildl-bridge` phase|Details-~-Bridges]] leaves the tree intact, as there are no overrides.
 
 In the coercion phase, the ildl-plugin allows the representation types to take over. Thus, while `n1` still has type `(Int, Int) @repr(IntPairAsLong)`, it is no longer compatible with either `(Int, Int)` or `(Int, Int) @repr(IntPairAsFloat)`. In order to resolve this incompatibility, the `toRepr` and `toHigh` methods of the transformation description objects are invoked:
 
@@ -167,7 +167,7 @@ Let us now assume we have defined the `BigIntAsLong` scope:
   }
 ```
 
-So far, so good. But the program you are using also uses a `Queue[BigInt]` to store values, like the [Hamming numbers example](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Container-Replacement). Unfortunately, the `ildl` transformation is not capable of transforming the `BigIng` high-level type inside generics, since it's not in control of what the `Queue` collection does to the values.
+So far, so good. But the program you are using also uses a `Queue[BigInt]` to store values, like the [[Hamming numbers example|Sample-~-Container-Replacement]]. Unfortunately, the `ildl` transformation is not capable of transforming the `BigIng` high-level type inside generics, since it's not in control of what the `Queue` collection does to the values.
 
 To optimize the `Queue[BigInt]` objects, another transformation description object is necessary:
 
@@ -387,7 +387,7 @@ adrt(IntPairAsLong) {
 
 In this case, a valid question is what will the representation of `n1` be? From one perspective, it is a pair of integers, thus it can be represented as a long integer. However, the inner nested scope, `LongAsFloat`, can transform the long integer into a floating-point number, transitively leading to the integer pair being represented as a floating point number: `(Int, Int)` -> `Long` -> `Float`.
 
-The `ildl-plugin` performs a single [Late Data Layout](http://scala-ldl.org) transformation step, so only the first step of the transformation is performed. Currently, the `ildl-plugin` will not warn about this problem, since computing the transitive step in general is extremely expensive, especially when [using `FreestyleTransformationDescription` objects](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7C-Transformation-Description).
+The `ildl-plugin` performs a single [Late Data Layout](http://scala-ldl.org) transformation step, so only the first step of the transformation is performed. Currently, the `ildl-plugin` will not warn about this problem, since computing the transitive step in general is extremely expensive, especially when [[using `FreestyleTransformationDescription` objects|Details-~-Transformation-Description]].
 
 This example is checked automatically in the test suite: [test file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-conflicting-cascade.scala), [flags file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-conflicting-cascade.flags) and [check file](https://github.com/miniboxing/ildl-plugin/blob/master/tests/correctness/resources/tests/scopes-conflicting-cascade.check).
 

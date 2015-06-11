@@ -38,9 +38,9 @@ And let us define an `ildl` data transformation:
   }
 ```
 
-The transformation object looks quite similar to the two implicit conversions we defined in [part one](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-~-Example-(Part-1)). Still, once this transformation is defined, it is well encapsulated and can easily compose with other transformations. While we won't talk about transformation composition here, [there is an advanced section on this](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7E-Scope-Nesting).
+The transformation object looks quite similar to the two implicit conversions we defined in [[part one|Tutorial-~-Example-(Part-1)]]. Still, once this transformation is defined, it is well encapsulated and can easily compose with other transformations. While we won't talk about transformation composition here, [[there is an advanced section on this|Details-~-Scope-Nesting]].
 
-One thing that we introduced without an explanation is the `@high` annotation. The `@high` annotation marks the types that represent a transformed object: in our case, `Long` has the long integer semantics while `Long @high` has the pair of integer semantics. We won't go into details here, since [the `@high` annotation is better described later on](https://github.com/miniboxing/ildl-plugin/wiki/Details-%7E-Transformation-Description), but each time we transform a type (called the **high-level type**, `(Int, Int)` in our case) to another type (called data **representation type**, `Long` in this case), then the representation type carries the `@high` annotation. Oh, yes, you just realized why the two conversion methods are called `toHigh` and to `toRepr` -- that's right, because the convert the high-level type to the data representation type and back :smile:.
+One thing that we introduced without an explanation is the `@high` annotation. The `@high` annotation marks the types that represent a transformed object: in our case, `Long` has the long integer semantics while `Long @high` has the pair of integer semantics. We won't go into details here, since [[the `@high` annotation is better described later on|Details-~-Transformation-Description]], but each time we transform a type (called the **high-level type**, `(Int, Int)` in our case) to another type (called data **representation type**, `Long` in this case), then the representation type carries the `@high` annotation. Oh, yes, you just realized why the two conversion methods are called `toHigh` and to `toRepr` -- that's right, because the convert the high-level type to the data representation type and back :smile:.
 
 So far, we just defined a reusable transformation, but we haven't applied it yet. Let us also apply it. Applying the transformation is done using the `adrt` keyword. In the following code snippet, we wrapped the `main` method in the `adrt` keyword parametrized with the `IntPairAsComplex` transformation object:
 
@@ -114,5 +114,5 @@ While four warnings appeared out of nowhere, the program produced the correct re
 
 ### From Here:
 
-* [continue with the example, part three](https://github.com/miniboxing/ildl-plugin/wiki/Tutorial-%7E-Example-(Part-3))
+* [[continue with the example, part three|Tutorial-~-Example-(Part-3)]]
 * return to the [main page](https://github.com/miniboxing/ildl-plugin/wiki)

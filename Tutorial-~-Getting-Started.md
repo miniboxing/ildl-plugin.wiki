@@ -195,7 +195,7 @@ val n1: (Int, Int) @repr(IntPairAsLong) = scala.Tuple2.apply[Int, Int](1, 0);
 ```
 
 ### ildl-bridge
-Bridge is used in more sophisticated scenarios and the reader can refer to the relevant section of this wiki for a more in depth-discussion: [Details | Bridges ](https://github.com/miniboxing/ildl-plugin/wiki/Details-|-Bridges)
+Bridge is used in more sophisticated scenarios and the reader can refer to the relevant section of this wiki for a more in depth-discussion: [[Details-Bridges|Details-|-Bridges]]
 
 ### ildl-coerce
 In the coercion phase any value that subjects to layout transformation must be coerced. In the last line of the snippet for the current phase below, we notice that the object creation is encapsulated by the corresponding transformation method from the transformation object ```IntPairAsLong.toRepr```.
@@ -223,5 +223,5 @@ val n1: Long = IntPairAsLong.toRepr(new (Int, Int)(1, 0));
 ```
 
 ### From here:
- * **to continue reading about the automated solution, jump to the [data representation transformation](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7C-Data-Representation)**
+ * **to continue reading about the automated solution, jump to the [[data representation transformation|Sample-~-Data-Representation]]**
  * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
