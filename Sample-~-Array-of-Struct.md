@@ -97,9 +97,16 @@ We use the `ArrayOfStructToStructOfArray` transformation both when loading the d
 
 > Okay, what are the results?
 
-To run the benchmark, we invoke the `sbt` command and we select the third option from the selection menu as described in the [Running the iLDL Benchmarks](https://github.com/miniboxing/ildl-plugin/wiki/OOPSLA-%7E-iLDL-Benchmarks) section.
+Running the benchmark can be done in `sbt`:
 
-We analyzed this transformation in two scenarios: 1) If the temperature readings are randomly spaced, assuming there are many triggered readings 2) If the temperature readings are evenly spaced, assuming a calm residential setting.
+```
+$ cd ildl-plugin
+$ sbt 'ildl-benchmarks/runMain ildl.benchmark.aos2soa.BenchmarkRunner'
+```
+
+We analyzed this transformation in two scenarios: 
+ * If the temperature readings are randomly spaced, assuming there are many triggered readings 
+ * If the temperature readings are evenly spaced, assuming a calm residential setting.
 
 These are the results we obtained:
 
@@ -113,3 +120,10 @@ These are the results we obtained:
 As expected, the transformation paid off better if the temperature readings are regular, but even if they are not, we can still obtain a good speedup of 1.8x.
 
 Note: In the paper we only included the random distribution, but now we plan to include both the random and even readings.
+
+### From Here:
+
+Congratulations! You've seen all our sample transformations!
+
+ * check out the [[description transformation tutorial|Details-~-Transformation-Descriptions]]
+ * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
