@@ -438,18 +438,15 @@ Note that the benchmark runs for sizes between 1 million elements and 5 million 
 There are some observations/fine print disclaimers:
 
 * Our simple `LazyList[T]` only handles `map`, but it could handle operations such as `filter`, `groupBy` and `foldRight` as well by following the examples in the literature; 
-* The deforestation example here should not be mistaken for fusion. In a fusion transformation, the five values in the least squares method (`size`, `sumx`, `sumy`, `sumxx` and `sumxy`) would all be computed in a single list traversal, making the execution much more efficient. However, since the `sum` method needs to return a value, this is currently not possible to do with the `adrt` infrastructure. The `scala-blitz` optimizer will add the fusion feature in the future;
+* The deforestation example here should not be mistaken for fusion (which is only done in the last manual transformation). In a fusion transformation, the five values in the least squares method (`size`, `sumx`, `sumy`, `sumxx` and `sumxy`) are computed in a single list traversal, making the execution much more efficient. However, since the `sum` method needs to return a value, this is currently not possible to do with the `adrt` infrastructure;
 * The numbers we obtained this time are significantly better than the ones reported in the paper.
 We realized the difference when we implemented the manual traversal, which took only `195 ms`. By
 tracing back the difference, we realized we were triggering an unwarranted garbage collection run
 exactly before executing the adrt scope, also counting that towards the execution time. Now, running
 a garbage collection cycle in the setup phase, we do not incur any GC cycle for the miniboxed adrt
 version (and the manual versions) and we only incur one GC cycle in the generic case;
-* Note that, given an large enough heap (in this case, 8GB), the original benchmark runs in 700 ms,
-instead of 8000ms. This corresponds only to the cost of traversing the list and allocating the
-intermediate heap objects involved in the processing. However, on the HotSpot virtual machine,
-allocation is highly optimized, but if we give it 8GB of heap we don't consider the garbage cost
-of creating an intermediate list after the map.
+* Note that, given an large enough heap (in this case, `8GB`), the original benchmark runs in `700 ms`,
+instead of `8264 ms`. This time corresponds to traversing the list and allocating the intermediate heap objects involved in the processing. However, on the HotSpot virtual machine, allocation is highly optimized, but garbage collection is more expensive. If we give the benchmark `8GB` of heap we're essentially ignoring the garbage collection cost, allowing the benchmark to keep allocating without incurring GC overhead. Still, when the heap space runs out (we don't take this into account), we expect the GC overhead to be substantial.
 
 ### From Here:
  * see the next sample transformation: [[optimizing locality|Sample-~-Array-of-Struct]]
