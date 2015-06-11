@@ -1,32 +1,28 @@
-## Running the Benchmarks
+*If you haven't read the [[introduction|Tutorial-~-Introduction]] and [[first example|Tutorial-~-Example-(Part-1)]] already, it's a good time to do so, as this benchmark description assumes familiarity with the `ildl-plugin`.*
 
 ```shell
 cd ildl-plugin
-sbt
+sbt ildl-benchmarks/run
 ```
 
-In the sbt menu enter the ```ildl-benchmarks/run``` command and then you are presented with the benchmark selection menu:
+You will be presented with the benchmark selection menu:
 
 ```
-Multiple main classes detected, select one to run:
-
- [1] ildl.benchmark.deforest.BenchmarkRunner
- [2] ildl.benchmark.gcd.BenchmarkRunner
- [3] ildl.benchmark.aos2soa.BenchmarkRunner
- [4] ildl.benchmark.hamming.BenchmarkRunner
-
-Enter number: 
+ [1] ildl.benchmark.gcd.BenchmarkRunner
+ [2] ildl.benchmark.hamming.BenchmarkRunner
+ [3] ildl.benchmark.deforest.BenchmarkRunner
+ [4] ildl.benchmark.aos2soa.BenchmarkRunner
 ```
 
-Enter a number in 1-4 to select the corresponding benchmark.
+Each of the four benchmarks is described in detail on the wiki:
 
-You can find additional information for each benchmarks in the wiki pages:
+1. `ildl.benchmark.gcd` demonstrates [[memory-efficient data encoding|Sample-~-Data-Encoding]]
+1. `ildl.benchmark.hamming` demonstrates [[access-efficient collections|Sample-~-Efficient-Collections]]
+1. `ildl.benchmark.deforest` demonstrates [optimization through deforestation|Sample-~-Deforestation]]
+1. `ildl.benchmark.aos2soa` demonstrates [[locality optimizations|Sample-~-Array-of-Struct]]
 
-1. ```ildl.benchmark.deforest``` demonstrates optimization of operations executed through deforestation [learn more](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7E-Deforestation)
-1. ```ildl.benchmark.gcd``` demonstrates memory-efficient data encoding [learn more](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7E-Data-Encoding)
-1. ```ildl.benchmark.aos2soa``` demonstrates optimization of the underlying collection storage [learn more](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7E-Array-of-Struct)
-1. ```ildl.benchmark.hamming``` demonstrates access-efficient collections [learn more](https://github.com/miniboxing/ildl-plugin/wiki/Sample-%7E-Efficient-Collections)
+## From Here:
 
-
-
+* see the [[first set of external benchmarks|OOPSLA-~-External-Benchmarks-Streams]]
+ * get back to the [home page](https://github.com/miniboxing/ildl-plugin/wiki)
 
