@@ -91,7 +91,7 @@ A much better way to store it would be to split each field in its own array:
 
 Now, we only need to traverse the types array, one element after another. When we encounter a temperature event, only then we access the reading array and add the sensor value to our sum and count one more entry (so we can output the average temperature, not the sum of temperatures). The gist of this transformation is to transform an array of tuples (or struct) to a tuple (or struct) of arrays. It's important to have this transformation across both data loading and reading, as we don't want to pay for the cost of transforming form one representation to another.
 
-Effectively what the programmer should do is to transform ```SensorReadings``` to:
+Effectively what the programmer should do is to transform `SensorReadings` to:
 
 ```scala
 case class SensorReadingsSoA(arrayOfTimestamps: Array[Long],

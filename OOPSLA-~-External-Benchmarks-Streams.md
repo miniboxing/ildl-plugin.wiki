@@ -4,13 +4,13 @@ The benchmark files described in the reminder of this presentation are available
 
 ## Description
 
-A stream type has a single constructor. The Stream constructor takes as a parameter a function which takes as a parameter another function with type ```(T => Boolean) => Unit```. A stream holds a function that represents the entire iteration over elements of an array, with another function applied to each one. The
-```bool``` return value serves to indicate whether the next consumer down the operator chain should be called on the element or not. The  iteration  itself  is  encoded  as  a  loop . The ```ofArray```
-operator   creates   such   a stream with the initial looping function passed as the ```iterf``` function. Intermediate operators (e.g., ```map```) alter these iteration functions and a  terminal  operator  (e.g.,
-```fold```)  will  evaluate  the stream  function,  transforming  again  the  iteration  function if  needed.
-```fold``` holds  the  state  in  a  separate  accumulator, initializes it according to the passed state, and returns it.
+A stream type has a single constructor. The Stream constructor takes as a parameter a function which takes as a parameter another function with type `(T => Boolean) => Unit`. A stream holds a function that represents the entire iteration over elements of an array, with another function applied to each one. The
+`bool` return value serves to indicate whether the next consumer down the operator chain should be called on the element or not. The  iteration  itself  is  encoded  as  a  loop . The `ofArray`
+operator   creates   such   a stream with the initial looping function passed as the `iterf` function. Intermediate operators (e.g., `map`) alter these iteration functions and a  terminal  operator  (e.g.,
+`fold`)  will  evaluate  the stream  function,  transforming  again  the  iteration  function if  needed.
+`fold` holds  the  state  in  a  separate  accumulator, initializes it according to the passed state, and returns it.
 
-The project uses heavily function types (e.g., ```T => Stream[R]``` for ```flatMap```, ```f: T => R``` for ```map```) where the type parameters can be generic or primitive types. The transformation of the layout of functions employed by the ```miniboxing``` plugin increases performance significantly.
+The project uses heavily function types (e.g., `T => Stream[R]` for `flatMap`, `f: T => R` for `map`) where the type parameters can be generic or primitive types. The transformation of the layout of functions employed by the `miniboxing` plugin increases performance significantly.
 
 The project uses [JMH](http://openjdk.java.net/projects/code-tools/jmh/) through a necessary wrapper for the build tool that the project uses. The wrapper(sbt plugin) is called [sbt-jmh](https://github.com/ktoso/sbt-jmh).
 
@@ -33,7 +33,7 @@ $ sbt
 
 ## Running the Benchmarks
 
-To enable or disable the miniboxing plugin edit the ```build.sbt``` configuration file. To run the benchmarks enter the command below in the sbt command line prompt. This runs JMH five times, with five warmup iterations, for 1 fork (more are recommended to measure run-to-run variance) and selects only the streams benchmarks included in the paper. More are included in the benchmark file (baseline and scala-views that are omitted for our purposes here):
+To enable or disable the miniboxing plugin edit the `build.sbt` configuration file. To run the benchmarks enter the command below in the sbt command line prompt. This runs JMH five times, with five warmup iterations, for 1 fork (more are recommended to measure run-to-run variance) and selects only the streams benchmarks included in the paper. More are included in the benchmark file (baseline and scala-views that are omitted for our purposes here):
 
 ```
 run -i 5 -wi 5 -f 1 ".*streams.*"

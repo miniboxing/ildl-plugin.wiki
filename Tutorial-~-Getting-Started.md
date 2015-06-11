@@ -8,7 +8,7 @@ from expressions to entire class definitions.
 
 ## Usage
 
-In the example below we present a very simple scenario. The user wants to calculate the sum of squares of all numbers in the input array. This code will overflow in the sum variable addition if the operation adds too large numbers. Let's say for the sake of our example that the programmer does not have write-access to the code of the ```sumOfSquares``` method and she would like to change the representation of every variable of this method from ```Int``` to ```Long```.
+In the example below we present a very simple scenario. The user wants to calculate the sum of squares of all numbers in the input array. This code will overflow in the sum variable addition if the operation adds too large numbers. Let's say for the sake of our example that the programmer does not have write-access to the code of the `sumOfSquares` method and she would like to change the representation of every variable of this method from `Int` to `Long`.
 
 ```scala
 def sumOfSquares(v: Array[Int]) ={
@@ -28,7 +28,7 @@ the user. Instead of manual encoding various representations by copy/pasting
 code with the error-prone manual substitution of different representations for types, 
 the plugin offers a modular way to achieve automatic and correct transformation.
 
-We introduce the ```adrt``` construct. The user can regard this construct as a method
+We introduce the `adrt` construct. The user can regard this construct as a method
 that takes two parameters: a _transformation description object_ that keeps the
 logic of some data layout transformation, and the actual code that we want this
 transformation to be applied to. In the example below we see the usage of the aforementioned keyword. 
@@ -48,7 +48,7 @@ adrt(IntAsLong) {
 sumOfSquares(data)
 ```
 
-The definition of ```IntAsLong``` can be defined as a singleton object. It extends the ```RigidTransformationDescription``` (one of the two types of available super types) and essentially specifies the data representation transformation: the high-level type, its representation and the coercions between them.
+The definition of `IntAsLong` can be defined as a singleton object. It extends the `RigidTransformationDescription` (one of the two types of available super types) and essentially specifies the data representation transformation: the high-level type, its representation and the coercions between them.
 
 ```scala
   object IntAsLong extends RigidTransformationDescription {
@@ -155,7 +155,7 @@ object SimpleTest {
 ```
 
 ### ildl-postparser
-This phase runs after parsing and the AST is essentially naked, without any symbols attached. The ```namer``` phase doesn't rewrite trees but creates symbols for AST elements and also enters them in scopes. By having the ildl-plugin having a postparser (pre-namer/typer) phase gives us the opportunity to make values outside the ```adrt``` scope visible to values in the scope, effectively inlining the transformed code into the outer scope. This is implemented by flattening the AST trees, when the corresponding transformer for this phases meets the ```adrt``` term name.
+This phase runs after parsing and the AST is essentially naked, without any symbols attached. The `namer` phase doesn't rewrite trees but creates symbols for AST elements and also enters them in scopes. By having the ildl-plugin having a postparser (pre-namer/typer) phase gives us the opportunity to make values outside the `adrt` scope visible to values in the scope, effectively inlining the transformed code into the outer scope. This is implemented by flattening the AST trees, when the corresponding transformer for this phases meets the `adrt` term name.
 
 ```scala
 package test {
@@ -182,7 +182,7 @@ package test {
 ```
 
 ### ildl-inject
-This phase identifies the ```adrt``` scopes, removes the ```adrt``` marker and introduces the transformation object in form of a ```@repr``` annotation where a data layout transformation may occur.
+This phase identifies the `adrt` scopes, removes the `adrt` marker and introduces the transformation object in form of a `@repr` annotation where a data layout transformation may occur.
 
 ```scala
 object IntPairAsLong extends AnyRef with ildl.RigidTransformationDescription {
@@ -198,7 +198,7 @@ val n1: (Int, Int) @repr(IntPairAsLong) = scala.Tuple2.apply[Int, Int](1, 0);
 Bridge is used in more sophisticated scenarios and the reader can refer to the relevant section of this wiki for a more in depth-discussion: [[Details-Bridges|Details-|-Bridges]]
 
 ### ildl-coerce
-In the coercion phase any value that subjects to layout transformation must be coerced. In the last line of the snippet for the current phase below, we notice that the object creation is encapsulated by the corresponding transformation method from the transformation object ```IntPairAsLong.toRepr```.
+In the coercion phase any value that subjects to layout transformation must be coerced. In the last line of the snippet for the current phase below, we notice that the object creation is encapsulated by the corresponding transformation method from the transformation object `IntPairAsLong.toRepr`.
 ```scala
 object IntPairAsLong extends Object with ildl.RigidTransformationDescription {
   type High = (Int, Int);

@@ -15,14 +15,14 @@ The following minimum specs are necessary for the local installation:
 Before you can install the `ildl-plugin` locally, you should have:
 
 * Minimum installation:
-  * [`git`](https://git-scm.com/downloads)
-  * [`Oracle Java 7`](https://java.com/en/download/manual_java7.jsp) or [`OpenJDK7`](https://jdk7.java.net/download.html) (the benchmarks have been executed on Oracle Java 7 update 80)
-  * [`sbt 0.13`](http://www.scala-sbt.org/release/tutorial/Setup.html#Installing+sbt)
+    * [`git`](https://git-scm.com/downloads)
+    * [`Oracle Java 7`](https://java.com/en/download/manual_java7.jsp) or [`OpenJDK7`](https://jdk7.java.net/download.html) (the benchmarks have been executed on Oracle Java 7 update 80)
+    * [`sbt 0.13`](http://www.scala-sbt.org/release/tutorial/Setup.html#Installing+sbt)
 
 * Full installation (running examples, browsing the source code)
-  * minimum installation prerequisites
-  * [`Scala 2.11.6`](http://www.scala-lang.org/download/)
-  * [`ScalaIDE` for `Scala 2.11.6`](http://scala-ide.org/)
+    * minimum installation prerequisites
+    * [`Scala 2.11.6`](http://www.scala-lang.org/download/)
+    * [`ScalaIDE` for `Scala 2.11.6`](http://scala-ide.org/)
 
 If you already have other versions of these prerequisites (e.g. `Java 8` or a different version of `sbt`) you should still be able to replicate the benchmarks. However, in case of disagreements or errors, we kindly ask you to use the provided versions, which have been thoroughly tested on different machines and can reliably replicate the benchmark results.
 
