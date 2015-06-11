@@ -157,6 +157,7 @@ To run the benchmarks in a local installation, do:
 $ cd ildl-plugin
 $ sbt 'ildl-benchmarks/runMain ildl.benchmark.gcd.BenchmarkRunner'
 ```
+Results:
 
 | Benchmark                                  | Running Time | Speedup |
 | ------------------------------------------ | ------------ | ------- |
