@@ -423,14 +423,14 @@ $ sbt 'ildl-benchmarks/runMain ildl.benchmark.hamming.BenchmarkRunner'
 
 The results obtained on our test machine for 5M elements are:
 
-| Benchmark              | Running Time | Speedup | Garbage* | GC time* | Garbage+ | GC time+ |
-| ---------------------- | ------------ | ------- | -------- | -------- | -------- | -------- |
-| LSLR, original         |      8264 ms |    none |  1166 MB |  7547 ms |   809 MB |  5317 ms |
-| LSLR, scala-blitz      |      3464 ms |    2.4x |   468 MB |  2936 ms |  1165 MB |  5236 ms |
-| LSLR, adrt generic     |       429 ms |   19.3x |   701 MB |     3 ms |   933 MB |  5210 ms |
-| LSLR, adrt miniboxed   |       280 ms |   29.5x |     0 MB |     0 ms |   701 MB |  5193 ms |
-| LSLR, manual traversal |       195 ms |   42.4x |     0 MB |     0 ms |   702 MB |  5269 ms |
-| LSLR, manual fusion    |        79 ms |  105.0x |     0 MB |     0 ms |   702 MB |  5282 ms |
+| Benchmark              | Time (ms) | Speedup | Garbage* (MB) | GC time* (ms) | Garbage+ (MB) | GC time+ (ms) |
+| ---------------------- | --------- | ------- | ------------- | ------------- | ------------- | ------------- |
+| LSLR, original         |      8264 |    none |          1166 |          7547 |           809 |          5317 |
+| LSLR, scala-blitz      |      3464 |    2.4x |           468 |          2936 |          1165 |          5236 |
+| LSLR, adrt generic     |       429 |   19.3x |           701 |             3 |           933 |          5210 |
+| LSLR, adrt miniboxed   |       280 |   29.5x |             0 |             0 |           701 |          5193 |
+| LSLR, manual traversal |       195 |   42.4x |             0 |             0 |           702 |          5269 |
+| LSLR, manual fusion    |        79 |  105.0x |             0 |             0 |           702 |          5282 |
 
 * GC pause time during the benchmark run <br/>
 + GC pause time between the benchmark runs (mainly preparing the data)
