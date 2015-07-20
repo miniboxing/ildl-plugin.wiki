@@ -423,18 +423,18 @@ $ sbt 'ildl-benchmarks/runMain ildl.benchmark.hamming.BenchmarkRunner'
 
 The results obtained on our test machine for 5M elements are:
 
-Results:
+| Benchmark              | Running Time | Speedup | Garbage* | GC time* | Garbage+ | GC time+ |
+| ---------------------- | ------------ | ------- | -------- | -------- | -------- | -------- |
+| LSLR, original         |      8264 ms |    none |  1166 MB |  7547 ms |   809 MB |  5317 ms |
+| LSLR, scala-blitz      |      3464 ms |    2.4x |   468 MB |  2936 ms |  1165 MB |  5236 ms |
+| LSLR, adrt generic     |       429 ms |   19.3x |   701 MB |     3 ms |   933 MB |  5210 ms |
+| LSLR, adrt miniboxed   |       280 ms |   29.5x |     0 MB |     0 ms |   701 MB |  5193 ms |
+| LSLR, manual traversal |       195 ms |   42.4x |     0 MB |     0 ms |   702 MB |  5269 ms |
+| LSLR, manual fusion    |        79 ms |  105.0x |     0 MB |     0 ms |   702 MB |  5282 ms |
 
-```
-| Benchmark                                  | Running Time | Speedup |
-|--------------------------------------------|--------------|---------|
-| Least Squares Regression, original         |      8264 ms |    none |
-| Least Squares Regression, scala-blitz      |      3464 ms |    2.4x |
-| Least Squares Regression, adrt generic     |       429 ms |   19.3x |
-| Least Squares Regression, adrt miniboxed   |       280 ms |   29.5x |
-| Least Squares Regression, manual traversal |       195 ms |   42.4x |
-| Least Squares Regression, manual fusion    |        79 ms |  105.0x |
-```
+* GC pause time during the benchmark run <br/>
++ GC pause time between the benchmark runs (mainly preparing the data)
+
 
 Note that the benchmark runs for sizes between 1 million elements and 5 million elements, but here we report only numbers for 5M elements.
 
