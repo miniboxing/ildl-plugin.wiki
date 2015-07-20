@@ -160,14 +160,17 @@ $ sbt 'ildl-benchmarks/runMain ildl.benchmark.gcd.BenchmarkRunner'
 
 Results:
 
-| Benchmark                                  | Running Time | Speedup | Garbage | GC time* |
-| ------------------------------------------ | ------------ | ------- | ------- | -------- |
-| 10000 GCD runs, original code              |      28.1 ms |    none |  13415K |     0 ms |
-| 10000 GCD runs, step 1 transformation      |      12.5 ms |    2.2x |   2507K |     0 ms |
-| 10000 GCD runs, step 2 transformation      |      15.0 ms |    1.9x |   8786K |     0 ms |
-| 10000 GCD runs, step 3 transformation      |       2.2 ms |   12.7x |    476K |     0 ms |
-
-* only counting GC cycles occurred during the benchmark run
+```
+| Benchmark              | Time | Speedup | Garbage* | GC time* | Garbage+ | GC time+ |
+|                        | (ms) |         | (MB)     | (ms)     | (MB)     | (ms)     |
+| ---------------------- | ---- | ------- | -------- | -------- | -------- | -------- |
+| 10K GCD runs, original | 28.1 |    none |        0 |        0 |     13.5 |       13 |
+| 10K GCD runs, step 1   | 12.5 |    2.2x |        0 |        0 |      2.5 |       10 |
+| 10K GCD runs, step 2   | 15.0 |    1.9x |        0 |        0 |      8.7 |       11 |
+| 10K GCD runs, step 3   |  2.2 |   12.7x |        0 |        0 |      0.5 |        9 |
+```
+* `*` GC pause time during the benchmark run <br/>
+* `+` GC pause time between the benchmark runs (mainly preparing the data)
 
 Conclusion: the speedups observed range between **`2.2x`** and **`12.7x`**.
 
