@@ -434,8 +434,8 @@ The results obtained on our test machine for 5M elements are:
 | LSLR, manual traversal |  195 |   42.4x |        0 |        0 |      702 |     5269 |
 | LSLR, manual fusion    |   79 |  105.0x |        0 |        0 |      702 |     5282 |
 ```
-* GC pause time during the benchmark run <br/>
-+ GC pause time between the benchmark runs (mainly preparing the data)
+* `*` GC pause time during the benchmark run <br/>
+* `+` GC pause time between the benchmark runs (mainly preparing the data)
 
 
 Note that the benchmark runs for sizes between 1 million elements and 5 million elements, but here we report only numbers for 5M elements.
