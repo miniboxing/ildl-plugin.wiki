@@ -277,7 +277,6 @@ The results obtained on our test machine are:
 ```
 * `*` GC pause time during the benchmark run <br/>
 * `+` GC pause time between the benchmark runs (mainly preparing the data)
-* only counting GC cycles occurred during the benchmark run
 
 Conclusion: Using [[nested scopes|Details-~-Scope-Nesting]] allows the code to transform multiple aspects of the code, in this case producing speedups between **`2.4x`** and **`4x`**.
 
