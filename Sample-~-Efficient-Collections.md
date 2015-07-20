@@ -266,14 +266,17 @@ $ sbt 'ildl-benchmarks/runMain ildl.benchmark.hamming.BenchmarkRunner'
 ```
 
 The results obtained on our test machine are:
-
-| Benchmark                          | Running Time | Speedup | Garbage | GC time* |
-| ---------------------------------- | ------------ | ------- | ------- | -------- |
-| 10001-th Hamming number, original  |      6.56 ms |    none |  31454K |     0 ms |
-| 10001-th Hamming number, step1     |      2.70 ms |    2.4x |  31423K |     0 ms |
-| 10001-th Hamming number, step2     |      2.16 ms |    3.0x |  31423K |     0 ms |
-| 10001-th Hamming number, step3     |      1.64 ms |    4.0x |  31455K |     0 ms |
-
+```
+| Benchmark               | Time | Speedup | Garbage* | GC time* | Garbage+ | GC time+ |
+|                         | (ms) |         | (MB)     | (ms)     | (MB)     | (ms)     |
+| ----------------------- | ---- | ------- | -------- | -------- | -------- | -------- |
+| 10001-th number, orig.  | 6.56 |    none |        0 |        0 |       31 |       11 |
+| 10001-th number, step 1 | 2.70 |    2.4x |        0 |        0 |       31 |       11 |
+| 10001-th number, step 2 | 2.16 |    3.0x |        0 |        0 |       31 |       12 |
+| 10001-th number, step 3 | 1.64 |    4.0x |        0 |        0 |       31 |       10 |
+```
+* `*` GC pause time during the benchmark run <br/>
+* `+` GC pause time between the benchmark runs (mainly preparing the data)
 * only counting GC cycles occurred during the benchmark run
 
 Conclusion: Using [[nested scopes|Details-~-Scope-Nesting]] allows the code to transform multiple aspects of the code, in this case producing speedups between **`2.4x`** and **`4x`**.
