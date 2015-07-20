@@ -131,16 +131,14 @@ We analyzed this transformation in two scenarios:
 
 These are the results we obtained:
 
-Results:
+| Benchmark                            | Spacing  | Running Time | Speedup | Garbage | GC time* |
+| ------------------------------------ | -------- | ------------ | ------- | ------- | -------- |
+| Average temperature, direct          | random   |     55.51 ms |    none | | |
+| Average temperature, struct of array | random   |     30.41 ms |    1.8x | | |
+| Average temperature, direct          | even     |     32.50 ms |    none | | |
+| Average temperature, struct of array | even     |      5.67 ms |    5.7x | | |
 
-```
-| Benchmark                            | Spacing  | Running Time | Speedup |
-|--------------------------------------|----------|--------------|---------|
-| Average temperature, direct          | random   |     55.51 ms |    none |
-| Average temperature, struct of array | random   |     30.41 ms |    1.8x |
-| Average temperature, direct          | even     |     32.50 ms |    none |
-| Average temperature, struct of array | even     |      5.67 ms |    5.7x |
-```
+* only counting GC cycles occurred during the benchmark run
 
 As expected, the transformation paid off better if the temperature readings are regular, but even if they are not, we can still obtain a good speedup of 1.8x.
 
