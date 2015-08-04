@@ -418,7 +418,7 @@ Running the benchmark can be done in `sbt`:
 
 ```
 $ cd ildl-plugin
-$ sbt 'ildl-benchmarks/runMain ildl.benchmark.hamming.BenchmarkRunner'
+$ sbt 'ildl-benchmarks/runMain ildl.benchmark.deforest.BenchmarkRunner'
 ```
 
 The results obtained on our test machine for 5M elements are:
