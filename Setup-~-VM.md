@@ -74,7 +74,7 @@ md5sum  5a80dad200d5efdc0bf2805f221eb6d9
 sha1sum e99936c9e7be7d3c0a3f25d36004f9175f2c800a
 ```
 
-### Version 1.0 (old, not recommended)
+#### Version 1.0 (old, not recommended)
 
 URLs:
 
