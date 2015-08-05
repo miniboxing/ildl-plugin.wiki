@@ -9,9 +9,11 @@ The following minimum specs are necessary for the virtual machine:
 
 ## Downloading
 
-The demo virtual machines are available using these alternative links:
+A word of warning:
 
 > **We strongly recommend replicating the benchmarks directly on the host machine or in the 64-bit virtual machine. We tried to replicate the benchmarks in a 32-bit virtual machine but were unable to, most likely due to the 32-bit system architecture and the overhead of virtualization.**
+
+The demo virtual machines are available using these alternative links:
 
 ### 64-bit Virtual Machines
 
