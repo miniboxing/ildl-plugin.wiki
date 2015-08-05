@@ -7,11 +7,28 @@ The following minimum specs are necessary for the virtual machine:
 * 10 GB hard-drive space (compressed VM has 3GB, decompressed 6GB)
 * 8 GB of RAM (the VM requires 4GB of RAM, if you can't afford that much, it will also work with 3GB, but you need to adjust it in the VMware Player: from the menu bar, choose Virtual Machine, then Virtual Machine Settings and Memory)
 
-> **We strongly recommend replicating the benchmarks directly on the host machine. We tried to replicate the benchmarks in the virtual machine and were unable to, most likely due to the 32-bit system architecture and the overhead of virtualization.**
-
 ## Downloading
 
-The uploaded virtual machine is available using these two alternative links:
+The demo virtual machines are available using these alternative links:
+
+> **We strongly recommend replicating the benchmarks directly on the host machine or in the 64-bit virtual machine. We tried to replicate the benchmarks in a 32-bit virtual machine but were unable to, most likely due to the 32-bit system architecture and the overhead of virtualization.**
+
+### 64-bit Virtual Machines
+
+### Version 1.0
+
+URLs:
+
+* https://www.dropbox.com/s/mooti69emucvqg2/iLDL-VM-64-v1.0.tar.gz?dl=0
+* http://chara.epfl.ch/~ureche/iLDL-VM-64-v1.0.tar.gz
+The hash code for the vm archive is:
+
+```
+md5sum  42d0f96a0a500b9f848f28f5211be96a 
+sha1sum af5af33237d7e2387304e323b5a463e98e399fae
+```
+
+### 32-bit Virtual Machines (not recommended)
 
 ### Version 1.3
 
