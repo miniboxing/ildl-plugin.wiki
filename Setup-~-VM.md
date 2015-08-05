@@ -17,7 +17,7 @@ The demo virtual machines are available using these alternative links:
 
 ### 64-bit Virtual Machines
 
-### Version 1.0
+#### Version 1.0
 
 URLs:
 
@@ -32,7 +32,7 @@ sha1sum af5af33237d7e2387304e323b5a463e98e399fae
 
 ### 32-bit Virtual Machines (not recommended)
 
-### Version 1.3
+#### Version 1.3
 
 URLs:
 
@@ -46,7 +46,7 @@ md5sum  0fd04b2281cbb441352d8ebfc8346635
 sha1sum 6d733b797cc0cbe1a905758b4897a93793eea946
 ```
 
-### Version 1.2 (old, not recommended)
+#### Version 1.2 (old, not recommended)
 
 URLs:
 
@@ -60,7 +60,7 @@ md5sum  9c573cb37ef13add778c9808146512ec
 sha1sum e54876412f878db49c08b7a4c204627d4a16faae
 ```
 
-### Version 1.1 (old, not recommended)
+#### Version 1.1 (old, not recommended)
 
 URLs:
 
