@@ -9,6 +9,7 @@ The `ildl-plugin` is a meta-programming technique aimed at allowing safe, custom
     * [[Lazyfying Operations|Sample-~-Deforestation]]
     * [[Improving Locality|Sample-~-Array-of-Struct]]
 * Running
+    * [[Using the Plugin|Setup-~-Plugin]]
     * [[Demo Virtual Machine|Setup-~-VM]]
     * [[Local Setup|Setup-~-Local]]
 * Reference
