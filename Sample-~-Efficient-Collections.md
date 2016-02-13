@@ -267,6 +267,7 @@ $ sbt 'ildl-benchmarks/runMain ildl.benchmark.hamming.BenchmarkRunner'
 
 The results obtained on our test machine are:
 
+```
 | Benchmark               | Time | Speedup | Garbage* | GC time* | Garbage+ | GC time+ |
 |                         | (ms) |         | (MB)     | (ms)     | (MB)     | (ms)     |
 | ----------------------- | ---- | ------- | -------- | -------- | -------- | -------- |
@@ -274,6 +275,7 @@ The results obtained on our test machine are:
 | 10001-th number, step 1 | 2.70 |    2.4x |        0 |        0 |       31 |       11 |
 | 10001-th number, step 2 | 2.16 |    3.0x |        0 |        0 |       31 |       12 |
 | 10001-th number, step 3 | 1.64 |    4.0x |        0 |        0 |       31 |       10 |
+```
 
 * `*` GC pause time during the benchmark run <br/>
 * `+` GC pause time between the benchmark runs (mainly preparing the data)
